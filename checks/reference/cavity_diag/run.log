@@ -1,0 +1,59 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : release-1.2.0
+  built       : Dec 15 2026 17:13:42
+  compiler    : gcc 7.5.0
+  host        : <workstation-2>
+  started     : 2026-12-15T17:18:29+0100
+  argv        : <home>/tmp_dlra_release_2026-12-15/pass1/release/benchmarks/cavity3d/benchmark_dlra diag 16 100 4 0.1
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_FFTW_PLAN=estimate
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Diagnostics: N=16, Re=100, rank=4, T=0.1
+================================================================
+  dt=1.8750e-02, steps=6, print every 1 steps
+
+  Poisson exp-sum: L = 6 terms (relative error target delta)
+  pressure coupling: production (Algorithm 1)
+    step     time         KE    ||div||     ||p'||     ||u||    ||v||    ||w||    deim_0   deim_1   deim_2
+  ------ -------- ---------- ---------- ----------  -------- -------- --------  -------- -------- --------
+       1   0.0187 1.7709e-04   0.00e+00   2.89e-02  1.1305e+00 3.6108e-03 4.1546e-01      3.61     3.95     3.05
+       2   0.0375 6.1648e-04   0.00e+00   3.15e-03  2.1076e+00 2.7024e-03 7.7988e-01      3.53     3.79     3.30
+       3   0.0562 1.2103e-03   0.00e+00   2.28e-03  2.9497e+00 1.5527e-03 1.1018e+00      3.55     3.80     3.08
+       4   0.0750 1.8870e-03   0.00e+00   3.19e-03  3.6786e+00 1.6910e-03 1.3878e+00      3.49     3.76     2.83
+       5   0.0938 2.6004e-03   0.00e+00   4.31e-03  4.3127e+00 3.4990e-03 1.6440e+00      3.44     3.75     2.47
+       6   0.1125 3.3208e-03   0.00e+00   5.25e-03  4.8670e+00 6.0700e-03 1.8752e+00      3.46     3.84     2.37
+
+  Completed: 0.06 s wall time (with the matched FOM)
+
+  Against the matched FOM (spectral ETD2, incremental), both evaluated
+  with the FOM's kinetic energy and divergence:
+         step     time      KE_dlra       KE_fom   rel.diff max|div|dlra  max|div|fom
+   fom      1   0.0187 1.718012e-04 1.717999e-04  +7.52e-06     8.70e-04     2.94e-15
+   fom      2   0.0375 5.985423e-04 5.986034e-04  -1.02e-04     1.24e-03     4.23e-16
+   fom      3   0.0562 1.175873e-03 1.175936e-03  -5.39e-05     1.55e-03     3.61e-16
+   fom      4   0.0750 1.834491e-03 1.834813e-03  -1.76e-04     2.57e-03     8.05e-16
+   fom      5   0.0938 2.529418e-03 2.530187e-03  -3.04e-04     4.75e-03     8.47e-16
+   fom      6   0.1125 3.231802e-03 3.233021e-03  -3.77e-04     7.22e-03     8.88e-16
+  summary: KE rel. diff -3.77e-04 at t=0.113, max |rel. diff| 3.77e-04 over the run;
+           corrected DLRA field max|div| in [8.70e-04, 7.22e-03]; DEIM factors in [2.37, 3.95]
+
+  Tucker core singular values at T=0.11:
+    u: mode-0=[4.85e+00,4.01e-01,6.12e-02,9.65e-03] mode-1=[4.87e+00,1.60e-02,2.19e-03,2.12e-04] mode-2=[4.85e+00,4.01e-01,6.22e-02,9.19e-03] 
+    v: mode-0=[5.49e-03,2.36e-03,9.63e-04,4.15e-04] mode-1=[5.87e-03,1.53e-03,1.31e-04,1.70e-05] mode-2=[5.61e-03,2.26e-03,4.64e-04,1.81e-04] 
+    w: mode-0=[1.82e+00,4.62e-01,7.69e-02,8.16e-03] mode-1=[1.88e+00,9.85e-03,8.01e-04,1.46e-04] mode-2=[1.82e+00,4.62e-01,7.69e-02,8.13e-03] 
+

@@ -1,0 +1,94 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : release-1.2.0
+  built       : Dec 15 2026 17:13:42
+  compiler    : gcc 7.5.0
+  host        : <workstation-2>
+  started     : 2026-12-15T17:18:40+0100
+  argv        : <home>/tmp_dlra_release_2026-12-15/pass1/release/benchmarks/cavity3d/benchmark_dlra akwp fomfft 16 1000
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_FFTW_PLAN=estimate
+  env         : DLRA_T_END=0.5
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Work-precision run: fomfft N=16 Re=1000
+================================================================
+  dt=1.8750e-02, T=0.50, 27 steps
+  spectral FOM etd2, incremental pressure; FFTW planning 0.00 s
+    step 2/27  t=0.037  KE=7.85138073e-06
+    step 4/27  t=0.075  KE=3.04635401e-05
+    step 6/27  t=0.113  KE=6.64931382e-05
+    step 8/27  t=0.150  KE=1.14703144e-04
+    step 10/27  t=0.187  KE=1.73954036e-04
+    step 12/27  t=0.225  KE=2.43195660e-04
+    step 14/27  t=0.262  KE=3.21459702e-04
+    step 16/27  t=0.300  KE=4.07852761e-04
+    step 18/27  t=0.337  KE=5.01549966e-04
+    step 20/27  t=0.375  KE=6.01789138e-04
+    step 22/27  t=0.412  KE=7.07865424e-04
+    step 24/27  t=0.450  KE=8.19126409e-04
+    step 26/27  t=0.487  KE=9.34967648e-04
+  Wrote data/akwp_fomfft_Re1000_N16.csv
+  Wrote data/akwp_fom_Re1000_N16.bin
+  stepping wall time 0.0 s (1.30 ms/step), final KE=9.94429085e-04, dKE/KE over the last 1% of steps 5.98e-02, peak RSS 12.6 MB
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : release-1.2.0
+  built       : Dec 15 2026 17:13:42
+  compiler    : gcc 7.5.0
+  host        : <workstation-2>
+  started     : 2026-12-15T17:18:41+0100
+  argv        : <home>/tmp_dlra_release_2026-12-15/pass1/release/benchmarks/cavity3d/benchmark_dlra akwp dlra 16 8 1000
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_FFTW_PLAN=estimate
+  env         : DLRA_T_END=0.5
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Work-precision run: dlra N=16 r=8 Re=1000
+================================================================
+  dt=1.8750e-02, T=0.50, 27 steps
+  Poisson exp-sum: L = 6 terms (relative error target delta)
+    step 2/27  t=0.037  div=0.00e+00
+    step 4/27  t=0.075  div=0.00e+00
+    step 6/27  t=0.113  div=0.00e+00
+    step 8/27  t=0.150  div=0.00e+00
+    step 10/27  t=0.187  div=0.00e+00
+    step 12/27  t=0.225  div=0.00e+00
+    step 14/27  t=0.262  div=0.00e+00
+    step 16/27  t=0.300  div=0.00e+00
+    step 18/27  t=0.337  div=0.00e+00
+    step 20/27  t=0.375  div=0.00e+00
+    step 22/27  t=0.412  div=0.00e+00
+    step 24/27  t=0.450  div=0.00e+00
+    step 26/27  t=0.487  div=0.00e+00
+  vs same-grid FOM (data/akwp_fom_Re1000_N16.bin): field u 6.529e-05 v 8.445e-03 w 2.426e-04
+  centreline vs same-grid FOM: u 3.684e-06  w 1.459e-04
+  Wrote data/akwp_dlra_Re1000_N16_r8.bin
+  Wrote data/akwp_dlra_Re1000_N16_r8.csv
+  stepping wall time 0.4 s (15.88 ms/step), final KE=9.94424359e-04, dKE/KE over the last 1% of steps 5.98e-02, peak RSS 12.2 MB

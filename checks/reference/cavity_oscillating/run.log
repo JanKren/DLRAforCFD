@@ -1,0 +1,34 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : release-1.2.0
+  built       : Dec 15 2026 17:13:42
+  compiler    : gcc 7.5.0
+  host        : <workstation-2>
+  started     : 2026-12-15T17:18:35+0100
+  argv        : <home>/tmp_dlra_release_2026-12-15/pass1/release/benchmarks/cavity3d/benchmark_dlra oscillating 16 100 1 1
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_RANKS=8
+  env         : DLRA_FFTW_PLAN=estimate
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Oscillating lid: N=16, Re=100, Tp=1.000, 1 periods
+================================================================
+  dt=1.8750e-02, 53 steps, sample every 1 steps; Stokes layer sqrt(2 nu/omega)=0.0564 = 0.9 cells
+  Poisson exp-sum: L = 6 terms (relative error target delta)
+  Wrote data/osc_Re100_N16_Tp1.000.tsv
+  per-period error of the whole velocity against the FOM (max / mean):
+  r=8    P1 1.01e-03/4.43e-04   15.4 ms/step
+  FOM 1.2 ms/step

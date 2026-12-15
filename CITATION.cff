@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article and this release."
+title: "DLRAforCFD: dynamical low-rank approximation for 3D incompressible flow"
+version: "1.2.0"
+date-released: "2026-12-15"
+license: MIT
+repository-code: "https://github.com/JanKren/DLRAforCFD"
+authors:
+  - family-names: Carrel
+    given-names: Benjamin
+    orcid: "https://orcid.org/0000-0003-3549-2845"
+  - family-names: Kren
+    given-names: Jan
+    orcid: "https://orcid.org/0000-0001-8857-6167"
+    affiliation: "Paul Scherrer Institute PSI"
+keywords:
+  - dynamical low-rank approximation
+  - Tucker tensors
+  - incompressible Navier-Stokes
+  - staggered grid
+  - discrete empirical interpolation
+  - exponential integrators
+preferred-citation:
+  type: article
+  title: "Dynamical low-rank approximation for the 3D incompressible Navier–Stokes equations on staggered grids"
+  authors:
+    - family-names: Carrel
+      given-names: Benjamin
+      orcid: "https://orcid.org/0000-0003-3549-2845"
+    - family-names: Kren
+      given-names: Jan
+      orcid: "https://orcid.org/0000-0001-8857-6167"
+  journal: "Journal of Computational Physics"
+  year: 2026
+  status: submitted

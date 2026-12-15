@@ -1,0 +1,12 @@
+# build products
+benchmarks/cavity3d/benchmark_dlra
+benchmarks/cavity3d/scaling_probe
+benchmarks/cavity3d/test_*
+!benchmarks/cavity3d/test_*.cpp
+*.o
+# run output
+benchmarks/*/data/
+checks/run/
+# Python
+__pycache__/
+*.pyc

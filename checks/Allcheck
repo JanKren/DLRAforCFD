@@ -1,0 +1,98 @@
+#!/bin/bash
+# Build the programs and the unit tests, run the unit tests and the check
+# cases (checks/cases.sh), and compare every case with its record.
+#
+#   checks/Allcheck [--no-build] [make options]
+#   checks/Allcheck BLAS=openblas
+#   checks/Allcheck BLAS=openblas OPENBLAS_DIR=/opt/openblas/lib FFTW_LIBS=-l:libfftw3.so.3
+#
+# FFT=fftw is added when no FFT option is given (the cases need it).  The
+# tolerance of the comparison on other machines is RTOL (default 1e-2) and ATOL
+# (default 1e-12); CASES_SELECTED selects cases.  The spectral FOM plans its
+# transforms with FFTW_ESTIMATE (DLRA_FFTW_PLAN=estimate), so that repeated
+# runs agree to the last bit.  Output goes to checks/run/.
+# Exit status 0 when nothing failed.
+set -u
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+CHECKS=$ROOT/checks
+RUNDIR=$CHECKS/run
+RTOL=${RTOL:-1e-2}
+ATOL=${ATOL:-1e-12}
+build=1
+opts=()
+for a in "$@"; do
+  case $a in
+    --no-build) build=0 ;;
+    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) opts+=("$a") ;;
+  esac
+done
+case " ${opts[*]:-} " in *" FFT="*) ;; *) opts+=(FFT=fftw) ;; esac
+. "$CHECKS/cases.sh"
+CASES=${CASES_SELECTED:-$CASES}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 DLRA_FFTW_PLAN=estimate
+mkdir -p "$RUNDIR"
+fails=0
+line() { printf '%-26s %s\n' "$1" "$2"; }
+
+if [ $build = 1 ]; then
+  echo "Building (make ${opts[*]}) ..."
+  if ! make -C "$ROOT/benchmarks/cavity3d" "${opts[@]}" benchmark_dlra scaling_probe tests > "$RUNDIR/build-cavity3d.log" 2>&1; then
+    line build "FAIL (checks/run/build-cavity3d.log)"
+    exit 1
+  fi
+fi
+DL=$ROOT/benchmarks/cavity3d/benchmark_dlra
+[ -x "$DL" ] || { line build "FAIL ($DL missing)"; exit 1; }
+echo
+
+for d in cavity3d; do
+  if make -C "$ROOT/benchmarks/$d" "${opts[@]}" check > "$RUNDIR/unit-$d.log" 2>&1; then
+    line "unit tests $d" PASS
+  else
+    line "unit tests $d" "FAIL (checks/run/unit-$d.log)"; fails=$((fails + 1))
+  fi
+done
+
+for c in $CASES; do
+  dir=$RUNDIR/$c
+  rm -rf -- "$dir"
+  mkdir -p "$dir"
+  ( cd "$dir" && case_run "$c" > run.log 2>&1 )
+  rc=$?
+  ref=$CHECKS/reference/$c
+  if [ $rc != 0 ]; then
+    line "$c" "FAIL (exit status $rc, checks/run/$c/run.log)"; fails=$((fails + 1)); continue
+  fi
+  worst=0; detail=""
+  for f in run.log $(case_tables "$c"); do
+    if [ ! -f "$dir/$f" ]; then
+      worst=2; detail="$f not written"; break
+    fi
+    if [ ! -f "$ref/$f" ]; then
+      worst=2; detail="no record of $f"; break
+    fi
+    msg=$(python3 "$CHECKS/compare.py" "$ref/$f" "$dir/$f" --rtol "$RTOL" --atol "$ATOL")
+    s=$?
+    if [ $s -gt $worst ]; then worst=$s; detail="$f: $(echo "$msg" | head -1)"; fi
+    if [ $s = 2 ]; then echo "$msg" | sed 's/^/      /' > "$dir/difference.txt"; break; fi
+  done
+  case $worst in
+    0)
+      fields=""
+      if [ -f "$ref/SHA256SUMS" ]; then
+        if (cd "$dir" && sha256sum --quiet -c "$ref/SHA256SUMS" > /dev/null 2>&1); then
+          fields=", fields byte for byte"
+        else
+          fields=", fields differ in the last bits"
+        fi
+      fi
+      line "$c" "PASS (identical to the record$fields)" ;;
+    1) line "$c" "PASS ($detail)" ;;
+    *) line "$c" "FAIL ($detail; checks/run/$c/difference.txt)"; fails=$((fails + 1)) ;;
+  esac
+done
+
+echo
+if [ $fails = 0 ]; then echo "All checks passed."; else echo "$fails check(s) failed."; fi
+exit $(( fails > 0 ))

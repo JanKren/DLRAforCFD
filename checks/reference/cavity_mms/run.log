@@ -1,0 +1,34 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : release-1.2.0
+  built       : Dec 15 2026 17:13:42
+  compiler    : gcc 7.5.0
+  host        : <workstation-2>
+  started     : 2026-12-15T17:18:31+0100
+  argv        : <home>/tmp_dlra_release_2026-12-15/pass1/release/benchmarks/cavity3d/benchmark_dlra mms 16 100 16 0.1
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_FFTW_PLAN=estimate
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Manufactured solution: N=16, Re=100, T=0.1, 6 steps (dt=1.6667e-02)
+================================================================
+  psi amplitudes (0.10, -0.07, 0.06), P0=0.25, max|u(0)|=1.037, cell Re=6.48
+  initial field (discrete curl): max|div| L/U 1.98e-15, relative distance from the sampled u(0) 1.575e-02
+  Tucker ranks of the exact sources: u (9,8,7)  v (8,9,7)  w (8,8,5) of 21 terms
+  Tucker source vs dense forcing at t=0.3: relative difference 2.53e-15
+  FOM          u 2.091e-02  v 1.681e-02  w 1.295e-02  all 1.433e-02  max 1.287e-02  p 3.851e-02  p(T-dt/2) 3.844e-02  div max 2.15e-15 L2 1.88e-16  wall/int max 2.83e-03/1.29e-02  1.3 ms/step
+  Poisson exp-sum: L = 6 terms (relative error target delta)
+  DLRA r=16    u 2.091e-02  v 1.681e-02  w 1.295e-02  all 1.433e-02  max 1.287e-02  p 3.851e-02  p(T-dt/2) 3.844e-02  div max 2.58e-09 L2 5.86e-10  wall/int max 2.83e-03/1.29e-02  40.3 ms/step
