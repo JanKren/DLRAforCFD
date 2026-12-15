@@ -1,0 +1,49 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:50:08+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 ranks 32 100
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_RANKS=8,12,16,24
+  env         : DLRA_PHI_QUAD_Q=5
+  env         : DLRA_INIT_SEED=2
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_PHI_QUAD_TOL=5e-8
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Rank Sweep Study: N=32, Re=100
+================================================================
+  Grid: 32^3, nu=1.0000e-02, dt=9.3750e-03, T=2.0, steps=214
+
+  Running reference (fft:etd2:inc)...
+  spectral FOM: scheme=etd2, incremental pressure
+  FOM done: 0.76 s, KE=2.248201e-02, max|div|=3.55e-15
+
+     r      err_u      err_v      err_w    KE_err%   max|div|    time(s)  |divu*|_F
+  ---- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+  Rank list from DLRA_RANKS: 8 12 16 24
+
+  Poisson exp-sum: L = 7 terms (relative error target delta)
+     8   3.23e-03   2.68e-02   8.33e-03      0.024   5.84e-03       2.00   0.00e+00
+    12   1.68e-04   2.01e-03   2.87e-04      0.002   8.97e-04       4.56   0.00e+00
+    16   8.98e-06   1.73e-04   1.72e-05      0.000   4.74e-05       6.30   0.00e+00
+    24   2.91e-08   2.29e-07   6.40e-08      0.000   1.21e-07      12.75   0.00e+00
+
+  FOM reference: KE=2.248201e-02, time=0.76 s
+

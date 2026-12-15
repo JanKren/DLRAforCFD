@@ -1,0 +1,3 @@
+# 2026-12-13T19:28:53+01:00   19:28:53 up 2 days,  1:47,  1 user,  load average: 1.23, 1.40, 1.00
+cd <repo>/experiments/cavity3d/data/s5_2026-12-13/refs/fomext128
+env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 DLRA_REF=fft:etd2:inc DLRA_T_END=27 DLRA_AKWP_FOM=etd2:inc DLRA_AKWP_START=<repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq128_T10/src/data/velfield_Re1000_N128.bin DLRA_AKWP_SNAP=1 DLRA_AKWP_SNAP_FROM=20 taskset -c 2 <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 akwp fomfft 128 1000

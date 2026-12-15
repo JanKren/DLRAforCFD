@@ -1,0 +1,56 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-15T10:31:20+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 memprobe dlra 1024 24 60
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_REF=fft:etd2:inc
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+  memprobe: dlra  N=1024 r=24 steps=60 dt=1.431e-05
+  Poisson exp-sum: L = 13 terms (relative error target delta)
+  ms/step: median 446.04  min 330.66  max 514.28  (58 timed steps)
+  done (dlra): ||u||=1.408113e+03
+
+  round_tucker_sum profile (ms, all calls)
+  site      calls  retry    sketch        qr     probe   project     guard     trunc     power     total
+  fused       120      3    5773.5     459.5      37.6    5303.2     190.1     715.4      62.0   12541.3
+  phi         360     38    2510.6     238.2      30.0    1502.5     123.0     295.6     360.6    5060.4
+	Command being timed: "<repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 memprobe dlra 1024 24 60"
+	User time (seconds): 27.37
+	System time (seconds): 0.15
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:27.53
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 169052
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 51501
+	Voluntary context switches: 1
+	Involuntary context switches: 42
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,35 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:20:43+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 osc_order 24 100 1
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_OSC_FOM=etd2:inc
+  env         : DLRA_OSC_CONST=1
+  env         : DLRA_OSC_LEVELS=6
+  env         : DLRA_OSC_REFDIV=256
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+  FOM temporal order with the oscillating lid, N=24 Re=100 Tp=1 (ref dt/256), etd2:inc, steady lid, synchronous stages
+    dt=1.2500e-02  error 2.621e-05  0.00
+    dt=6.2500e-03  error 6.473e-06  order 2.02
+    dt=3.1250e-03  error 1.608e-06  order 2.01
+    dt=1.5625e-03  error 4.006e-07  order 2.01
+    dt=7.8125e-04  error 9.969e-08  order 2.01
+    dt=3.9063e-04  error 2.461e-08  order 2.02

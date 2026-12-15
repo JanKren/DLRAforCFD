@@ -1,0 +1,295 @@
+diff --git a/PSI-BOIL/Src/DLRA/poisson_lowrank.h b/PSI-BOIL/Src/DLRA/poisson_lowrank.h
+index d82ac69..a5dbc78 100644
+--- a/PSI-BOIL/Src/DLRA/poisson_lowrank.h
++++ b/PSI-BOIL/Src/DLRA/poisson_lowrank.h
+@@ -1735,6 +1735,38 @@ class LowRankPoissonSolver {
+           DenseMat oc[3];
+           std::vector<TuckerSumGroup> gc, groups;
+           std::vector<TuckerSumStack> stc;
++          if (power) {
++            /* projected power steps on the joint projection of target c, at
++             * the same width, re-checked against the probe sketches of the
++             * joint pass (at most two steps, as in round_tucker_sum_stacks), on
++             * the stacks of the joint rounding themselves, with mode c mapped
++             * by the gradient and the coefficients times coeff on the fly
++             * (StackMap), plus the u*_c stack: the power steps neither form nor
++             * copy N-sized term factors (2026-12-15; before, the retry formed
++             * them three times, which doubled the peak memory of such a step) */
++            const StackMap map{c, grad_diag[c].data(), coeff};
++            TuckerTensor3D T = std::move(Tc[c]);
++            double e[3] = {estC[c][0], estC[c][1], estC[c][2]};
++            DenseMat Ypc[3];
++            for (int k = 0; k < 3; k++) {
++              const DenseMat& Ya = Yall_c[c][k];
++              const int pr = lF[c][k] < dim[c][k] ? PR : 0;
++              assert(Ya.rows == dim[c][k] && Ya.cols >= lF[c][k] + pr);
++              Ypc[k] = DenseMat(Ya.rows, pr);
++              std::copy(Ya.data.begin() + (size_t)Ya.rows * lF[c][k],
++                        Ya.data.begin() + (size_t)Ya.rows * (lF[c][k] + pr), Ypc[k].data.begin());
++            }
++            tucker_sum_power_step(st, T, Ypc, e, &map, &su[c]);
++            if (too_narrow(T, rc, e, fused_gap_tol)) {
++              if (rp.enabled) rp.retries[RoundProfile::FUSED]++;
++              tucker_sum_power_step(st, T, Ypc, e, &map, &su[c]);
++            }
++            RoundPhaseTimer pt(RoundProfile::TRUNC);
++            Rc[c] = truncate_small_core_gram(T, rc, nullptr);
++            continue;
++          }
++          /* DLRA_ROUND_RETRY=double (runs before 2026-12-13): a fresh sketch of
++           * twice the width, on the mapped factors */
+           if (outer) {
+             /* factored stacks with mode c mapped by the gradient and the
+              * coefficients times coeff, plus the u*_c stack: the retry never
+@@ -1762,31 +1794,8 @@ class LowRankPoissonSolver {
+             for (const auto& s0 : su[c]) stc.push_back(s0);
+           } else {
+             groups = face_groups(c, groups_with_factors(), *star[c], coeff);
+-            if (power) stc = tucker_sum_stacks(groups);
+           }
+-          if (power) {
+-            /* projected power steps on the joint projection of target c, at
+-             * the same width, re-checked against the probe sketches of the
+-             * joint pass (at most two steps, as in round_tucker_sum_stacks) */
+-            DenseMat Ypc[3];
+-            for (int k = 0; k < 3; k++) {
+-              const DenseMat& Ya = Yall_c[c][k];
+-              const int pr = lF[c][k] < dim[c][k] ? PR : 0;
+-              assert(Ya.rows == dim[c][k] && Ya.cols >= lF[c][k] + pr);
+-              Ypc[k] = DenseMat(Ya.rows, pr);
+-              std::copy(Ya.data.begin() + (size_t)Ya.rows * lF[c][k],
+-                        Ya.data.begin() + (size_t)Ya.rows * (lF[c][k] + pr), Ypc[k].data.begin());
+-            }
+-            TuckerTensor3D T = std::move(Tc[c]);
+-            double e[3] = {estC[c][0], estC[c][1], estC[c][2]};
+-            tucker_sum_power_step(stc, T, Ypc, e);
+-            if (too_narrow(T, rc, e, fused_gap_tol)) {
+-              if (rp.enabled) rp.retries[RoundProfile::FUSED]++;
+-              tucker_sum_power_step(stc, T, Ypc, e);
+-            }
+-            RoundPhaseTimer pt(RoundProfile::TRUNC);
+-            Rc[c] = truncate_small_core_gram(T, rc, nullptr);
+-          } else if (outer) {
++          if (outer) {
+             Rc[c] = round_tucker_sum_stacks(stc, dim[c], rc, os2, rseed + (uint64_t)(c + 1),
+                                             fused_gap_tol);
+           } else {
+diff --git a/PSI-BOIL/Src/DLRA/tucker.h b/PSI-BOIL/Src/DLRA/tucker.h
+index 4059f98..b3d0e2b 100644
+--- a/PSI-BOIL/Src/DLRA/tucker.h
++++ b/PSI-BOIL/Src/DLRA/tucker.h
+@@ -2321,6 +2321,30 @@ inline DenseMat tucker_sum_sketch_mode(const std::vector<TuckerSumStack>& st, in
+   return Y;
+ }
+ 
++/* A map applied on the fly to all stacks of one call (2026-12-15): their
++ * coefficients times coef, and on mode `mode` the factor D F instead of F, with
++ * (D F)(i, :) = scale[i] F(i+1, :), i = 0 .. n - 2 (n the rows of F): the face
++ * values of a cell-centred factor, i.e. the gradient of the joint corrector.
++ * tucker_sum_project_onto and tucker_sum_power_step apply D to their small
++ * products with the factors (through D^T Q and D (F E)), so that the
++ * corrector's retry neither forms nor copies the mapped factors; before, the
++ * retry built them three times (full term factors, mapped groups, stacks),
++ * which doubled the peak memory of a step with a retried correction rounding
++ * (632 against about 310 MiB at N = 4096, r = 24). */
++struct StackMap {
++  int mode = -1;
++  const double* scale = nullptr;
++  double coef = 1.0;
++};
++
++/* D^T Q for StackMap D: row 0 zero, row i = g[i-1] Q(i-1, :), i = 1 .. Q.rows. */
++inline DenseMat stack_map_transpose(const double* g, const DenseMat& Q) {
++  DenseMat R(Q.rows + 1, Q.cols);
++  for (int a = 0; a < Q.cols; a++)
++    for (int i = 1; i <= Q.rows; i++) R(i, a) = g[i - 1] * Q(i - 1, a);
++  return R;
++}
++
+ /* core += alpha * (sum of the stacks) x_0 B_0^T x_1 B_1^T x_2 B_2^T, with
+  * B_k = out.U[k] (n_k x l_k; orthonormal for a projection, but any matrix
+  * works) and out.core of size l_0 l_1 l_2 (zero it first for a plain
+@@ -2328,12 +2352,20 @@ inline DenseMat tucker_sum_sketch_mode(const std::vector<TuckerSumStack>& st, in
+  *   P_k = B_k^T S_k                                   (l_k x T r_k, one GEMM per mode)
+  *   Z_t = P_0,t C_(0)                                 (l0 x r1 r2)
+  *   X_t(:,:,c) = Z_t(:,:,c) P_1,t^T                   (l0 x l1)
+- *   core += [X_t]_t [alpha coef_t P_2,t]_t^T          (l0 l1 x l2, one GEMM per chunk) */
++ *   core += [X_t]_t [alpha coef_t P_2,t]_t^T          (l0 l1 x l2, one GEMM per chunk)
++ * With a StackMap, B_k is replaced by D^T B_k on the mapped mode and alpha by
++ * alpha * map->coef. */
+ inline void tucker_sum_project_onto(const std::vector<TuckerSumStack>& st, TuckerTensor3D& out,
+-                                    double alpha = 1.0) {
++                                    double alpha = 1.0, const StackMap* map = nullptr) {
+   const int l0 = out.U[0].cols, l1 = out.U[1].cols, l2 = out.U[2].cols;
+   assert(out.core.size() == (size_t)l0 * l1 * l2);
+   std::vector<double> P[3], Z, X;
++  DenseMat Bmap;
++  if (map && map->mode >= 0) Bmap = stack_map_transpose(map->scale, out.U[map->mode]);
++  auto Bmat = [&](int k) -> const DenseMat& {
++    return (map && k == map->mode) ? Bmap : out.U[k];
++  };
++  if (map) alpha *= map->coef;
+   /* factored stacks: B_k^T outer_k once per distinct outer (the stacks of one
+    * sum share it) */
+   std::vector<const DenseMat*> outs;
+@@ -2343,9 +2375,9 @@ inline void tucker_sum_project_onto(const std::vector<TuckerSumStack>& st, Tucke
+     outs.push_back(o);
+     for (int k = 0; k < 3; k++) {
+       const int lk = out.U[k].cols, dk = o[k].cols;
+-      assert(out.U[k].rows == o[k].rows);
++      assert(Bmat(k).rows == o[k].rows);
+       std::vector<double> B((size_t)lk * dk);
+-      tsum_dgemm('T', 'N', lk, dk, o[k].rows, 1.0, out.U[k].ptr(), o[k].rows, o[k].ptr(),
++      tsum_dgemm('T', 'N', lk, dk, o[k].rows, 1.0, Bmat(k).ptr(), o[k].rows, o[k].ptr(),
+                  o[k].rows, 0.0, B.data(), lk);
+       bto.push_back(std::move(B));
+     }
+@@ -2364,8 +2396,8 @@ inline void tucker_sum_project_onto(const std::vector<TuckerSumStack>& st, Tucke
+         tsum_dgemm('N', 'N', lk, T * g.r[k], nk, 1.0, BtO.data(), lk, s.S[k].ptr(), nk,
+                    0.0, P[k].data(), lk);
+       } else {
+-        assert(out.U[k].rows == nk);
+-        tsum_dgemm('T', 'N', lk, T * g.r[k], nk, 1.0, out.U[k].ptr(), nk, s.S[k].ptr(), nk,
++        assert(Bmat(k).rows == nk);
++        tsum_dgemm('T', 'N', lk, T * g.r[k], nk, 1.0, Bmat(k).ptr(), nk, s.S[k].ptr(), nk,
+                    0.0, P[k].data(), lk);
+       }
+     }
+@@ -2604,27 +2636,39 @@ inline bool round_retry_power() {
+  * B x_2 P_2,t^T serves modes 0 and 1.  Per term about two to three exact
+  * projections, plus the N-sized products Q^T A and A E.  If probe_cols holds
+  * the probe sketches of the first pass, resid_est receives the estimate of the
+- * energy the new ranges miss, as in tucker_sum_range. */
++ * energy the new ranges miss, as in tucker_sum_range.  With a StackMap, the
++ * stacks of st enter mapped (D on mode map->mode, coefficients times map->coef)
++ * and those of *plain as they are: the sum is then map(st) + plain. */
+ inline void tucker_sum_power_step(const std::vector<TuckerSumStack>& st, TuckerTensor3D& T,
+                                   const DenseMat* probe_cols = nullptr,
+-                                  double* resid_est = nullptr) {
++                                  double* resid_est = nullptr, const StackMap* map = nullptr,
++                                  const std::vector<TuckerSumStack>* plain = nullptr) {
+   const int l[3] = {T.r[0], T.r[1], T.r[2]};
+   const int n[3] = {T.n[0], T.n[1], T.n[2]};
++  const int mm = map ? map->mode : -1;               /* the mapped mode of st */
+   DenseMat Y[3];
+   {
+     RoundPhaseTimer pt(RoundProfile::POWER);
+     for (int k = 0; k < 3; k++) Y[k] = DenseMat(n[k], l[k]);
++    DenseMat Qmap;                                    /* D^T Q on the mapped mode */
++    if (mm >= 0) Qmap = stack_map_transpose(map->scale, T.U[mm]);
++    auto Qmat = [&](int k, bool mapped) -> const DenseMat& {
++      return (mapped && k == mm) ? Qmap : T.U[k];
++    };
+     /* factored stacks: Q_k^T outer_k once per distinct outer, and the
+      * products with the term factors accumulated in the outer's coordinates */
+-    std::vector<const DenseMat*> outs;
++    std::vector<std::pair<const DenseMat*, bool>> outs;
+     std::vector<DenseMat> QtO, Yd;                    /* [3 i + k] */
+-    auto outer_index = [&](const DenseMat* o) {
+-      for (size_t i = 0; i < outs.size(); i++) if (outs[i] == o) return (int)i;
+-      outs.push_back(o);
++    auto outer_index = [&](const DenseMat* o, bool mapped) {
++      for (size_t i = 0; i < outs.size(); i++)
++        if (outs[i].first == o && outs[i].second == mapped) return (int)i;
++      outs.emplace_back(o, mapped);
+       for (int k = 0; k < 3; k++) {
++        const DenseMat& Qk = Qmat(k, mapped);
++        assert(Qk.rows == o[k].rows);
+         DenseMat B(l[k], o[k].cols);
+-        tsum_dgemm('T', 'N', l[k], o[k].cols, n[k], 1.0, T.U[k].ptr(), n[k], o[k].ptr(), n[k],
+-                   0.0, B.ptr(), l[k]);
++        tsum_dgemm('T', 'N', l[k], o[k].cols, o[k].rows, 1.0, Qk.ptr(), o[k].rows, o[k].ptr(),
++                   o[k].rows, 0.0, B.ptr(), l[k]);
+         QtO.push_back(std::move(B));
+         Yd.push_back(DenseMat(o[k].cols, l[k]));
+       }
+@@ -2633,7 +2677,8 @@ inline void tucker_sum_power_step(const std::vector<TuckerSumStack>& st, TuckerT
+     const double* B = T.core.data();
+     const int dB[3] = {l[0], l[1], l[2]};
+     std::vector<double> P[3], E[3], B2, B0, G;
+-    for (const auto& s : st) {
++    DenseMat W;                                       /* S_k E_k before D, mapped mode */
++    auto one_stack = [&](const TuckerSumStack& s, bool mapped) {
+       const TuckerSumGroup& g = *s.g;
+       const int Tn = (int)s.act.size();
+       const int r0 = g.r[0], r1 = g.r[1], r2 = g.r[2];
+@@ -2642,11 +2687,12 @@ inline void tucker_sum_power_step(const std::vector<TuckerSumStack>& st, TuckerT
+         const int sr = s.S[k].rows;
+         P[k].resize((size_t)l[k] * Tn * rr[k]);
+         if (s.outer)
+-          tsum_dgemm('N', 'N', l[k], Tn * rr[k], sr, 1.0, QtO[3 * outer_index(s.outer) + k].ptr(),
+-                     l[k], s.S[k].ptr(), sr, 0.0, P[k].data(), l[k]);
+-        else
+-          tsum_dgemm('T', 'N', l[k], Tn * rr[k], sr, 1.0, T.U[k].ptr(), sr, s.S[k].ptr(), sr,
++          tsum_dgemm('N', 'N', l[k], Tn * rr[k], sr, 1.0,
++                     QtO[3 * outer_index(s.outer, mapped) + k].ptr(), l[k], s.S[k].ptr(), sr,
+                      0.0, P[k].data(), l[k]);
++        else
++          tsum_dgemm('T', 'N', l[k], Tn * rr[k], sr, 1.0, Qmat(k, mapped).ptr(), sr, s.S[k].ptr(),
++                     sr, 0.0, P[k].data(), l[k]);
+         E[k].assign((size_t)Tn * rr[k] * l[k], 0.0);   /* (Tn r_k) x l_k, block t = coef_t E_t */
+       }
+       B2.resize((size_t)l[0] * l[1] * r2);
+@@ -2655,7 +2701,7 @@ inline void tucker_sum_power_step(const std::vector<TuckerSumStack>& st, TuckerT
+                         (size_t)r0 * r1 * l[2]));
+       const int dB2[3] = {l[0], l[1], r2}, dB0[3] = {r0, l[1], l[2]};
+       for (int t = 0; t < Tn; t++) {
+-        const double c = g.coef[s.act[t]];
++        const double c = g.coef[s.act[t]] * (mapped ? map->coef : 1.0);
+         const double* P0 = P[0].data() + (size_t)t * r0 * l[0];   /* l0 x r0 */
+         const double* P1 = P[1].data() + (size_t)t * r1 * l[1];
+         const double* P2 = P[2].data() + (size_t)t * r2 * l[2];
+@@ -2678,15 +2724,38 @@ inline void tucker_sum_power_step(const std::vector<TuckerSumStack>& st, TuckerT
+       }
+       for (int k = 0; k < 3; k++) {                    /* Y_k += S_k E_k */
+         const int sr = s.S[k].rows;
+-        DenseMat& Yt = s.outer ? Yd[3 * outer_index(s.outer) + k] : Y[k];
++        if (!s.outer && mapped && k == mm) {           /* Y_k += D (S_k E_k) */
++          W = DenseMat(sr, l[k]);
++          tsum_dgemm('N', 'N', sr, l[k], Tn * rr[k], 1.0, s.S[k].ptr(), sr, E[k].data(),
++                     Tn * rr[k], 0.0, W.ptr(), sr);
++          assert(sr == n[k] + 1);
++          for (int a = 0; a < l[k]; a++)
++            for (int i = 0; i < n[k]; i++) Y[k](i, a) += map->scale[i] * W(i + 1, a);
++          continue;
++        }
++        DenseMat& Yt = s.outer ? Yd[3 * outer_index(s.outer, mapped) + k] : Y[k];
+         tsum_dgemm('N', 'N', sr, l[k], Tn * rr[k], 1.0, s.S[k].ptr(), sr, E[k].data(), Tn * rr[k],
+                    1.0, Yt.ptr(), sr);
+       }
+-    }
++    };
++    for (const auto& s : st) one_stack(s, map != nullptr);
++    if (plain)
++      for (const auto& s : *plain) one_stack(s, false);
+     for (size_t i = 0; i < outs.size(); i++)
+-      for (int k = 0; k < 3; k++)
+-        tsum_dgemm('N', 'N', n[k], l[k], outs[i][k].cols, 1.0, outs[i][k].ptr(), n[k],
+-                   Yd[3 * i + k].ptr(), outs[i][k].cols, 1.0, Y[k].ptr(), n[k]);
++      for (int k = 0; k < 3; k++) {
++        const DenseMat& o = outs[i].first[k];
++        if (!(outs[i].second && k == mm)) {
++          tsum_dgemm('N', 'N', n[k], l[k], o.cols, 1.0, o.ptr(), n[k],
++                     Yd[3 * i + k].ptr(), o.cols, 1.0, Y[k].ptr(), n[k]);
++          continue;
++        }
++        W = DenseMat(o.rows, l[k]);                    /* Y_k += D (outer_k Yd) */
++        tsum_dgemm('N', 'N', o.rows, l[k], o.cols, 1.0, o.ptr(), o.rows,
++                   Yd[3 * i + k].ptr(), o.cols, 0.0, W.ptr(), o.rows);
++        assert(o.rows == n[k] + 1);
++        for (int a = 0; a < l[k]; a++)
++          for (int r = 0; r < n[k]; r++) Y[k](r, a) += map->scale[r] * W(r + 1, a);
++      }
+   }
+   for (int k = 0; k < 3; k++) {
+     if (l[k] >= n[k]) continue;                        /* full range: nothing to improve */
+@@ -2707,7 +2776,8 @@ inline void tucker_sum_power_step(const std::vector<TuckerSumStack>& st, TuckerT
+   }
+   RoundPhaseTimer pt_project(RoundProfile::PROJECT);
+   T.core.assign((size_t)l[0] * l[1] * l[2], 0.0);
+-  tucker_sum_project_onto(st, T);
++  tucker_sum_project_onto(st, T, 1.0, map);
++  if (plain) tucker_sum_project_onto(*plain, T);
+ }
+ 
+ /* A-posteriori width check (Halko-Martinsson-Tropp's estimator): the sketch is

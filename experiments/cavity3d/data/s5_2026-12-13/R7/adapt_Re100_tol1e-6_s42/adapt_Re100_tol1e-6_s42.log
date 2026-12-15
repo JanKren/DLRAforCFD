@@ -1,0 +1,64 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:27:32+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 cavity_rank_adaptive 100 64 1e-6 8 2 48
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_SEED=42
+  env         : DLRA_ADAPT_TSV=ranks.tsv
+  env         : DLRA_REF=fft:etd2:inc
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Rank-adaptive V-DEIM demo: Re=100 N=64 tol=1.0e-06 r_init=8 r in [2,48]
+================================================================
+  Poisson exp-sum: L = 8 terms (relative error target delta)
+  dt=4.687e-03 n_steps=2134 p_rank=48 seed=42
+  step 100/2134 t=0.469  u=(21,9,18) v=(25,11,22) w=(21,10,18)  KE=1.6101e-02 div=8.00e-06
+  step 200/2134 t=0.937  u=(20,9,18) v=(25,11,21) w=(21,10,18)  KE=1.9992e-02 div=1.88e-05
+  step 300/2134 t=1.406  u=(19,10,19) v=(24,12,21) w=(20,10,18)  KE=2.2091e-02 div=6.45e-06
+  step 400/2134 t=1.875  u=(20,10,19) v=(23,11,23) w=(20,10,20)  KE=2.3395e-02 div=1.34e-05
+  step 500/2134 t=2.344  u=(19,10,18) v=(23,11,20) w=(20,10,18)  KE=2.4262e-02 div=1.10e-05
+  step 600/2134 t=2.813  u=(21,10,19) v=(24,11,20) w=(21,10,18)  KE=2.4862e-02 div=1.18e-05
+  step 700/2134 t=3.281  u=(21,10,18) v=(24,11,22) w=(21,10,19)  KE=2.5284e-02 div=1.39e-05
+  step 800/2134 t=3.750  u=(21,10,19) v=(24,11,22) w=(21,10,19)  KE=2.5583e-02 div=1.04e-05
+  step 900/2134 t=4.219  u=(21,10,18) v=(24,11,21) w=(21,10,18)  KE=2.5796e-02 div=9.24e-06
+  step 1000/2134 t=4.688  u=(21,10,19) v=(24,11,21) w=(21,11,18)  KE=2.5947e-02 div=7.41e-06
+  step 1100/2134 t=5.156  u=(21,10,18) v=(24,12,21) w=(21,11,19)  KE=2.6054e-02 div=1.04e-05
+  step 1200/2134 t=5.625  u=(20,10,18) v=(24,12,22) w=(21,11,18)  KE=2.6130e-02 div=2.28e-05
+  step 1300/2134 t=6.094  u=(20,10,19) v=(24,12,22) w=(21,11,19)  KE=2.6184e-02 div=1.33e-05
+  step 1400/2134 t=6.563  u=(20,10,19) v=(23,12,22) w=(21,11,19)  KE=2.6222e-02 div=9.01e-06
+  step 1500/2134 t=7.031  u=(21,10,19) v=(24,13,21) w=(21,11,18)  KE=2.6249e-02 div=9.98e-06
+  step 1600/2134 t=7.500  u=(21,10,19) v=(25,12,21) w=(21,11,18)  KE=2.6269e-02 div=8.52e-06
+  step 1700/2134 t=7.969  u=(21,10,18) v=(24,13,21) w=(21,11,18)  KE=2.6282e-02 div=1.24e-05
+  step 1800/2134 t=8.438  u=(20,10,18) v=(24,13,21) w=(21,11,18)  KE=2.6292e-02 div=1.30e-05
+  step 1900/2134 t=8.906  u=(20,10,19) v=(24,12,21) w=(21,11,19)  KE=2.6299e-02 div=1.17e-05
+  step 2000/2134 t=9.375  u=(21,10,18) v=(25,12,21) w=(21,11,18)  KE=2.6304e-02 div=3.32e-05
+  step 2100/2134 t=9.844  u=(21,10,18) v=(24,13,21) w=(21,11,18)  KE=2.6307e-02 div=1.51e-05
+  step 2134/2134 t=10.003  u=(21,10,18) v=(24,13,21) w=(21,11,18)  KE=2.6308e-02 div=1.21e-05
+  final rank r_u=(21,10,18) r_v=(24,13,21) r_w=(21,11,18) diverged=0
+  [fom_cache] no cache file at 'data/fom_cache_Re100_N64_v3_sync_ref-fft-etd2-inc.bin' — recomputing
+    spectral reference etd2 (incremental pressure)
+    FOM step 500/2134, KE=2.421206e-02, dKE/KE=1.00e+00
+    FOM step 1000/2134, KE=2.589598e-02, dKE/KE=6.50e-02
+    FOM step 1500/2134, KE=2.619795e-02, dKE/KE=1.15e-02
+    FOM step 2000/2134, KE=2.625232e-02, dKE/KE=2.07e-03
+  [fom_cache] SAVED Re=100 N=64  (complete, 2134 steps, KE=2.625676e-02)
+  clean ||Y - T_r X_FOM||/||.|| at the adapted rank = 1.0056e-05
+  ||Y - X_FOM||/||X_FOM|| (untruncated reference)   = 1.0106e-05
+  Wrote ranks.tsv

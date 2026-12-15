@@ -1,0 +1,1 @@
+env DLRA_DT_PARABOLIC=0 DLRA_AKFINE_SRC=<repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq256_T10/data/akwp_fom_Re1000_N256.bin DLRA_T_END=0.01728515625 DLRA_AKFINE_WARMUP=5 DLRA_AKWP_SNAP=1e9 taskset -c 2 <repo>/experiments/cavity3d/data/s5_fine_time_2026-12-15/bin/benchmark_dlra_c376698 akfine 256 512 32 1000

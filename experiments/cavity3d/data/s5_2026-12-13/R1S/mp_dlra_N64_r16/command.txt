@@ -1,0 +1,1 @@
+env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 DLRA_MEMPROBE_PROFILE=1 DLRA_PROFILE_SKIP=100 DLRA_ROUND_PROFILE=1 taskset -c 2 /usr/bin/time -v <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 memprobe dlra 64 16 200  (VmRSS sampled every 10 ms into rss<k>.tsv)

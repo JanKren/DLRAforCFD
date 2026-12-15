@@ -1,0 +1,68 @@
+[2026-12-15T11:42:17+01:00] waiting for an idle machine (load 1.35, 0 solver processes)
+[2026-12-15T11:44:17+01:00] time: N=1024 r=24 PAR=0.0768 rep 1
+  stepping wall time 5.8 s (233.66 ms/step over 25 steps), resident 193.1 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T11:44:48+01:00] waiting for an idle machine (load 1.01, 0 solver processes)
+[2026-12-15T11:46:48+01:00] time: N=1024 r=24 PAR=0.0768 rep 2
+  stepping wall time 7.3 s (292.59 ms/step over 25 steps), resident 193.2 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T11:47:22+01:00] waiting for an idle machine (load 1.25, 0 solver processes)
+[2026-12-15T11:49:22+01:00] waiting for an idle machine (load 3.11, 0 solver processes)
+[2026-12-15T11:51:22+01:00] waiting for an idle machine (load 1.36, 0 solver processes)
+[2026-12-15T11:53:22+01:00] waiting for an idle machine (load 2.96, 0 solver processes)
+[2026-12-15T11:55:22+01:00] time: N=1024 r=24 PAR=0.0768 rep 3
+  stepping wall time 5.9 s (235.56 ms/step over 25 steps), resident 193.2 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T11:55:52+01:00] waiting for an idle machine (load 1.10, 0 solver processes)
+[2026-12-15T11:57:52+01:00] waiting for an idle machine (load 1.79, 0 solver processes)
+[2026-12-15T11:59:52+01:00] time: N=512 r=48 PAR=0 rep 1
+  stepping wall time 38.3 s (1530.56 ms/step over 25 steps), resident 326.5 MiB, peak RSS 867.2 MiB (includes the coarse start)
+[2026-12-15T12:01:05+01:00] time: N=512 r=48 PAR=0 rep 2
+  stepping wall time 38.3 s (1532.60 ms/step over 25 steps), resident 326.6 MiB, peak RSS 867.4 MiB (includes the coarse start)
+[2026-12-15T12:02:17+01:00] waiting for an idle machine (load 1.19, 0 solver processes)
+[2026-12-15T12:04:17+01:00] time: N=512 r=48 PAR=0 rep 3
+  stepping wall time 39.1 s (1563.13 ms/step over 25 steps), resident 326.5 MiB, peak RSS 867.2 MiB (includes the coarse start)
+[2026-12-15T12:05:31+01:00] time: N=1024 r=32 PAR=0 rep 1
+  stepping wall time 13.3 s (530.20 ms/step over 25 steps), resident 248.9 MiB, peak RSS 866.5 MiB (includes the coarse start)
+[2026-12-15T12:06:13+01:00] time: N=1024 r=32 PAR=0 rep 2
+  stepping wall time 13.2 s (529.59 ms/step over 25 steps), resident 248.8 MiB, peak RSS 866.4 MiB (includes the coarse start)
+[2026-12-15T12:06:55+01:00] waiting for an idle machine (load 1.00, 0 solver processes)
+[2026-12-15T12:08:55+01:00] time: N=1024 r=32 PAR=0 rep 3
+  stepping wall time 12.9 s (516.73 ms/step over 25 steps), resident 249.0 MiB, peak RSS 866.6 MiB (includes the coarse start)
+[2026-12-15T12:09:35+01:00] time: N=1024 r=24 PAR=0.1536 rep 1
+  stepping wall time 6.1 s (242.54 ms/step over 25 steps), resident 196.1 MiB, peak RSS 865.4 MiB (includes the coarse start)
+[2026-12-15T12:10:06+01:00] time: N=1024 r=24 PAR=0.1536 rep 2
+  stepping wall time 6.1 s (244.01 ms/step over 25 steps), resident 195.9 MiB, peak RSS 865.2 MiB (includes the coarse start)
+[2026-12-15T12:10:37+01:00] waiting for an idle machine (load 1.05, 0 solver processes)
+[2026-12-15T12:12:37+01:00] time: N=1024 r=24 PAR=0.1536 rep 3
+  stepping wall time 6.0 s (240.00 ms/step over 25 steps), resident 196.0 MiB, peak RSS 865.2 MiB (includes the coarse start)
+[2026-12-15T12:13:09+01:00] time: N=512 r=32 PAR=0.0768 rep 1
+  stepping wall time 8.8 s (353.84 ms/step over 25 steps), resident 196.7 MiB, peak RSS 864.2 MiB (includes the coarse start)
+[2026-12-15T12:13:44+01:00] time: N=512 r=32 PAR=0.0768 rep 2
+  stepping wall time 8.9 s (355.76 ms/step over 25 steps), resident 196.6 MiB, peak RSS 864.1 MiB (includes the coarse start)
+[2026-12-15T12:14:19+01:00] time: N=512 r=32 PAR=0.0768 rep 3
+  stepping wall time 8.8 s (353.60 ms/step over 25 steps), resident 196.7 MiB, peak RSS 864.1 MiB (includes the coarse start)
+[2026-12-15T12:14:55+01:00] waiting for an idle machine (load 1.06, 0 solver processes)
+[2026-12-15T12:16:55+01:00] time: N=1024 r=24 PAR=0 rep 1
+  stepping wall time 6.2 s (246.30 ms/step over 25 steps), resident 196.6 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T12:17:26+01:00] time: N=1024 r=24 PAR=0 rep 2
+  stepping wall time 6.2 s (249.10 ms/step over 25 steps), resident 196.5 MiB, peak RSS 865.4 MiB (includes the coarse start)
+[2026-12-15T12:17:57+01:00] time: N=1024 r=24 PAR=0 rep 3
+  stepping wall time 6.2 s (247.44 ms/step over 25 steps), resident 196.7 MiB, peak RSS 865.4 MiB (includes the coarse start)
+[2026-12-15T12:18:28+01:00] time: N=512 r=32 PAR=0 rep 1
+  stepping wall time 9.1 s (364.44 ms/step over 25 steps), resident 199.2 MiB, peak RSS 864.2 MiB (includes the coarse start)
+[2026-12-15T12:19:03+01:00] time: N=512 r=32 PAR=0 rep 2
+  stepping wall time 9.1 s (362.18 ms/step over 25 steps), resident 199.3 MiB, peak RSS 864.2 MiB (includes the coarse start)
+[2026-12-15T12:19:38+01:00] time: N=512 r=32 PAR=0 rep 3
+  stepping wall time 9.1 s (362.15 ms/step over 25 steps), resident 199.4 MiB, peak RSS 864.4 MiB (includes the coarse start)
+[2026-12-15T12:20:13+01:00] waiting for an idle machine (load 1.11, 0 solver processes)
+[2026-12-15T12:22:13+01:00] time: N=512 r=24 PAR=0.0768 rep 1
+  stepping wall time 3.9 s (157.56 ms/step over 25 steps), resident 155.5 MiB, peak RSS 863.3 MiB (includes the coarse start)
+[2026-12-15T12:22:43+01:00] time: N=512 r=24 PAR=0.0768 rep 2
+  stepping wall time 4.0 s (159.90 ms/step over 25 steps), resident 155.5 MiB, peak RSS 863.5 MiB (includes the coarse start)
+[2026-12-15T12:23:11+01:00] time: N=512 r=24 PAR=0.0768 rep 3
+  stepping wall time 4.0 s (158.72 ms/step over 25 steps), resident 155.4 MiB, peak RSS 863.4 MiB (includes the coarse start)
+[2026-12-15T12:23:40+01:00] time: N=512 r=24 PAR=0 rep 1
+  stepping wall time 4.1 s (165.47 ms/step over 25 steps), resident 157.2 MiB, peak RSS 863.2 MiB (includes the coarse start)
+[2026-12-15T12:24:09+01:00] waiting for an idle machine (load 1.12, 0 solver processes)
+[2026-12-15T12:26:09+01:00] time: N=512 r=24 PAR=0 rep 2
+  stepping wall time 4.1 s (163.32 ms/step over 25 steps), resident 157.2 MiB, peak RSS 863.3 MiB (includes the coarse start)
+[2026-12-15T12:26:38+01:00] time: N=512 r=24 PAR=0 rep 3
+  stepping wall time 4.1 s (164.75 ms/step over 25 steps), resident 157.2 MiB, peak RSS 863.4 MiB (includes the coarse start)

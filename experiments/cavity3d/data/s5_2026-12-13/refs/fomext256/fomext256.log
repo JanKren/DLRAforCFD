@@ -1,0 +1,57 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-14T05:15:21+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 akwp fomfft 256 1000
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_T_END=17
+  env         : DLRA_AKWP_FOM=etd2:inc
+  env         : DLRA_AKWP_START=<repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq256_T10/src/data/velfield_Re1000_N256.bin
+  env         : DLRA_AKWP_SNAP=1
+  env         : DLRA_AKWP_SNAP_FROM=10
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Work-precision run: fomfft N=256 Re=1000
+================================================================
+  dt=1.1719e-03, T=17.00, 14507 steps
+  continuation start from <repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq256_T10/src/data/velfield_Re1000_N256.bin
+  spectral FOM etd2, incremental pressure; FFTW planning 15.18 s
+  start: KE 2.20828286e-02, max|div| 1.35e-13
+    step 1450/14507  t=1.699  KE=2.21771009e-02
+    step 2900/14507  t=3.398  KE=2.22030614e-02
+    step 4350/14507  t=5.098  KE=2.22181987e-02
+    step 5800/14507  t=6.797  KE=2.22266839e-02
+    step 7250/14507  t=8.496  KE=2.22317812e-02
+    snapshot 9 at t=10.000
+    step 8700/14507  t=10.195  KE=2.22352801e-02
+    snapshot 10 at t=11.000
+    step 10150/14507  t=11.895  KE=2.22379425e-02
+    snapshot 11 at t=12.000
+    snapshot 12 at t=13.000
+    step 11600/14507  t=13.594  KE=2.22397400e-02
+    snapshot 13 at t=14.000
+    snapshot 14 at t=15.000
+    step 13050/14507  t=15.293  KE=2.22406561e-02
+    snapshot 15 at t=16.000
+    step 14500/14507  t=16.992  KE=2.22411430e-02
+    snapshot 16 at t=17.000
+  Wrote data/akwp_fomfft_Re1000_N256.csv
+  Wrote data/akwp_fom_Re1000_N256.bin
+  stepping wall time 75982.3 s (5237.63 ms/step), final KE=2.22411450e-02, dKE/KE over the last 1% of steps 1.86e-06, peak RSS 4622.2 MB

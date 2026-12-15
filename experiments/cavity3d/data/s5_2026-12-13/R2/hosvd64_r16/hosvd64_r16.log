@@ -1,0 +1,196 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T22:04:48+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 akwp dlra 64 16 1000
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_PROJ_DIAG=1
+  env         : DLRA_DIV_DIAG=1
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_T_END=23
+  env         : DLRA_AKWP_START=<repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq64_T15_ranks/src/data/velfield_Re1000_N64.bin
+  env         : DLRA_AKWP_SNAP=0.25
+  env         : DLRA_AKWP_SNAP_TK=1
+  env         : DLRA_AKWP_SNAP_DENSE=1
+  env         : DLRA_NORMAL_DIAG=10
+  env         : DLRA_CORR_DIAG=1
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Work-precision run: dlra N=64 r=16 Re=1000
+================================================================
+  dt=4.6875e-03, T=23.00, 4907 steps
+  continuation start from <repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq64_T15_ranks/src/data/velfield_Re1000_N64.bin
+  Poisson exp-sum: L = 8 terms (relative error target delta)
+  start: comp 0 rank-16 HOSVD error 4.372e-04 (relative)
+  start: comp 1 rank-16 HOSVD error 2.001e-03 (relative)
+  start: comp 2 rank-16 HOSVD error 7.449e-04 (relative)
+  diagnostics -> data/akwp_diag_Re1000_N64_r16.csv (proj 1, div 1, normal 1, corr 1)
+    snapshot 0 at t=0.248 (Tucker only)
+    snapshot 1 at t=0.502 (Tucker only)
+    snapshot 2 at t=0.750 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap3.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap3.csv
+    snapshot 3 at t=0.998
+    snapshot 4 at t=1.252 (Tucker only)
+    snapshot 5 at t=1.500 (Tucker only)
+    snapshot 6 at t=1.748 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap7.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap7.csv
+    snapshot 7 at t=2.002
+    snapshot 8 at t=2.250 (Tucker only)
+    step 490/4907  t=2.297  div=0.00e+00
+    snapshot 9 at t=2.498 (Tucker only)
+    snapshot 10 at t=2.752 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap11.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap11.csv
+    snapshot 11 at t=3.000
+    snapshot 12 at t=3.248 (Tucker only)
+    snapshot 13 at t=3.502 (Tucker only)
+    snapshot 14 at t=3.750 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap15.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap15.csv
+    snapshot 15 at t=3.998
+    snapshot 16 at t=4.252 (Tucker only)
+    snapshot 17 at t=4.500 (Tucker only)
+    step 980/4907  t=4.594  div=0.00e+00
+    snapshot 18 at t=4.748 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap19.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap19.csv
+    snapshot 19 at t=5.002
+    snapshot 20 at t=5.250 (Tucker only)
+    snapshot 21 at t=5.498 (Tucker only)
+    snapshot 22 at t=5.752 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap23.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap23.csv
+    snapshot 23 at t=6.000
+    snapshot 24 at t=6.248 (Tucker only)
+    snapshot 25 at t=6.502 (Tucker only)
+    snapshot 26 at t=6.750 (Tucker only)
+    step 1470/4907  t=6.891  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap27.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap27.csv
+    snapshot 27 at t=6.998
+    snapshot 28 at t=7.252 (Tucker only)
+    snapshot 29 at t=7.500 (Tucker only)
+    snapshot 30 at t=7.748 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap31.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap31.csv
+    snapshot 31 at t=8.002
+    snapshot 32 at t=8.250 (Tucker only)
+    snapshot 33 at t=8.498 (Tucker only)
+    snapshot 34 at t=8.752 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap35.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap35.csv
+    snapshot 35 at t=9.000
+    step 1960/4907  t=9.188  div=0.00e+00
+    snapshot 36 at t=9.248 (Tucker only)
+    snapshot 37 at t=9.502 (Tucker only)
+    snapshot 38 at t=9.750 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap39.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap39.csv
+    snapshot 39 at t=9.998
+    snapshot 40 at t=10.252 (Tucker only)
+    snapshot 41 at t=10.500 (Tucker only)
+    snapshot 42 at t=10.748 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap43.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap43.csv
+    snapshot 43 at t=11.002
+    snapshot 44 at t=11.250 (Tucker only)
+    step 2450/4907  t=11.484  div=0.00e+00
+    snapshot 45 at t=11.498 (Tucker only)
+    snapshot 46 at t=11.752 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap47.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap47.csv
+    snapshot 47 at t=12.000
+    snapshot 48 at t=12.248 (Tucker only)
+    snapshot 49 at t=12.502 (Tucker only)
+    snapshot 50 at t=12.750 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap51.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap51.csv
+    snapshot 51 at t=12.998
+    snapshot 52 at t=13.252 (Tucker only)
+    snapshot 53 at t=13.500 (Tucker only)
+    snapshot 54 at t=13.748 (Tucker only)
+    step 2940/4907  t=13.781  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap55.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap55.csv
+    snapshot 55 at t=14.002
+    snapshot 56 at t=14.250 (Tucker only)
+    snapshot 57 at t=14.498 (Tucker only)
+    snapshot 58 at t=14.752 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap59.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap59.csv
+    snapshot 59 at t=15.000
+    snapshot 60 at t=15.248 (Tucker only)
+    snapshot 61 at t=15.502 (Tucker only)
+    snapshot 62 at t=15.750 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap63.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap63.csv
+    snapshot 63 at t=15.998
+    step 3430/4907  t=16.078  div=0.00e+00
+    snapshot 64 at t=16.252 (Tucker only)
+    snapshot 65 at t=16.500 (Tucker only)
+    snapshot 66 at t=16.748 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap67.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap67.csv
+    snapshot 67 at t=17.002
+    snapshot 68 at t=17.250 (Tucker only)
+    snapshot 69 at t=17.498 (Tucker only)
+    snapshot 70 at t=17.752 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap71.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap71.csv
+    snapshot 71 at t=18.000
+    snapshot 72 at t=18.248 (Tucker only)
+    step 3920/4907  t=18.375  div=0.00e+00
+    snapshot 73 at t=18.502 (Tucker only)
+    snapshot 74 at t=18.750 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap75.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap75.csv
+    snapshot 75 at t=18.998
+    snapshot 76 at t=19.252 (Tucker only)
+    snapshot 77 at t=19.500 (Tucker only)
+    snapshot 78 at t=19.748 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap79.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap79.csv
+    snapshot 79 at t=20.002
+    snapshot 80 at t=20.250 (Tucker only)
+    snapshot 81 at t=20.498 (Tucker only)
+    step 4410/4907  t=20.672  div=0.00e+00
+    snapshot 82 at t=20.752 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap83.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap83.csv
+    snapshot 83 at t=21.000
+    snapshot 84 at t=21.248 (Tucker only)
+    snapshot 85 at t=21.502 (Tucker only)
+    snapshot 86 at t=21.750 (Tucker only)
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap87.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap87.csv
+    snapshot 87 at t=21.998
+    snapshot 88 at t=22.252 (Tucker only)
+    snapshot 89 at t=22.500 (Tucker only)
+    snapshot 90 at t=22.748 (Tucker only)
+    step 4900/4907  t=22.969  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap91.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16_snap91.csv
+    snapshot 91 at t=23.002
+  vs same-grid FOM (data/akwp_fom_Re1000_N64.bin): field u 3.021e-03 v 1.824e-02 w 4.145e-03
+  centreline vs same-grid FOM: u 1.295e-03  w 1.941e-03
+  Wrote data/akwp_dlra_Re1000_N64_r16.bin
+  Wrote data/akwp_dlra_Re1000_N64_r16.csv
+  stepping wall time 709.4 s (144.56 ms/step), final KE=1.98218475e-02, dKE/KE over the last 1% of steps 1.55e-05, peak RSS 85.0 MB

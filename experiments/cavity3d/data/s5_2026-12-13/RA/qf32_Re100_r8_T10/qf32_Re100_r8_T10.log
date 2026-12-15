@@ -1,0 +1,47 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:48:59+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 akwp dlra 32 8 100
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_PROJ_DIAG=1
+  env         : DLRA_DIV_DIAG=1
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_T_END=10
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Work-precision run: dlra N=32 r=8 Re=100
+================================================================
+  dt=9.3750e-03, T=10.00, 1067 steps
+  Poisson exp-sum: L = 7 terms (relative error target delta)
+  diagnostics -> data/akwp_diag_Re100_N32_r8.csv (proj 1, div 1, normal 0, corr 0)
+    step 106/1067  t=0.994  div=0.00e+00
+    step 212/1067  t=1.987  div=0.00e+00
+    step 318/1067  t=2.981  div=0.00e+00
+    step 424/1067  t=3.975  div=0.00e+00
+    step 530/1067  t=4.969  div=0.00e+00
+    step 636/1067  t=5.963  div=0.00e+00
+    step 742/1067  t=6.956  div=0.00e+00
+    step 848/1067  t=7.950  div=0.00e+00
+    step 954/1067  t=8.944  div=0.00e+00
+    step 1060/1067  t=9.938  div=0.00e+00
+  no data/akwp_fom_Re100_N32.bin -- run 'akwp fomfft 32 100' first for the same-grid comparison
+  Wrote data/akwp_dlra_Re100_N32_r8.bin
+  Wrote data/akwp_dlra_Re100_N32_r8.csv
+  stepping wall time 9.9 s (9.32 ms/step), final KE=2.50660357e-02, dKE/KE over the last 1% of steps 1.37e-04, peak RSS 17.9 MB

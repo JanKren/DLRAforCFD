@@ -1,0 +1,223 @@
+# 2026-12-14T05:15:25+01:00   05:15:25 up 2 days, 11:34,  1 user,  load average: 2.51, 2.88, 3.09
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-14T05:15:25+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_fine_2026-12-13/bin/benchmark_dlra_c376698 akfine 256 1024 32 1000
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_T_END=17
+  env         : DLRA_AKWP_SNAP=0.25
+  env         : DLRA_DT_PARABOLIC=0
+  env         : DLRA_AKFINE_SRC=<repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq256_T10/data/akwp_fom_Re1000_N256.bin
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Fine-grid continuation: DLRA N=1024 r=32 Re=1000 from N=256
+================================================================
+  dt=2.9297e-04 (|h nu lambda_max| = 3.69), T=17.00, 58027 steps, snapshots every 0.25
+  source <repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq256_T10/data/akwp_fom_Re1000_N256.bin
+  Poisson exp-sum: L = 13 terms (relative error target delta)
+  coarse comp 0: rank-32 HOSVD error 2.834e-06 (relative)
+  coarse comp 1: rank-32 HOSVD error 1.885e-05 (relative)
+  coarse comp 2: rank-32 HOSVD error 8.579e-06 (relative)
+  prolonged: KE 2.22377633e-02, |div|_L2 3.787e-01, ranks u (32,32,32)
+  projection pass 1: |div|_L2 1.136e-03, KE 2.22373190e-02
+  projection pass 2: |div|_L2 4.873e-04, KE 2.22373190e-02
+  projection pass 3: |div|_L2 3.259e-04, KE 2.22373190e-02
+  start-up 61.93 s, resident 188.4 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap0.csv
+    snapshot 0 at t=0.250: KE 2.23200061e-02, |div|_L2 1.465e-03, 990.9 ms/step, 249.0 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap1.csv
+    snapshot 1 at t=0.500: KE 2.23410039e-02, |div|_L2 2.456e-03, 999.7 ms/step, 248.9 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap2.csv
+    snapshot 2 at t=0.750: KE 2.23591433e-02, |div|_L2 1.727e-03, 999.8 ms/step, 249.4 MiB
+    step 2901/58027  t=0.850
+  Wrote data/akfine_Re1000_N1024_r32_snap3.csv
+    snapshot 3 at t=1.000: KE 2.23453628e-02, |div|_L2 1.559e-03, 1001.6 ms/step, 249.1 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap4.csv
+    snapshot 4 at t=1.250: KE 2.23410782e-02, |div|_L2 2.570e-03, 1002.2 ms/step, 249.4 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap5.csv
+    snapshot 5 at t=1.500: KE 2.23423699e-02, |div|_L2 2.491e-03, 1002.9 ms/step, 249.1 MiB
+    step 5802/58027  t=1.700
+  Wrote data/akfine_Re1000_N1024_r32_snap6.csv
+    snapshot 6 at t=1.750: KE 2.23399914e-02, |div|_L2 1.539e-03, 1003.8 ms/step, 249.1 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap7.csv
+    snapshot 7 at t=2.000: KE 2.23551723e-02, |div|_L2 3.040e-03, 1005.8 ms/step, 248.2 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap8.csv
+    snapshot 8 at t=2.250: KE 2.23540098e-02, |div|_L2 1.653e-03, 1008.3 ms/step, 249.3 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap9.csv
+    snapshot 9 at t=2.500: KE 2.23464216e-02, |div|_L2 2.063e-03, 1009.9 ms/step, 248.7 MiB
+    step 8703/58027  t=2.550
+  Wrote data/akfine_Re1000_N1024_r32_snap10.csv
+    snapshot 10 at t=2.750: KE 2.23518329e-02, |div|_L2 1.479e-03, 1010.5 ms/step, 249.5 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap11.csv
+    snapshot 11 at t=3.000: KE 2.23743322e-02, |div|_L2 2.328e-03, 1012.0 ms/step, 249.6 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap12.csv
+    snapshot 12 at t=3.250: KE 2.23721643e-02, |div|_L2 2.032e-03, 1013.6 ms/step, 249.8 MiB
+    step 11604/58027  t=3.400
+  Wrote data/akfine_Re1000_N1024_r32_snap13.csv
+    snapshot 13 at t=3.500: KE 2.23857619e-02, |div|_L2 2.469e-03, 1014.5 ms/step, 248.7 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap14.csv
+    snapshot 14 at t=3.750: KE 2.23938117e-02, |div|_L2 2.147e-03, 1015.0 ms/step, 248.8 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap15.csv
+    snapshot 15 at t=4.000: KE 2.23993989e-02, |div|_L2 1.812e-03, 1016.8 ms/step, 249.2 MiB
+    step 14505/58027  t=4.250
+  Wrote data/akfine_Re1000_N1024_r32_snap16.csv
+    snapshot 16 at t=4.250: KE 2.23785167e-02, |div|_L2 1.336e-03, 1017.3 ms/step, 249.5 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap17.csv
+    snapshot 17 at t=4.500: KE 2.23903793e-02, |div|_L2 1.568e-03, 1018.2 ms/step, 247.8 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap18.csv
+    snapshot 18 at t=4.750: KE 2.23945130e-02, |div|_L2 1.725e-03, 1019.4 ms/step, 249.2 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap19.csv
+    snapshot 19 at t=5.000: KE 2.23812383e-02, |div|_L2 1.710e-03, 1020.1 ms/step, 249.4 MiB
+    step 17406/58027  t=5.099
+  Wrote data/akfine_Re1000_N1024_r32_snap20.csv
+    snapshot 20 at t=5.250: KE 2.23916382e-02, |div|_L2 1.360e-03, 1020.0 ms/step, 248.5 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap21.csv
+    snapshot 21 at t=5.500: KE 2.23769799e-02, |div|_L2 1.693e-03, 1020.0 ms/step, 248.7 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap22.csv
+    snapshot 22 at t=5.750: KE 2.23879713e-02, |div|_L2 2.486e-03, 1019.7 ms/step, 249.1 MiB
+    step 20307/58027  t=5.949
+  Wrote data/akfine_Re1000_N1024_r32_snap23.csv
+    snapshot 23 at t=6.000: KE 2.23968932e-02, |div|_L2 2.112e-03, 1019.6 ms/step, 248.3 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap24.csv
+    snapshot 24 at t=6.250: KE 2.23804114e-02, |div|_L2 2.497e-03, 1019.8 ms/step, 248.7 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap25.csv
+    snapshot 25 at t=6.500: KE 2.23867352e-02, |div|_L2 1.624e-03, 1020.3 ms/step, 248.2 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap26.csv
+    snapshot 26 at t=6.750: KE 2.24114187e-02, |div|_L2 1.877e-03, 1020.7 ms/step, 249.0 MiB
+    step 23208/58027  t=6.799
+  Wrote data/akfine_Re1000_N1024_r32_snap27.csv
+    snapshot 27 at t=7.000: KE 2.24144764e-02, |div|_L2 1.417e-03, 1021.3 ms/step, 249.3 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap28.csv
+    snapshot 28 at t=7.250: KE 2.24215561e-02, |div|_L2 1.970e-03, 1022.6 ms/step, 247.6 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap29.csv
+    snapshot 29 at t=7.500: KE 2.24215567e-02, |div|_L2 1.521e-03, 1023.0 ms/step, 249.3 MiB
+    step 26109/58027  t=7.649
+  Wrote data/akfine_Re1000_N1024_r32_snap30.csv
+    snapshot 30 at t=7.750: KE 2.24072402e-02, |div|_L2 1.743e-03, 1023.0 ms/step, 248.9 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap31.csv
+    snapshot 31 at t=8.000: KE 2.24232006e-02, |div|_L2 1.381e-03, 1023.1 ms/step, 249.1 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap32.csv
+    snapshot 32 at t=8.250: KE 2.24245292e-02, |div|_L2 1.759e-03, 1022.7 ms/step, 248.0 MiB
+    step 29010/58027  t=8.499
+  Wrote data/akfine_Re1000_N1024_r32_snap33.csv
+    snapshot 33 at t=8.500: KE 2.24184042e-02, |div|_L2 9.554e-04, 1024.3 ms/step, 249.1 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap34.csv
+    snapshot 34 at t=8.750: KE 2.24147638e-02, |div|_L2 2.854e-03, 1025.6 ms/step, 248.8 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap35.csv
+    snapshot 35 at t=9.000: KE 2.24230570e-02, |div|_L2 2.122e-03, 1028.5 ms/step, 247.8 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap36.csv
+    snapshot 36 at t=9.250: KE 2.24055364e-02, |div|_L2 1.370e-03, 1038.5 ms/step, 249.8 MiB
+    step 31911/58027  t=9.349
+  Wrote data/akfine_Re1000_N1024_r32_snap37.csv
+    snapshot 37 at t=9.500: KE 2.24269184e-02, |div|_L2 1.757e-03, 1044.0 ms/step, 248.6 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap38.csv
+    snapshot 38 at t=9.750: KE 2.23914550e-02, |div|_L2 2.283e-03, 1047.0 ms/step, 248.1 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap39.csv
+    snapshot 39 at t=10.000: KE 2.23799647e-02, |div|_L2 1.004e-03, 1048.9 ms/step, 248.6 MiB
+    step 34812/58027  t=10.199
+  Wrote data/akfine_Re1000_N1024_r32_snap40.csv
+    snapshot 40 at t=10.250: KE 2.23526828e-02, |div|_L2 1.806e-03, 1051.2 ms/step, 248.7 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap41.csv
+    snapshot 41 at t=10.500: KE 2.23686044e-02, |div|_L2 2.039e-03, 1052.7 ms/step, 249.2 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap42.csv
+    snapshot 42 at t=10.750: KE 2.23508323e-02, |div|_L2 3.325e-03, 1054.7 ms/step, 249.7 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap43.csv
+    snapshot 43 at t=11.000: KE 2.23662831e-02, |div|_L2 1.672e-03, 1057.0 ms/step, 248.9 MiB
+    step 37713/58027  t=11.049
+  Wrote data/akfine_Re1000_N1024_r32_snap44.csv
+    snapshot 44 at t=11.250: KE 2.23700726e-02, |div|_L2 8.256e-04, 1058.7 ms/step, 248.9 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap45.csv
+    snapshot 45 at t=11.500: KE 2.23643889e-02, |div|_L2 1.272e-03, 1059.1 ms/step, 249.3 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap46.csv
+    snapshot 46 at t=11.750: KE 2.23564258e-02, |div|_L2 1.691e-03, 1059.5 ms/step, 248.4 MiB
+    step 40614/58027  t=11.899
+  Wrote data/akfine_Re1000_N1024_r32_snap47.csv
+    snapshot 47 at t=12.000: KE 2.23380959e-02, |div|_L2 1.343e-03, 1061.6 ms/step, 249.3 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap48.csv
+    snapshot 48 at t=12.250: KE 2.23384247e-02, |div|_L2 2.080e-03, 1064.3 ms/step, 248.6 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap49.csv
+    snapshot 49 at t=12.500: KE 2.23447007e-02, |div|_L2 1.819e-03, 1067.7 ms/step, 249.1 MiB
+    step 43515/58027  t=12.749
+  Wrote data/akfine_Re1000_N1024_r32_snap50.csv
+    snapshot 50 at t=12.750: KE 2.23592570e-02, |div|_L2 2.439e-03, 1068.0 ms/step, 249.4 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap51.csv
+    snapshot 51 at t=13.000: KE 2.23467158e-02, |div|_L2 1.991e-03, 1069.0 ms/step, 248.9 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap52.csv
+    snapshot 52 at t=13.250: KE 2.23661600e-02, |div|_L2 2.170e-03, 1069.9 ms/step, 248.9 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap53.csv
+    snapshot 53 at t=13.500: KE 2.23610748e-02, |div|_L2 1.855e-03, 1070.4 ms/step, 248.5 MiB
+    step 46416/58027  t=13.598
+  Wrote data/akfine_Re1000_N1024_r32_snap54.csv
+    snapshot 54 at t=13.750: KE 2.23699961e-02, |div|_L2 1.503e-03, 1069.9 ms/step, 249.2 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap55.csv
+    snapshot 55 at t=14.000: KE 2.23822095e-02, |div|_L2 1.019e-03, 1070.4 ms/step, 249.1 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap56.csv
+    snapshot 56 at t=14.250: KE 2.23981527e-02, |div|_L2 1.702e-03, 1070.4 ms/step, 248.2 MiB
+    step 49317/58027  t=14.448
+  Wrote data/akfine_Re1000_N1024_r32_snap57.csv
+    snapshot 57 at t=14.500: KE 2.23987124e-02, |div|_L2 1.796e-03, 1071.0 ms/step, 249.4 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap58.csv
+    snapshot 58 at t=14.750: KE 2.24207097e-02, |div|_L2 1.702e-03, 1071.8 ms/step, 249.2 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap59.csv
+    snapshot 59 at t=15.000: KE 2.24319038e-02, |div|_L2 1.303e-03, 1072.6 ms/step, 249.1 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap60.csv
+    snapshot 60 at t=15.250: KE 2.24417286e-02, |div|_L2 2.514e-03, 1072.9 ms/step, 249.5 MiB
+    step 52218/58027  t=15.298
+  Wrote data/akfine_Re1000_N1024_r32_snap61.csv
+    snapshot 61 at t=15.500: KE 2.23961572e-02, |div|_L2 2.743e-03, 1070.7 ms/step, 249.3 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap62.csv
+    snapshot 62 at t=15.750: KE 2.23989799e-02, |div|_L2 1.868e-03, 1068.1 ms/step, 249.0 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap63.csv
+    snapshot 63 at t=16.000: KE 2.23745308e-02, |div|_L2 1.203e-03, 1065.5 ms/step, 248.9 MiB
+    step 55119/58027  t=16.148
+  Wrote data/akfine_Re1000_N1024_r32_snap64.csv
+    snapshot 64 at t=16.250: KE 2.23952170e-02, |div|_L2 3.762e-03, 1062.9 ms/step, 248.6 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap65.csv
+    snapshot 65 at t=16.500: KE 2.23970621e-02, |div|_L2 2.707e-03, 1059.8 ms/step, 248.4 MiB
+  Wrote data/akfine_Re1000_N1024_r32_snap66.csv
+    snapshot 66 at t=16.750: KE 2.24200822e-02, |div|_L2 2.776e-03, 1055.7 ms/step, 249.0 MiB
+    step 58020/58027  t=16.998
+  Wrote data/akfine_Re1000_N1024_r32_snap67.csv
+    snapshot 67 at t=17.000: KE 2.24019174e-02, |div|_L2 1.685e-03, 1051.2 ms/step, 249.6 MiB
+  stepping wall time 60995.8 s (1051.16 ms/step over 58027 steps), resident 249.6 MiB, peak RSS 866.6 MiB (includes the coarse start)
+	Command being timed: "<repo>/experiments/cavity3d/data/s5_fine_2026-12-13/bin/benchmark_dlra_c376698 akfine 256 1024 32 1000"
+	User time (seconds): 59797.94
+	System time (seconds): 73.94
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 16:57:41
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 887432
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 9261873
+	Voluntary context switches: 47
+	Involuntary context switches: 5865522
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 558856
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

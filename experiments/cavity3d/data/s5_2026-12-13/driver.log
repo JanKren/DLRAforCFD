@@ -1,0 +1,574 @@
+[2026-12-13T19:16:29+01:00] preflight: repo <repo>, references <repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24
+[2026-12-13T19:16:29+01:00] build c376698: make clean, make BLAS=openblas OPENBLAS_DIR=<home>/miniforge3/pkgs/libopenblas-0.3.30-pthreads_h94d23a6_4/lib FFT=fftw
+[2026-12-13T19:16:54+01:00] frozen binary <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698
+[2026-12-13T19:16:54+01:00] make check
+[2026-12-13T19:18:53+01:00] make check: 16 tests, ALL PASS
+[2026-12-13T19:18:55+01:00] references: checksums OK, write-protected
+[2026-12-13T19:18:57+01:00] diagnostics: bitwise neutral, Lemmas 1 and 2 hold (<repo>/experiments/cavity3d/data/s5_2026-12-13/preflight)
+[2026-12-13T19:18:57+01:00] preflight OK
+[2026-12-13T19:18:57+01:00] START refs/fomsync64 (core 4)
+[2026-12-13T19:18:57+01:00] START refs/fomsync96 (core 6)
+[2026-12-13T19:20:52+01:00] END   refs/fomsync64 rc=0   stepping wall time 114.5 s (35.77 ms/step), final KE=1.98184293e-02, dKE/KE over the last 1% of steps 6.83e-07, peak RSS 83.3 MB
+[2026-12-13T19:28:53+01:00] END   refs/fomsync96 rc=0   stepping wall time 595.0 s (123.94 ms/step), final KE=2.11206757e-02, dKE/KE over the last 1% of steps 6.92e-07, peak RSS 254.6 MB
+[2026-12-13T19:28:53+01:00] refs: <repo>/experiments/cavity3d/data/s5_2026-12-13/refs/fomsync64/data/akwp_fom_Re1000_N64.bin
+[2026-12-13T19:28:53+01:00] refs: <repo>/experiments/cavity3d/data/s5_2026-12-13/refs/fomsync96/data/akwp_fom_Re1000_N96.bin
+[2026-12-13T19:28:53+01:00] run: SETS="R2 R3 R4 R5 R6 R7 RA" PAR=6 CORES="4 6 8 10 12 14" BASELINE96=1 N512=0, binary <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698
+[2026-12-13T19:28:53+01:00] START refs/fomext128 (core 2)
+[2026-12-13T19:28:53+01:00] rank-sweep references: <repo>/experiments/cavity3d/data/s5_2026-12-13/refs/fomsync64/data/akwp_fom_Re1000_N64.bin, <repo>/experiments/cavity3d/data/s5_2026-12-13/refs/fomsync96/data/akwp_fom_Re1000_N96.bin
+[2026-12-13T19:28:53+01:00] START R6/df128_r24 (core 4)
+[2026-12-13T19:28:54+01:00] START R2/df96_r32 (core 6)
+[2026-12-13T19:28:55+01:00] START R2/df96_r24 (core 8)
+[2026-12-13T19:28:56+01:00] START R6/rest256_r24 (core 10)
+[2026-12-13T19:28:57+01:00] START R6/rest192_r24 (core 12)
+[2026-12-13T19:28:58+01:00] START R6/rest256_r16 (core 14)
+[2026-12-13T20:20:02+01:00] END   R6/rest256_r16 rc=0   stepping wall time 3047.6 s (62.65 ms/step), final KE=2.22188065e-02, dKE/KE over the last 1% of steps 1.78e-04, peak RSS 1850.3 MB
+[2026-12-13T20:20:02+01:00] START R6/seq256_r24 (core 14)
+[2026-12-13T20:29:08+01:00] END   R2/df96_r24 rc=0   stepping wall time 3524.5 s (734.11 ms/step), final KE=2.11206745e-02, dKE/KE over the last 1% of steps 6.93e-07, peak RSS 174.0 MB
+[2026-12-13T20:29:08+01:00] START R6/seq192_r24 (core 8)
+[2026-12-13T20:54:42+01:00] END   R2/df96_r32 rc=0   stepping wall time 5071.3 s (1056.31 ms/step), final KE=2.11206757e-02, dKE/KE over the last 1% of steps 6.92e-07, peak RSS 197.0 MB
+[2026-12-13T20:54:42+01:00] START R6/seq256_r16 (core 6)
+[2026-12-13T21:03:07+01:00] END   R6/rest192_r24 rc=0   stepping wall time 5644.3 s (154.72 ms/step), final KE=2.20869391e-02, dKE/KE over the last 1% of steps 6.00e-06, peak RSS 812.9 MB
+[2026-12-13T21:03:07+01:00] START R2/df96_r16 (core 12)
+[2026-12-13T21:04:50+01:00] END   refs/fomext128 rc=0   stepping wall time 5754.6 s (499.49 ms/step), final KE=2.16594971e-02, dKE/KE over the last 1% of steps 3.79e-07, peak RSS 588.2 MB
+[2026-12-13T21:04:50+01:00] START refs/fomext96 (core 2)
+[2026-12-13T21:08:14+01:00] END   R6/seq256_r24 rc=0   stepping wall time 2830.8 s (195.14 ms/step), final KE=2.22398541e-02, dKE/KE over the last 1% of steps 1.89e-05, peak RSS 2330.7 MB
+[2026-12-13T21:08:14+01:00] START R2/df96_r12 (core 14)
+[2026-12-13T21:13:36+01:00] END   R6/seq256_r16 rc=0   stepping wall time 1069.7 s (73.73 ms/step), final KE=2.22480971e-02, dKE/KE over the last 1% of steps 1.57e-04, peak RSS 2311.8 MB
+[2026-12-13T21:13:36+01:00] START R2/df96_r8 (core 6)
+[2026-12-13T21:18:41+01:00] END   R6/seq192_r24 rc=0   stepping wall time 2952.9 s (170.88 ms/step), final KE=2.20832643e-02, dKE/KE over the last 1% of steps 2.73e-05, peak RSS 974.2 MB
+[2026-12-13T21:18:41+01:00] START R2/df64_r32 (core 8)
+[2026-12-13T21:28:59+01:00] END   refs/fomext96 rc=0   stepping wall time 1447.4 s (196.64 ms/step), final KE=2.11203429e-02, dKE/KE over the last 1% of steps 1.51e-07, peak RSS 254.7 MB
+[2026-12-13T21:28:59+01:00] START refs/fomext64 (core 2)
+[2026-12-13T21:33:09+01:00] END   refs/fomext64 rc=0   stepping wall time 249.8 s (50.90 ms/step), final KE=1.98181651e-02, dKE/KE over the last 1% of steps 4.35e-08, peak RSS 83.2 MB
+[2026-12-13T21:33:09+01:00] fomext done
+[2026-12-13T21:42:41+01:00] END   R2/df96_r12 rc=0   stepping wall time 1996.1 s (415.77 ms/step), final KE=2.11229550e-02, dKE/KE over the last 1% of steps 7.91e-06, peak RSS 157.2 MB
+[2026-12-13T21:42:41+01:00] START R2/df64_r24 (core 14)
+[2026-12-13T21:44:58+01:00] END   R2/df96_r8 rc=0   stepping wall time 1817.1 s (378.47 ms/step), final KE=2.11342198e-02, dKE/KE over the last 1% of steps 4.98e-05, peak RSS 156.3 MB
+[2026-12-13T21:44:58+01:00] START R2/df64_r16 (core 6)
+[2026-12-13T21:45:12+01:00] END   R2/df64_r32 rc=0   stepping wall time 1578.1 s (492.99 ms/step), final KE=1.98184293e-02, dKE/KE over the last 1% of steps 6.83e-07, peak RSS 97.4 MB
+[2026-12-13T21:45:12+01:00] START R2/df64_r12 (core 8)
+[2026-12-13T21:51:05+01:00] END   R2/df96_r16 rc=0   stepping wall time 2798.3 s (582.85 ms/step), final KE=2.11210220e-02, dKE/KE over the last 1% of steps 5.22e-07, peak RSS 158.5 MB
+[2026-12-13T21:51:05+01:00] START R2/df64_r8 (core 12)
+[2026-12-13T21:51:50+01:00] END   R2/df64_r12 rc=0   stepping wall time 389.1 s (121.55 ms/step), final KE=1.98195059e-02, dKE/KE over the last 1% of steps 4.49e-06, peak RSS 58.2 MB
+[2026-12-13T21:51:50+01:00] START R2/hosvd96_r32 (core 8)
+[2026-12-13T21:55:18+01:00] END   R6/rest256_r24 rc=0   stepping wall time 8763.1 s (180.16 ms/step), final KE=2.22440568e-02, dKE/KE over the last 1% of steps 2.85e-05, peak RSS 1874.4 MB
+[2026-12-13T21:55:18+01:00] START R2/hosvd96_r24 (core 10)
+[2026-12-13T21:56:36+01:00] END   R2/df64_r8 rc=0   stepping wall time 320.8 s (100.22 ms/step), final KE=1.98656191e-02, dKE/KE over the last 1% of steps 2.08e-05, peak RSS 56.5 MB
+[2026-12-13T21:56:36+01:00] START R2/hosvd96_r16 (core 12)
+[2026-12-13T21:59:54+01:00] END   R2/df64_r16 rc=0   stepping wall time 884.7 s (276.37 ms/step), final KE=1.98183894e-02, dKE/KE over the last 1% of steps 6.46e-07, peak RSS 86.2 MB
+[2026-12-13T21:59:54+01:00] START R2/hosvd96_r12 (core 6)
+[2026-12-13T22:00:37+01:00] END   R2/df64_r24 rc=0   stepping wall time 1067.6 s (333.51 ms/step), final KE=1.98184288e-02, dKE/KE over the last 1% of steps 6.83e-07, peak RSS 97.5 MB
+[2026-12-13T22:00:37+01:00] START R2/hosvd96_r8 (core 14)
+[2026-12-13T22:04:00+01:00] END   R2/hosvd96_r16 rc=0   stepping wall time 322.7 s (43.83 ms/step), final KE=2.11104009e-02, dKE/KE over the last 1% of steps 5.03e-05, peak RSS 163.0 MB
+[2026-12-13T22:04:00+01:00] START R2/hosvd64_r32 (core 12)
+[2026-12-13T22:04:01+01:00] END   R2/hosvd96_r8 rc=0   stepping wall time 86.7 s (11.78 ms/step), final KE=2.16196871e-02, dKE/KE over the last 1% of steps 4.76e-03, peak RSS 157.7 MB
+[2026-12-13T22:04:01+01:00] START R2/hosvd64_r24 (core 14)
+[2026-12-13T22:04:48+01:00] END   R2/hosvd96_r12 rc=0   stepping wall time 173.7 s (23.59 ms/step), final KE=2.02345742e-02, dKE/KE over the last 1% of steps 2.93e-03, peak RSS 160.2 MB
+[2026-12-13T22:04:48+01:00] START R2/hosvd64_r16 (core 6)
+[2026-12-13T22:13:24+01:00] END   R2/hosvd96_r24 rc=0   stepping wall time 965.6 s (131.17 ms/step), final KE=2.11198939e-02, dKE/KE over the last 1% of steps 1.34e-06, peak RSS 175.1 MB
+[2026-12-13T22:13:24+01:00] START R2/hosvd64_r12 (core 10)
+[2026-12-13T22:15:25+01:00] END   R2/hosvd64_r12 rc=0   stepping wall time 103.1 s (21.01 ms/step), final KE=1.98780225e-02, dKE/KE over the last 1% of steps 4.05e-04, peak RSS 58.3 MB
+[2026-12-13T22:15:25+01:00] START R2/hosvd64_r8 (core 10)
+[2026-12-13T22:16:32+01:00] END   R2/hosvd64_r8 rc=0   stepping wall time 49.5 s (10.09 ms/step), final KE=2.12959155e-02, dKE/KE over the last 1% of steps 8.84e-05, peak RSS 56.9 MB
+[2026-12-13T22:16:32+01:00] START R2/ranks_N32_Re100 (core 10)
+[2026-12-13T22:16:54+01:00] END   R2/hosvd64_r16 rc=0   stepping wall time 709.4 s (144.56 ms/step), final KE=1.98218475e-02, dKE/KE over the last 1% of steps 1.55e-05, peak RSS 85.0 MB
+[2026-12-13T22:16:54+01:00] START R2/df_ranks_N32_Re100 (core 6)
+[2026-12-13T22:17:01+01:00] END   R2/ranks_N32_Re100 rc=0 
+[2026-12-13T22:17:01+01:00] START R2/profiles_N32_Re100_r8 (core 10)
+[2026-12-13T22:17:15+01:00] END   R2/profiles_N32_Re100_r8 rc=0 
+[2026-12-13T22:17:15+01:00] START R6/rest128_r24 (core 10)
+[2026-12-13T22:17:34+01:00] END   R2/df_ranks_N32_Re100 rc=0 
+[2026-12-13T22:17:34+01:00] START R6/rest192_r16 (core 6)
+[2026-12-13T22:21:49+01:00] END   R2/hosvd64_r24 rc=0   stepping wall time 1053.7 s (214.74 ms/step), final KE=1.98198790e-02, dKE/KE over the last 1% of steps 1.68e-06, peak RSS 95.5 MB
+[2026-12-13T22:21:49+01:00] START R6/seq192_r16 (core 14)
+[2026-12-13T22:31:15+01:00] END   R2/hosvd64_r32 rc=0   stepping wall time 1618.5 s (329.83 ms/step), final KE=1.98181835e-02, dKE/KE over the last 1% of steps 8.16e-08, peak RSS 103.4 MB
+[2026-12-13T22:31:15+01:00] START R6/seq128_r24 (core 12)
+[2026-12-13T22:35:46+01:00] END   R2/hosvd96_r32 rc=0   stepping wall time 2538.0 s (344.79 ms/step), final KE=2.11203458e-02, dKE/KE over the last 1% of steps 9.41e-08, peak RSS 194.4 MB
+[2026-12-13T22:35:46+01:00] START R6/rest96_r24 (core 8)
+[2026-12-13T22:36:59+01:00] END   R6/seq192_r16 rc=0   stepping wall time 891.2 s (51.57 ms/step), final KE=2.21089178e-02, dKE/KE over the last 1% of steps 5.73e-05, peak RSS 955.5 MB
+[2026-12-13T22:36:59+01:00] START R6/rest128_r16 (core 14)
+[2026-12-13T22:49:10+01:00] END   R6/rest192_r16 rc=0   stepping wall time 1891.0 s (51.83 ms/step), final KE=2.20814166e-02, dKE/KE over the last 1% of steps 2.41e-04, peak RSS 794.2 MB
+[2026-12-13T22:49:10+01:00] START R6/seq128_r16 (core 6)
+[2026-12-13T22:54:36+01:00] END   R6/rest128_r16 rc=0   stepping wall time 1054.8 s (43.37 ms/step), final KE=2.16677926e-02, dKE/KE over the last 1% of steps 2.87e-05, peak RSS 250.2 MB
+[2026-12-13T22:54:36+01:00] START R6/rest96_r16 (core 14)
+[2026-12-13T22:55:05+01:00] END   R6/seq128_r24 rc=0   stepping wall time 1425.3 s (123.71 ms/step), final KE=2.16589706e-02, dKE/KE over the last 1% of steps 5.67e-06, peak RSS 312.2 MB
+[2026-12-13T22:55:05+01:00] START R6/rest64_r24 (core 12)
+[2026-12-13T22:57:28+01:00] END   R6/seq128_r16 rc=0   stepping wall time 493.2 s (42.81 ms/step), final KE=2.16472396e-02, dKE/KE over the last 1% of steps 2.94e-06, peak RSS 297.6 MB
+[2026-12-13T22:57:28+01:00] START R6/rest64_r16 (core 6)
+[2026-12-13T23:05:06+01:00] END   R6/rest64_r16 rc=0   stepping wall time 456.7 s (37.56 ms/step), final KE=1.98256031e-02, dKE/KE over the last 1% of steps 3.59e-05, peak RSS 49.0 MB
+[2026-12-13T23:05:06+01:00] START R4/stokes_N128_n32 (core 6)
+[2026-12-13T23:06:35+01:00] END   R6/rest96_r16 rc=0   stepping wall time 716.6 s (39.28 ms/step), final KE=2.10970778e-02, dKE/KE over the last 1% of steps 1.09e-04, peak RSS 118.0 MB
+[2026-12-13T23:06:35+01:00] START R4/stokes_N128_n4 (core 14)
+[2026-12-13T23:07:17+01:00] END   R6/rest128_r24 rc=0   stepping wall time 2999.6 s (123.33 ms/step), final KE=2.16611800e-02, dKE/KE over the last 1% of steps 1.08e-05, peak RSS 264.6 MB
+[2026-12-13T23:07:17+01:00] START R4/stokes_N64_n32 (core 10)
+[2026-12-13T23:09:43+01:00] END   R4/stokes_N128_n4 rc=0 
+[2026-12-13T23:09:43+01:00] START R4/stokes_N64_n4 (core 14)
+[2026-12-13T23:10:18+01:00] END   R4/stokes_N64_n4 rc=0 
+[2026-12-13T23:10:18+01:00] START R4/stokes_N32_n32 (core 14)
+[2026-12-13T23:10:52+01:00] END   R4/stokes_N64_n32 rc=0 
+[2026-12-13T23:10:52+01:00] START R4/stokes_N32_n4 (core 10)
+[2026-12-13T23:11:12+01:00] END   R4/stokes_N32_n4 rc=0 
+[2026-12-13T23:11:12+01:00] START R5/mms_space_N96 (core 10)
+[2026-12-13T23:11:45+01:00] END   R4/stokes_N32_n32 rc=0 
+[2026-12-13T23:11:45+01:00] START R5/mms_space_N64 (core 14)
+[2026-12-13T23:11:50+01:00] END   R6/rest96_r24 rc=0   stepping wall time 2160.3 s (118.43 ms/step), final KE=2.11219957e-02, dKE/KE over the last 1% of steps 6.97e-06, peak RSS 131.2 MB
+[2026-12-13T23:11:50+01:00] START R5/mms_space_N48 (core 8)
+[2026-12-13T23:13:05+01:00] END   R5/mms_space_N48 rc=0 
+[2026-12-13T23:13:05+01:00] START R5/mms_space_N32 (core 8)
+[2026-12-13T23:13:32+01:00] END   R5/mms_space_N64 rc=0 
+[2026-12-13T23:13:32+01:00] START R5/mms_space_N24 (core 14)
+[2026-12-13T23:13:55+01:00] END   R5/mms_space_N32 rc=0 
+[2026-12-13T23:13:55+01:00] START R5/mms_space_N16 (core 8)
+[2026-12-13T23:14:04+01:00] END   R5/mms_space_N24 rc=0 
+[2026-12-13T23:14:04+01:00] START R5/mms_fom_N96_n2048 (core 14)
+[2026-12-13T23:14:14+01:00] END   R5/mms_space_N16 rc=0 
+[2026-12-13T23:14:14+01:00] START R5/mms_fom_N64_n2048 (core 8)
+[2026-12-13T23:15:23+01:00] END   R5/mms_space_N96 rc=0 
+[2026-12-13T23:15:23+01:00] START R5/mms_time_N32 (core 10)
+[2026-12-13T23:16:00+01:00] END   R5/mms_fom_N64_n2048 rc=0 
+[2026-12-13T23:16:00+01:00] START R5/mms_stokes_time_N32 (core 8)
+[2026-12-13T23:16:38+01:00] END   R6/rest64_r24 rc=0   stepping wall time 1292.2 s (106.25 ms/step), final KE=1.98214741e-02, dKE/KE over the last 1% of steps 7.31e-06, peak RSS 53.9 MB
+[2026-12-13T23:16:38+01:00] START R5/mms_time_ortho_N32 (core 12)
+[2026-12-13T23:17:22+01:00] END   R5/mms_time_N32 rc=0 
+[2026-12-13T23:17:22+01:00] START R5/perk_N32_r8 (core 10)
+[2026-12-13T23:17:30+01:00] END   R5/mms_stokes_time_N32 rc=0 
+[2026-12-13T23:17:30+01:00] START R5/perk_N32_r16 (core 8)
+[2026-12-13T23:19:03+01:00] END   R5/mms_time_ortho_N32 rc=0 
+[2026-12-13T23:19:03+01:00] START R5/order_dl_N24_osc_r16 (core 12)
+[2026-12-13T23:19:52+01:00] END   R5/mms_fom_N96_n2048 rc=0 
+[2026-12-13T23:19:52+01:00] START R5/order_dl_N24_const_r16 (core 14)
+[2026-12-13T23:19:53+01:00] END   R5/perk_N32_r8 rc=0 
+[2026-12-13T23:19:53+01:00] START R5/order_fom_N24_osc (core 10)
+[2026-12-13T23:20:43+01:00] END   R5/order_fom_N24_osc rc=0 
+[2026-12-13T23:20:43+01:00] START R5/order_fom_N24_const (core 10)
+[2026-12-13T23:21:15+01:00] END   R5/perk_N32_r16 rc=0 
+[2026-12-13T23:21:15+01:00] START R7/adapt_Re1000_tol1e-4_s42 (core 8)
+[2026-12-13T23:21:33+01:00] END   R5/order_fom_N24_const rc=0 
+[2026-12-13T23:21:33+01:00] START R7/adapt_Re400_tol1e-4_s42 (core 10)
+[2026-12-13T23:24:44+01:00] END   R4/stokes_N128_n32 rc=0 
+[2026-12-13T23:24:44+01:00] START R7/adapt_Re400_tol1e-4_s123 (core 6)
+[2026-12-13T23:25:06+01:00] END   R7/adapt_Re400_tol1e-4_s42 rc=0 
+[2026-12-13T23:25:06+01:00] START R7/adapt_Re400_tol1e-4_s7 (core 10)
+[2026-12-13T23:26:37+01:00] END   R5/order_dl_N24_osc_r16 rc=0 
+[2026-12-13T23:26:37+01:00] START R7/adapt_Re100_tol1e-4_s42 (core 12)
+[2026-12-13T23:27:32+01:00] END   R5/order_dl_N24_const_r16 rc=0 
+[2026-12-13T23:27:32+01:00] START R7/adapt_Re100_tol1e-6_s42 (core 14)
+[2026-12-13T23:28:35+01:00] END   R7/adapt_Re400_tol1e-4_s123 rc=0 
+[2026-12-13T23:28:35+01:00] START R7/adapt_Re100_tol1e-8_s42 (core 6)
+[2026-12-13T23:28:59+01:00] END   R7/adapt_Re400_tol1e-4_s7 rc=0 
+[2026-12-13T23:28:59+01:00] START R7/osc_N64_Re100_Tp1 (core 10)
+[2026-12-13T23:29:04+01:00] END   R7/adapt_Re100_tol1e-4_s42 rc=0 
+[2026-12-13T23:29:06+01:00] START R3/exact64_r16 (core 12)
+[2026-12-13T23:30:32+01:00] END   R7/adapt_Re1000_tol1e-4_s42 rc=0 
+[2026-12-13T23:30:32+01:00] START RA/delta64_r16_d1e-3 (core 8)
+[2026-12-13T23:31:20+01:00] END   R7/adapt_Re100_tol1e-6_s42 rc=0 
+[2026-12-13T23:31:20+01:00] START RA/delta64_r24_d1e-3 (core 14)
+[2026-12-13T23:33:12+01:00] END   R7/osc_N64_Re100_Tp1 rc=0 
+[2026-12-13T23:33:12+01:00] START RA/delta64_r16_d1e-4 (core 10)
+[2026-12-13T23:33:49+01:00] END   RA/delta64_r16_d1e-3 rc=0   stepping wall time 195.9 s (39.91 ms/step), final KE=1.98177206e-02, dKE/KE over the last 1% of steps 6.28e-05, peak RSS 54.8 MB
+[2026-12-13T23:33:49+01:00] START R3/freeze64_r16 (core 8)
+[2026-12-13T23:33:53+01:00] END   R3/freeze64_r16 rc=0   DIVERGED at step 62
+[2026-12-13T23:33:53+01:00] START R3/hyst64_r16 (core 8)
+[2026-12-13T23:34:00+01:00] END   R3/exact64_r16 rc=0   stepping wall time 281.1 s (87.83 ms/step), final KE=1.98167738e-02, dKE/KE over the last 1% of steps 2.09e-06, peak RSS 63.9 MB
+[2026-12-13T23:34:01+01:00] START RA/delta64_r24_d1e-4 (core 12)
+[2026-12-13T23:35:24+01:00] END   R3/hyst64_r16 rc=0   stepping wall time 85.5 s (50.10 ms/step), final KE=1.98386274e-02, dKE/KE over the last 1% of steps 5.41e-05, peak RSS 63.5 MB
+[2026-12-13T23:35:24+01:00] START RA/shadow64_r24_base (core 8)
+[2026-12-13T23:35:56+01:00] END   R7/adapt_Re100_tol1e-8_s42 rc=0 
+[2026-12-13T23:35:56+01:00] START RA/shadow64_r24_of10 (core 6)
+[2026-12-13T23:37:02+01:00] END   RA/delta64_r16_d1e-4 rc=0   stepping wall time 228.8 s (46.63 ms/step), final KE=1.98219680e-02, dKE/KE over the last 1% of steps 2.23e-05, peak RSS 55.0 MB
+[2026-12-13T23:37:02+01:00] START RA/shadow64_r24_sep (core 10)
+[2026-12-13T23:38:02+01:00] END   RA/delta64_r24_d1e-3 rc=0   stepping wall time 401.5 s (125.42 ms/step), final KE=1.98201479e-02, dKE/KE over the last 1% of steps 1.88e-06, peak RSS 64.4 MB
+[2026-12-13T23:38:02+01:00] START RA/shadow64_r24_L30 (core 14)
+[2026-12-13T23:40:42+01:00] END   RA/shadow64_r24_base rc=0   stepping wall time 317.0 s (297.07 ms/step), final KE=1.98213798e-02, dKE/KE over the last 1% of steps 2.60e-07, peak RSS 97.9 MB
+[2026-12-13T23:40:42+01:00] START RA/shadow64_r24_of10_L30 (core 8)
+[2026-12-13T23:41:02+01:00] END   RA/shadow64_r24_of10 rc=0   stepping wall time 305.9 s (286.67 ms/step), final KE=1.98215652e-02, dKE/KE over the last 1% of steps 3.72e-07, peak RSS 97.8 MB
+[2026-12-13T23:41:02+01:00] START RA/shadow64_r24_sep_L30 (core 6)
+[2026-12-13T23:42:21+01:00] END   RA/delta64_r24_d1e-4 rc=0   stepping wall time 498.7 s (155.79 ms/step), final KE=1.98199835e-02, dKE/KE over the last 1% of steps 1.86e-06, peak RSS 65.3 MB
+[2026-12-13T23:42:21+01:00] START RA/shadow64_r16_base (core 12)
+[2026-12-13T23:42:29+01:00] END   RA/shadow64_r24_sep rc=0   stepping wall time 326.7 s (306.15 ms/step), final KE=1.98215253e-02, dKE/KE over the last 1% of steps 1.04e-07, peak RSS 96.1 MB
+[2026-12-13T23:42:29+01:00] START RA/shadow64_r16_of10 (core 10)
+[2026-12-13T23:45:39+01:00] END   RA/shadow64_r16_base rc=0   stepping wall time 196.9 s (184.56 ms/step), final KE=1.98244809e-02, dKE/KE over the last 1% of steps 7.96e-06, peak RSS 78.2 MB
+[2026-12-13T23:45:39+01:00] START RA/shadow64_r16_sep (core 12)
+[2026-12-13T23:45:40+01:00] END   RA/shadow64_r16_of10 rc=0   stepping wall time 190.3 s (178.33 ms/step), final KE=1.98239268e-02, dKE/KE over the last 1% of steps 1.29e-06, peak RSS 78.6 MB
+[2026-12-13T23:45:40+01:00] START RA/shadow64_r16_L30 (core 10)
+[2026-12-13T23:46:04+01:00] END   RA/shadow64_r24_L30 rc=0   stepping wall time 480.5 s (450.32 ms/step), final KE=1.98216768e-02, dKE/KE over the last 1% of steps 3.04e-07, peak RSS 96.5 MB
+[2026-12-13T23:46:04+01:00] START RA/shadow64_r16_of10_L30 (core 14)
+[2026-12-13T23:47:46+01:00] END   RA/shadow64_r24_of10_L30 rc=0   stepping wall time 423.3 s (396.72 ms/step), final KE=1.98214383e-02, dKE/KE over the last 1% of steps 2.72e-07, peak RSS 98.2 MB
+[2026-12-13T23:47:46+01:00] START RA/shadow64_r16_sep_L30 (core 8)
+[2026-12-13T23:48:58+01:00] END   RA/shadow64_r16_sep rc=0   stepping wall time 198.4 s (185.90 ms/step), final KE=1.98213915e-02, dKE/KE over the last 1% of steps 5.48e-06, peak RSS 78.5 MB
+[2026-12-13T23:48:58+01:00] START RA/diag32_Re100_r8_T10 (core 12)
+[2026-12-13T23:48:59+01:00] END   RA/shadow64_r24_sep_L30 rc=0   stepping wall time 475.5 s (445.66 ms/step), final KE=1.98215038e-02, dKE/KE over the last 1% of steps 9.40e-08, peak RSS 96.4 MB
+[2026-12-13T23:48:59+01:00] START RA/qf32_Re100_r8_T10 (core 6)
+[2026-12-13T23:49:10+01:00] END   RA/qf32_Re100_r8_T10 rc=0   stepping wall time 9.9 s (9.32 ms/step), final KE=2.50660357e-02, dKE/KE over the last 1% of steps 1.37e-04, peak RSS 17.9 MB
+[2026-12-13T23:49:10+01:00] START RA/diag64_Re1000_r8_T2 (core 6)
+[2026-12-13T23:49:12+01:00] END   RA/diag32_Re100_r8_T10 rc=0 
+[2026-12-13T23:49:12+01:00] START RA/div64_Re1000_r8_T2 (core 12)
+[2026-12-13T23:49:22+01:00] END   RA/div64_Re1000_r8_T2 rc=0   stepping wall time 8.0 s (18.65 ms/step), final KE=1.05260804e-02, dKE/KE over the last 1% of steps 3.66e-03, peak RSS 42.7 MB
+[2026-12-13T23:49:22+01:00] START RA/fomsens32_Re1000 (core 12)
+[2026-12-13T23:49:29+01:00] END   RA/fomsens32_Re1000 rc=0 
+[2026-12-13T23:49:29+01:00] START RA/ranks32_s1_base (core 12)
+[2026-12-13T23:49:34+01:00] END   RA/diag64_Re1000_r8_T2 rc=0 
+[2026-12-13T23:49:34+01:00] START RA/ranks32_s1_quad5e-8 (core 6)
+[2026-12-13T23:49:41+01:00] END   RA/shadow64_r16_L30 rc=0   stepping wall time 240.3 s (225.19 ms/step), final KE=1.98178631e-02, dKE/KE over the last 1% of steps 1.24e-05, peak RSS 78.7 MB
+[2026-12-13T23:49:41+01:00] START RA/ranks32_s1_d1e-3 (core 10)
+[2026-12-13T23:49:45+01:00] END   RA/shadow64_r16_of10_L30 rc=0   stepping wall time 220.5 s (206.69 ms/step), final KE=1.98210450e-02, dKE/KE over the last 1% of steps 4.27e-06, peak RSS 79.5 MB
+[2026-12-13T23:49:45+01:00] START RA/ranks32_s1_d1e-4 (core 14)
+[2026-12-13T23:49:55+01:00] END   RA/ranks32_s1_base rc=0 
+[2026-12-13T23:49:55+01:00] START RA/ranks32_s1_L20 (core 12)
+[2026-12-13T23:50:00+01:00] END   RA/ranks32_s1_quad5e-8 rc=0 
+[2026-12-13T23:50:00+01:00] START RA/ranks32_s2_base (core 6)
+[2026-12-13T23:50:08+01:00] END   RA/ranks32_s1_d1e-3 rc=0 
+[2026-12-13T23:50:08+01:00] START RA/ranks32_s2_quad5e-8 (core 10)
+[2026-12-13T23:50:18+01:00] END   RA/ranks32_s1_d1e-4 rc=0 
+[2026-12-13T23:50:18+01:00] START RA/ranks32_s2_d1e-3 (core 14)
+[2026-12-13T23:50:26+01:00] END   RA/ranks32_s2_base rc=0 
+[2026-12-13T23:50:26+01:00] START RA/ranks32_s2_d1e-4 (core 6)
+[2026-12-13T23:50:33+01:00] END   RA/ranks32_s1_L20 rc=0 
+[2026-12-13T23:50:33+01:00] START RA/ranks32_s2_L20 (core 12)
+[2026-12-13T23:50:36+01:00] END   RA/ranks32_s2_quad5e-8 rc=0 
+[2026-12-13T23:50:36+01:00] START RA/ranks32_s3_base (core 10)
+[2026-12-13T23:50:44+01:00] END   RA/ranks32_s2_d1e-3 rc=0 
+[2026-12-13T23:50:44+01:00] START RA/ranks32_s3_quad5e-8 (core 14)
+[2026-12-13T23:50:57+01:00] END   RA/ranks32_s2_d1e-4 rc=0 
+[2026-12-13T23:50:57+01:00] START RA/ranks32_s3_d1e-3 (core 6)
+[2026-12-13T23:51:01+01:00] END   RA/ranks32_s3_base rc=0 
+[2026-12-13T23:51:01+01:00] START RA/ranks32_s3_d1e-4 (core 10)
+[2026-12-13T23:51:10+01:00] END   RA/ranks32_s2_L20 rc=0 
+[2026-12-13T23:51:10+01:00] START RA/ranks32_s3_L20 (core 12)
+[2026-12-13T23:51:12+01:00] END   RA/ranks32_s3_quad5e-8 rc=0 
+[2026-12-13T23:51:24+01:00] END   RA/ranks32_s3_d1e-3 rc=0 
+[2026-12-13T23:51:32+01:00] END   RA/ranks32_s3_d1e-4 rc=0 
+[2026-12-13T23:51:38+01:00] END   RA/shadow64_r16_sep_L30 rc=0   stepping wall time 231.7 s (217.15 ms/step), final KE=1.98194195e-02, dKE/KE over the last 1% of steps 2.65e-05, peak RSS 79.3 MB
+[2026-12-13T23:51:46+01:00] END   RA/ranks32_s3_L20 rc=0 
+[2026-12-14T00:18:46+01:00] END   R6/df128_r24 rc=0   stepping wall time 17389.1 s (2037.63 ms/step), final KE=2.16572837e-02, dKE/KE over the last 1% of steps 5.95e-06, peak RSS 312.1 MB
+[2026-12-14T00:18:46+01:00] run: all launched runs finished
+[2026-12-14T00:18:47+01:00] timing: core 2, idle below load 1.0, 3 repeats
+[2026-12-14T00:18:47+01:00] timing: waiting for an idle machine (load 1.02, 0 solver processes)
+[2026-12-14T00:23:47+01:00] timing mp_dlra_N64_r8 rep 1:  ms/step: median 8.50 min 8.31 max 8.76 (28 timed steps); stage profile: 25 steps after 5 warm-up, 8.50 ms/step; stage ms/step % calls/st;	Maximum resident set 
+[2026-12-14T00:23:48+01:00] timing mp_dlra_N64_r8 rep 2:  ms/step: median 8.98 min 8.67 max 9.65 (28 timed steps); stage profile: 25 steps after 5 warm-up, 8.98 ms/step; stage ms/step % calls/st;	Maximum resident set 
+[2026-12-14T00:23:48+01:00] timing mp_dlra_N64_r8 rep 3:  ms/step: median 9.03 min 8.73 max 9.51 (28 timed steps); stage profile: 25 steps after 5 warm-up, 9.04 ms/step; stage ms/step % calls/st;	Maximum resident set 
+[2026-12-14T00:23:49+01:00] timing mp_dlra_N64_r16 rep 1:  ms/step: median 28.94 min 28.56 max 30.20 (28 timed steps); stage profile: 25 steps after 5 warm-up, 29.02 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:23:50+01:00] timing mp_dlra_N64_r16 rep 2:  ms/step: median 28.91 min 28.69 max 29.45 (28 timed steps); stage profile: 25 steps after 5 warm-up, 28.92 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:23:52+01:00] timing mp_dlra_N64_r16 rep 3:  ms/step: median 29.77 min 28.73 max 34.02 (28 timed steps); stage profile: 25 steps after 5 warm-up, 29.89 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:23:55+01:00] timing mp_dlra_N64_r24 rep 1:  ms/step: median 89.54 min 86.53 max 102.52 (28 timed steps); stage profile: 25 steps after 5 warm-up, 89.28 ms/step; stage ms/step % calls/st;	Maximum resident
+[2026-12-14T00:23:58+01:00] timing mp_dlra_N64_r24 rep 2:  ms/step: median 88.26 min 84.11 max 111.20 (28 timed steps); stage profile: 25 steps after 5 warm-up, 89.74 ms/step; stage ms/step % calls/st;	Maximum resident
+[2026-12-14T00:24:01+01:00] timing mp_dlra_N64_r24 rep 3:  ms/step: median 90.80 min 84.68 max 104.97 (28 timed steps); stage profile: 25 steps after 5 warm-up, 90.33 ms/step; stage ms/step % calls/st;	Maximum resident
+[2026-12-14T00:24:01+01:00] timing mp_dlra_N128_r8 rep 1:  ms/step: median 11.52 min 11.17 max 12.01 (28 timed steps); stage profile: 25 steps after 5 warm-up, 11.49 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:02+01:00] timing mp_dlra_N128_r8 rep 2:  ms/step: median 11.47 min 10.65 max 11.96 (28 timed steps); stage profile: 25 steps after 5 warm-up, 11.34 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:03+01:00] timing mp_dlra_N128_r8 rep 3:  ms/step: median 11.90 min 11.08 max 13.10 (28 timed steps); stage profile: 25 steps after 5 warm-up, 11.84 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:05+01:00] timing mp_dlra_N128_r16 rep 1:  ms/step: median 35.06 min 33.74 max 36.04 (28 timed steps); stage profile: 25 steps after 5 warm-up, 34.88 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:06+01:00] timing mp_dlra_N128_r16 rep 2:  ms/step: median 33.88 min 33.46 max 34.94 (28 timed steps); stage profile: 25 steps after 5 warm-up, 33.98 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:08+01:00] timing mp_dlra_N128_r16 rep 3:  ms/step: median 34.82 min 34.43 max 35.81 (28 timed steps); stage profile: 25 steps after 5 warm-up, 34.84 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:11+01:00] timing mp_dlra_N128_r24 rep 1:  ms/step: median 103.60 min 97.66 max 124.44 (28 timed steps); stage profile: 25 steps after 5 warm-up, 103.19 ms/step; stage ms/step % calls/st;	Maximum reside
+[2026-12-14T00:24:15+01:00] timing mp_dlra_N128_r24 rep 2:  ms/step: median 98.27 min 97.07 max 119.67 (28 timed steps); stage profile: 25 steps after 5 warm-up, 98.73 ms/step; stage ms/step % calls/st;	Maximum resident
+[2026-12-14T00:24:18+01:00] timing mp_dlra_N128_r24 rep 3:  ms/step: median 97.47 min 94.14 max 118.12 (28 timed steps); stage profile: 25 steps after 5 warm-up, 97.70 ms/step; stage ms/step % calls/st;	Maximum resident
+[2026-12-14T00:24:19+01:00] timing mp_dlra_N256_r8 rep 1:  ms/step: median 15.87 min 15.53 max 16.34 (28 timed steps); stage profile: 25 steps after 5 warm-up, 15.86 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:20+01:00] timing mp_dlra_N256_r8 rep 2:  ms/step: median 16.32 min 15.91 max 16.63 (28 timed steps); stage profile: 25 steps after 5 warm-up, 16.28 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:21+01:00] timing mp_dlra_N256_r8 rep 3:  ms/step: median 16.47 min 15.88 max 17.07 (28 timed steps); stage profile: 25 steps after 5 warm-up, 16.46 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:23+01:00] timing mp_dlra_N256_r16 rep 1:  ms/step: median 44.72 min 43.13 max 46.86 (28 timed steps); stage profile: 25 steps after 5 warm-up, 44.28 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:25+01:00] timing mp_dlra_N256_r16 rep 2:  ms/step: median 44.90 min 44.58 max 45.88 (28 timed steps); stage profile: 25 steps after 5 warm-up, 45.01 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:27+01:00] timing mp_dlra_N256_r16 rep 3:  ms/step: median 44.94 min 43.23 max 45.99 (28 timed steps); stage profile: 25 steps after 5 warm-up, 44.86 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:31+01:00] timing mp_dlra_N256_r24 rep 1:  ms/step: median 121.25 min 114.11 max 183.37 (28 timed steps); stage profile: 25 steps after 5 warm-up, 122.28 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:24:36+01:00] timing mp_dlra_N256_r24 rep 2:  ms/step: median 124.04 min 118.41 max 184.13 (28 timed steps); stage profile: 25 steps after 5 warm-up, 124.91 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:24:40+01:00] timing mp_dlra_N256_r24 rep 3:  ms/step: median 121.38 min 114.43 max 181.71 (28 timed steps); stage profile: 25 steps after 5 warm-up, 122.99 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:24:42+01:00] timing mp_dlra_N512_r8 rep 1:  ms/step: median 26.43 min 25.87 max 27.84 (28 timed steps); stage profile: 25 steps after 5 warm-up, 26.62 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:43+01:00] timing mp_dlra_N512_r8 rep 2:  ms/step: median 26.90 min 25.96 max 27.41 (28 timed steps); stage profile: 25 steps after 5 warm-up, 26.82 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:44+01:00] timing mp_dlra_N512_r8 rep 3:  ms/step: median 27.04 min 26.12 max 28.22 (28 timed steps); stage profile: 25 steps after 5 warm-up, 26.97 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:47+01:00] timing mp_dlra_N512_r16 rep 1:  ms/step: median 69.20 min 68.35 max 72.83 (28 timed steps); stage profile: 25 steps after 5 warm-up, 69.61 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:24:47+01:00] timing: waiting for an idle machine (load 1.01, 0 solver processes)
+[2026-12-14T00:29:50+01:00] timing mp_dlra_N512_r16 rep 2:  ms/step: median 68.86 min 66.61 max 71.54 (28 timed steps); stage profile: 25 steps after 5 warm-up, 68.75 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:29:52+01:00] timing mp_dlra_N512_r16 rep 3:  ms/step: median 69.04 min 67.56 max 72.13 (28 timed steps); stage profile: 25 steps after 5 warm-up, 69.27 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:29:58+01:00] timing mp_dlra_N512_r24 rep 1:  ms/step: median 170.40 min 161.63 max 227.76 (28 timed steps); stage profile: 25 steps after 5 warm-up, 172.68 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:30:04+01:00] timing mp_dlra_N512_r24 rep 2:  ms/step: median 174.43 min 165.93 max 224.32 (28 timed steps); stage profile: 25 steps after 5 warm-up, 175.79 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:30:11+01:00] timing mp_dlra_N512_r24 rep 3:  ms/step: median 175.29 min 162.29 max 225.92 (28 timed steps); stage profile: 25 steps after 5 warm-up, 175.33 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:30:13+01:00] timing mp_dlra_N1024_r8 rep 1:  ms/step: median 51.11 min 48.79 max 55.02 (28 timed steps); stage profile: 25 steps after 5 warm-up, 51.03 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:30:15+01:00] timing mp_dlra_N1024_r8 rep 2:  ms/step: median 52.33 min 50.56 max 55.10 (28 timed steps); stage profile: 25 steps after 5 warm-up, 52.29 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:30:17+01:00] timing mp_dlra_N1024_r8 rep 3:  ms/step: median 51.39 min 49.03 max 57.02 (28 timed steps); stage profile: 25 steps after 5 warm-up, 51.69 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:30:21+01:00] timing mp_dlra_N1024_r16 rep 1:  ms/step: median 123.12 min 120.16 max 127.02 (28 timed steps); stage profile: 25 steps after 5 warm-up, 123.30 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:30:26+01:00] timing mp_dlra_N1024_r16 rep 2:  ms/step: median 123.46 min 118.55 max 127.75 (28 timed steps); stage profile: 25 steps after 5 warm-up, 123.30 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:30:30+01:00] timing mp_dlra_N1024_r16 rep 3:  ms/step: median 120.30 min 117.49 max 125.16 (28 timed steps); stage profile: 25 steps after 5 warm-up, 120.32 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:30:39+01:00] timing mp_dlra_N1024_r24 rep 1:  ms/step: median 251.73 min 241.32 max 299.15 (28 timed steps); stage profile: 25 steps after 5 warm-up, 253.02 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:30:47+01:00] timing mp_dlra_N1024_r24 rep 2:  ms/step: median 252.98 min 238.71 max 303.91 (28 timed steps); stage profile: 25 steps after 5 warm-up, 250.60 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:30:56+01:00] timing mp_dlra_N1024_r24 rep 3:  ms/step: median 256.72 min 244.85 max 303.52 (28 timed steps); stage profile: 25 steps after 5 warm-up, 257.47 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:30:59+01:00] timing mp_dlra_N2048_r8 rep 1:  ms/step: median 107.66 min 102.34 max 113.38 (28 timed steps); stage profile: 25 steps after 5 warm-up, 107.82 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:31:07+01:00] timing mp_dlra_N2048_r16 rep 1:  ms/step: median 239.29 min 226.47 max 247.18 (28 timed steps); stage profile: 25 steps after 5 warm-up, 238.52 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:31:22+01:00] timing mp_dlra_N2048_r24 rep 1:  ms/step: median 438.31 min 421.84 max 509.75 (28 timed steps); stage profile: 25 steps after 5 warm-up, 436.31 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:31:29+01:00] timing mp_dlra_N4096_r8 rep 1:  ms/step: median 224.45 min 215.24 max 233.13 (28 timed steps); stage profile: 25 steps after 5 warm-up, 224.94 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:31:45+01:00] timing mp_dlra_N4096_r16 rep 1:  ms/step: median 479.85 min 463.28 max 494.72 (28 timed steps); stage profile: 25 steps after 5 warm-up, 482.42 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:31:45+01:00] timing: waiting for an idle machine (load 1.01, 0 solver processes)
+[2026-12-14T00:36:45+01:00] timing: waiting for an idle machine (load 3.60, 0 solver processes)
+[2026-12-14T00:42:13+01:00] timing mp_dlra_N4096_r24 rep 1:  ms/step: median 874.69 min 837.08 max 1061.37 (28 timed steps); stage profile: 25 steps after 5 warm-up, 881.79 ms/step; stage ms/step % calls/st;	Maximum resi
+[2026-12-14T00:42:16+01:00] timing mp_dlra_N1024_r12 rep 1:  ms/step: median 77.43 min 76.47 max 88.12 (28 timed steps); stage profile: 25 steps after 5 warm-up, 78.19 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:42:19+01:00] timing mp_dlra_N1024_r12 rep 2:  ms/step: median 78.07 min 75.91 max 82.30 (28 timed steps); stage profile: 25 steps after 5 warm-up, 78.79 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:42:22+01:00] timing mp_dlra_N1024_r12 rep 3:  ms/step: median 78.54 min 76.39 max 82.52 (28 timed steps); stage profile: 25 steps after 5 warm-up, 79.06 ms/step; stage ms/step % calls/st;	Maximum resident 
+[2026-12-14T00:42:40+01:00] timing mp_dlra_N1024_r32 rep 1:  ms/step: median 566.98 min 510.35 max 798.93 (28 timed steps); stage profile: 25 steps after 5 warm-up, 562.81 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:42:59+01:00] timing mp_dlra_N1024_r32 rep 2:  ms/step: median 560.82 min 502.51 max 799.77 (28 timed steps); stage profile: 25 steps after 5 warm-up, 562.52 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:43:17+01:00] timing mp_dlra_N1024_r32 rep 3:  ms/step: median 563.68 min 505.97 max 806.08 (28 timed steps); stage profile: 25 steps after 5 warm-up, 562.06 ms/step; stage ms/step % calls/st;	Maximum resid
+[2026-12-14T00:44:37+01:00] timing mp_dlra_N1024_r48 rep 1:  ms/step: median 2606.52 min 2355.57 max 2922.43 (28 timed steps); stage profile: 25 steps after 5 warm-up, 2599.29 ms/step; stage ms/step % calls/st;	Maximum r
+[2026-12-14T00:44:37+01:00] timing: waiting for an idle machine (load 1.23, 0 solver processes)
+[2026-12-14T00:50:57+01:00] timing mp_dlra_N1024_r48 rep 2:  ms/step: median 2618.93 min 2359.77 max 2935.08 (28 timed steps); stage profile: 25 steps after 5 warm-up, 2606.04 ms/step; stage ms/step % calls/st;	Maximum r
+[2026-12-14T00:52:18+01:00] timing mp_dlra_N1024_r48 rep 3:  ms/step: median 2630.00 min 2377.64 max 2920.93 (28 timed steps); stage profile: 25 steps after 5 warm-up, 2627.78 ms/step; stage ms/step % calls/st;	Maximum r
+[2026-12-14T00:52:20+01:00] timing mp_base_N64_r16 rep 1:  ms/step: median 123.88 min 122.79 max 125.09 (8 timed steps);	Maximum resident set size (kbytes): 32912;
+[2026-12-14T00:52:21+01:00] timing mp_base_N64_r16 rep 2:  ms/step: median 123.92 min 122.83 max 125.78 (8 timed steps);	Maximum resident set size (kbytes): 32652;
+[2026-12-14T00:52:23+01:00] timing mp_base_N64_r16 rep 3:  ms/step: median 123.71 min 121.81 max 125.65 (8 timed steps);	Maximum resident set size (kbytes): 32884;
+[2026-12-14T00:52:35+01:00] timing mp_base_N128_r16 rep 1:  ms/step: median 1198.69 min 1187.23 max 1207.36 (8 timed steps);	Maximum resident set size (kbytes): 124060;
+[2026-12-14T00:52:48+01:00] timing mp_base_N128_r16 rep 2:  ms/step: median 1198.46 min 1194.34 max 1213.91 (8 timed steps);	Maximum resident set size (kbytes): 124084;
+[2026-12-14T00:53:00+01:00] timing mp_base_N128_r16 rep 3:  ms/step: median 1193.04 min 1189.35 max 1203.71 (8 timed steps);	Maximum resident set size (kbytes): 123984;
+[2026-12-14T00:56:07+01:00] timing mp_base_N256_r16 rep 1:  ms/step: median 18574.59 min 18517.88 max 18679.11 (8 timed steps);	Maximum resident set size (kbytes): 829828;
+[2026-12-14T00:56:07+01:00] timing: waiting for an idle machine (load 1.11, 0 solver processes)
+[2026-12-14T01:04:19+01:00] timing mp_base_N256_r16 rep 2:  ms/step: median 19088.15 min 18908.34 max 19356.28 (8 timed steps);	Maximum resident set size (kbytes): 829932;
+[2026-12-14T01:04:19+01:00] timing: waiting for an idle machine (load 1.06, 0 solver processes)
+[2026-12-14T01:12:25+01:00] timing mp_base_N256_r16 rep 3:  ms/step: median 18515.04 min 18420.51 max 18644.49 (8 timed steps);	Maximum resident set size (kbytes): 829956;
+[2026-12-14T01:15:52+01:00] timing mp_fomfft_N512 rep 1:  ms/step: median 24977.72 min 24891.13 max 25038.13 (3 timed steps);	Maximum resident set size (kbytes): 22074964;
+[2026-12-14T01:15:52+01:00] timing: waiting for an idle machine (load 1.13, 0 solver processes)
+[2026-12-14T01:20:53+01:00] timing ak_fom_N64 rep 1:  stepping wall time 0.8 s (32.10 ms/step), final KE=1.98208592e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 83.1 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:20:55+01:00] timing ak_fom_N64 rep 2:  stepping wall time 0.8 s (32.02 ms/step), final KE=1.98208592e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 83.3 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:20:56+01:00] timing ak_fom_N64 rep 3:  stepping wall time 0.8 s (31.99 ms/step), final KE=1.98208592e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 83.2 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:20:57+01:00] timing ak_fom_N64 rep 4:  stepping wall time 0.8 s (32.48 ms/step), final KE=1.98208592e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 83.3 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:20:58+01:00] timing ak_fom_N64 rep 5:  stepping wall time 0.8 s (31.87 ms/step), final KE=1.98208592e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 83.4 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:00+01:00] timing ak_dlra_N64_r16 rep 1:  stepping wall time 0.7 s (28.80 ms/step), final KE=1.98206168e-02, dKE/KE over the last 1% of steps 1.21e-06, peak RSS 44.2 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:01+01:00] timing ak_dlra_N64_r16 rep 2:  stepping wall time 0.7 s (28.08 ms/step), final KE=1.98206168e-02, dKE/KE over the last 1% of steps 1.21e-06, peak RSS 44.3 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:02+01:00] timing ak_dlra_N64_r16 rep 3:  stepping wall time 0.7 s (27.87 ms/step), final KE=1.98206168e-02, dKE/KE over the last 1% of steps 1.21e-06, peak RSS 44.3 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:03+01:00] timing ak_dlra_N64_r16 rep 4:  stepping wall time 0.7 s (28.50 ms/step), final KE=1.98206168e-02, dKE/KE over the last 1% of steps 1.21e-06, peak RSS 44.4 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:05+01:00] timing ak_dlra_N64_r16 rep 5:  stepping wall time 0.7 s (27.98 ms/step), final KE=1.98206168e-02, dKE/KE over the last 1% of steps 1.21e-06, peak RSS 44.2 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:07+01:00] timing ak_dlra_N64_r24 rep 1:  stepping wall time 2.0 s (82.60 ms/step), final KE=1.98209223e-02, dKE/KE over the last 1% of steps 9.27e-07, peak RSS 62.7 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:10+01:00] timing ak_dlra_N64_r24 rep 2:  stepping wall time 1.9 s (80.40 ms/step), final KE=1.98209223e-02, dKE/KE over the last 1% of steps 9.27e-07, peak RSS 62.8 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:12+01:00] timing ak_dlra_N64_r24 rep 3:  stepping wall time 2.0 s (82.53 ms/step), final KE=1.98209223e-02, dKE/KE over the last 1% of steps 9.27e-07, peak RSS 62.9 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:15+01:00] timing ak_dlra_N64_r24 rep 4:  stepping wall time 2.0 s (83.17 ms/step), final KE=1.98209223e-02, dKE/KE over the last 1% of steps 9.27e-07, peak RSS 62.8 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:17+01:00] timing ak_dlra_N64_r24 rep 5:  stepping wall time 2.0 s (81.26 ms/step), final KE=1.98209223e-02, dKE/KE over the last 1% of steps 9.27e-07, peak RSS 62.7 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:21:23+01:00] timing ak_base_N64_r24 rep 1:  stepping wall time 4.7 s (195.46 ms/step), final KE=1.98208591e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 61.8 MB;	Maximum resident set size (kby
+[2026-12-14T01:21:28+01:00] timing ak_base_N64_r24 rep 2:  stepping wall time 4.6 s (190.57 ms/step), final KE=1.98208591e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 61.9 MB;	Maximum resident set size (kby
+[2026-12-14T01:21:33+01:00] timing ak_base_N64_r24 rep 3:  stepping wall time 4.6 s (193.33 ms/step), final KE=1.98208591e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 61.4 MB;	Maximum resident set size (kby
+[2026-12-14T01:21:38+01:00] timing ak_base_N64_r24 rep 4:  stepping wall time 4.6 s (191.90 ms/step), final KE=1.98208591e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 61.7 MB;	Maximum resident set size (kby
+[2026-12-14T01:21:43+01:00] timing ak_base_N64_r24 rep 5:  stepping wall time 4.6 s (190.95 ms/step), final KE=1.98208591e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 61.6 MB;	Maximum resident set size (kby
+[2026-12-14T01:21:47+01:00] timing ak_fom_N96 rep 1:  stepping wall time 3.0 s (124.18 ms/step), final KE=2.11248291e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 254.4 MB;	Maximum resident set size (kb
+[2026-12-14T01:21:51+01:00] timing ak_fom_N96 rep 2:  stepping wall time 3.0 s (123.24 ms/step), final KE=2.11248291e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 254.6 MB;	Maximum resident set size (kb
+[2026-12-14T01:21:55+01:00] timing ak_fom_N96 rep 3:  stepping wall time 3.0 s (123.54 ms/step), final KE=2.11248291e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 254.8 MB;	Maximum resident set size (kb
+[2026-12-14T01:21:59+01:00] timing ak_fom_N96 rep 4:  stepping wall time 3.0 s (124.91 ms/step), final KE=2.11248291e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 254.6 MB;	Maximum resident set size (kb
+[2026-12-14T01:22:03+01:00] timing ak_fom_N96 rep 5:  stepping wall time 3.0 s (124.48 ms/step), final KE=2.11248291e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 254.6 MB;	Maximum resident set size (kb
+[2026-12-14T01:22:05+01:00] timing ak_dlra_N96_r16 rep 1:  stepping wall time 0.7 s (30.52 ms/step), final KE=2.11276238e-02, dKE/KE over the last 1% of steps 6.12e-06, peak RSS 98.5 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:22:06+01:00] timing ak_dlra_N96_r16 rep 2:  stepping wall time 0.7 s (30.53 ms/step), final KE=2.11276238e-02, dKE/KE over the last 1% of steps 6.12e-06, peak RSS 98.7 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:22:08+01:00] timing ak_dlra_N96_r16 rep 3:  stepping wall time 0.7 s (30.53 ms/step), final KE=2.11276238e-02, dKE/KE over the last 1% of steps 6.12e-06, peak RSS 98.5 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:22:10+01:00] timing ak_dlra_N96_r16 rep 4:  stepping wall time 0.7 s (30.39 ms/step), final KE=2.11276238e-02, dKE/KE over the last 1% of steps 6.12e-06, peak RSS 98.6 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:22:11+01:00] timing ak_dlra_N96_r16 rep 5:  stepping wall time 0.7 s (30.49 ms/step), final KE=2.11276238e-02, dKE/KE over the last 1% of steps 6.12e-06, peak RSS 98.5 MB;	Maximum resident set size (kbyt
+[2026-12-14T01:22:14+01:00] timing ak_dlra_N96_r24 rep 1:  stepping wall time 2.1 s (87.12 ms/step), final KE=2.11248259e-02, dKE/KE over the last 1% of steps 3.59e-07, peak RSS 110.6 MB;	Maximum resident set size (kby
+[2026-12-14T01:22:17+01:00] timing ak_dlra_N96_r24 rep 2:  stepping wall time 2.1 s (89.28 ms/step), final KE=2.11248259e-02, dKE/KE over the last 1% of steps 3.59e-07, peak RSS 110.7 MB;	Maximum resident set size (kby
+[2026-12-14T01:22:20+01:00] timing ak_dlra_N96_r24 rep 3:  stepping wall time 2.1 s (89.42 ms/step), final KE=2.11248259e-02, dKE/KE over the last 1% of steps 3.59e-07, peak RSS 110.7 MB;	Maximum resident set size (kby
+[2026-12-14T01:22:23+01:00] timing ak_dlra_N96_r24 rep 4:  stepping wall time 2.1 s (88.22 ms/step), final KE=2.11248259e-02, dKE/KE over the last 1% of steps 3.59e-07, peak RSS 110.6 MB;	Maximum resident set size (kby
+[2026-12-14T01:22:26+01:00] timing ak_dlra_N96_r24 rep 5:  stepping wall time 2.2 s (89.61 ms/step), final KE=2.11248259e-02, dKE/KE over the last 1% of steps 3.59e-07, peak RSS 110.7 MB;	Maximum resident set size (kby
+[2026-12-14T01:22:40+01:00] timing ak_base_N96_r24 rep 1:  stepping wall time 13.2 s (551.24 ms/step), final KE=2.11248290e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 145.7 MB;	Maximum resident set size (k
+[2026-12-14T01:22:54+01:00] timing ak_base_N96_r24 rep 2:  stepping wall time 13.2 s (549.56 ms/step), final KE=2.11248290e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 145.7 MB;	Maximum resident set size (k
+[2026-12-14T01:23:09+01:00] timing ak_base_N96_r24 rep 3:  stepping wall time 13.2 s (549.65 ms/step), final KE=2.11248290e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 145.7 MB;	Maximum resident set size (k
+[2026-12-14T01:23:23+01:00] timing ak_base_N96_r24 rep 4:  stepping wall time 13.1 s (547.57 ms/step), final KE=2.11248290e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 145.8 MB;	Maximum resident set size (k
+[2026-12-14T01:23:37+01:00] timing ak_base_N96_r24 rep 5:  stepping wall time 13.2 s (550.60 ms/step), final KE=2.11248290e-02, dKE/KE over the last 1% of steps 4.12e-07, peak RSS 145.8 MB;	Maximum resident set size (k
+[2026-12-14T01:23:47+01:00] timing ak_fom_N128 rep 1:  stepping wall time 8.2 s (341.01 ms/step), final KE=2.13103373e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 588.0 MB;	Maximum resident set size (kb
+[2026-12-14T01:23:57+01:00] timing ak_fom_N128 rep 2:  stepping wall time 8.0 s (333.62 ms/step), final KE=2.13103373e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 588.2 MB;	Maximum resident set size (kb
+[2026-12-14T01:24:07+01:00] timing ak_fom_N128 rep 3:  stepping wall time 8.1 s (339.05 ms/step), final KE=2.13103373e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 588.1 MB;	Maximum resident set size (kb
+[2026-12-14T01:24:18+01:00] timing ak_fom_N128 rep 4:  stepping wall time 8.4 s (350.55 ms/step), final KE=2.13103373e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 588.2 MB;	Maximum resident set size (kb
+[2026-12-14T01:24:28+01:00] timing ak_fom_N128 rep 5:  stepping wall time 8.0 s (333.98 ms/step), final KE=2.13103373e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 588.1 MB;	Maximum resident set size (kb
+[2026-12-14T01:24:30+01:00] timing ak_dlra_N128_r16 rep 1:  stepping wall time 0.8 s (33.81 ms/step), final KE=2.13083059e-02, dKE/KE over the last 1% of steps 5.00e-05, peak RSS 203.9 MB;	Maximum resident set size (kby
+[2026-12-14T01:24:33+01:00] timing ak_dlra_N128_r16 rep 2:  stepping wall time 0.8 s (33.64 ms/step), final KE=2.13083059e-02, dKE/KE over the last 1% of steps 5.00e-05, peak RSS 204.0 MB;	Maximum resident set size (kby
+[2026-12-14T01:24:36+01:00] timing ak_dlra_N128_r16 rep 3:  stepping wall time 0.8 s (33.96 ms/step), final KE=2.13083059e-02, dKE/KE over the last 1% of steps 5.00e-05, peak RSS 203.9 MB;	Maximum resident set size (kby
+[2026-12-14T01:24:39+01:00] timing ak_dlra_N128_r16 rep 4:  stepping wall time 0.8 s (32.69 ms/step), final KE=2.13083059e-02, dKE/KE over the last 1% of steps 5.00e-05, peak RSS 204.0 MB;	Maximum resident set size (kby
+[2026-12-14T01:24:42+01:00] timing ak_dlra_N128_r16 rep 5:  stepping wall time 0.8 s (32.88 ms/step), final KE=2.13083059e-02, dKE/KE over the last 1% of steps 5.00e-05, peak RSS 203.9 MB;	Maximum resident set size (kby
+[2026-12-14T01:24:46+01:00] timing ak_dlra_N128_r24 rep 1:  stepping wall time 2.2 s (90.81 ms/step), final KE=2.13107600e-02, dKE/KE over the last 1% of steps 5.19e-05, peak RSS 215.8 MB;	Maximum resident set size (kby
+[2026-12-14T01:24:50+01:00] timing ak_dlra_N128_r24 rep 2:  stepping wall time 2.2 s (90.00 ms/step), final KE=2.13107600e-02, dKE/KE over the last 1% of steps 5.19e-05, peak RSS 216.0 MB;	Maximum resident set size (kby
+[2026-12-14T01:24:50+01:00] timing: waiting for an idle machine (load 1.07, 0 solver processes)
+[2026-12-14T01:29:55+01:00] timing ak_dlra_N128_r24 rep 3:  stepping wall time 2.2 s (92.32 ms/step), final KE=2.13107600e-02, dKE/KE over the last 1% of steps 5.19e-05, peak RSS 215.9 MB;	Maximum resident set size (kby
+[2026-12-14T01:29:59+01:00] timing ak_dlra_N128_r24 rep 4:  stepping wall time 2.2 s (92.72 ms/step), final KE=2.13107600e-02, dKE/KE over the last 1% of steps 5.19e-05, peak RSS 216.0 MB;	Maximum resident set size (kby
+[2026-12-14T01:30:03+01:00] timing ak_dlra_N128_r24 rep 5:  stepping wall time 2.2 s (90.67 ms/step), final KE=2.13107600e-02, dKE/KE over the last 1% of steps 5.19e-05, peak RSS 215.9 MB;	Maximum resident set size (kby
+[2026-12-14T01:30:43+01:00] timing ak_base_N128_r24 rep 1:  stepping wall time 37.5 s (1563.88 ms/step), final KE=2.13103362e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 299.1 MB;	Maximum resident set size (
+[2026-12-14T01:31:22+01:00] timing ak_base_N128_r24 rep 2:  stepping wall time 36.6 s (1523.45 ms/step), final KE=2.13103362e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 299.1 MB;	Maximum resident set size (
+[2026-12-14T01:32:01+01:00] timing ak_base_N128_r24 rep 3:  stepping wall time 37.0 s (1542.14 ms/step), final KE=2.13103362e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 299.0 MB;	Maximum resident set size (
+[2026-12-14T01:32:41+01:00] timing ak_base_N128_r24 rep 4:  stepping wall time 37.9 s (1580.96 ms/step), final KE=2.13103362e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 299.2 MB;	Maximum resident set size (
+[2026-12-14T01:33:20+01:00] timing ak_base_N128_r24 rep 5:  stepping wall time 37.6 s (1567.80 ms/step), final KE=2.13103362e-02, dKE/KE over the last 1% of steps 5.21e-05, peak RSS 299.1 MB;	Maximum resident set size (
+[2026-12-14T01:33:57+01:00] timing ak_fom_N192 rep 1:  stepping wall time 29.3 s (1220.01 ms/step), final KE=2.18373547e-02, dKE/KE over the last 1% of steps 6.59e-05, peak RSS 1957.1 MB;	Maximum resident set size 
+[2026-12-14T01:33:57+01:00] timing: waiting for an idle machine (load 1.10, 0 solver processes)
+[2026-12-14T01:39:33+01:00] timing ak_fom_N192 rep 2:  stepping wall time 29.4 s (1225.17 ms/step), final KE=2.18373547e-02, dKE/KE over the last 1% of steps 6.59e-05, peak RSS 1957.0 MB;	Maximum resident set size 
+[2026-12-14T01:40:09+01:00] timing ak_fom_N192 rep 3:  stepping wall time 29.3 s (1220.90 ms/step), final KE=2.18373547e-02, dKE/KE over the last 1% of steps 6.59e-05, peak RSS 1956.9 MB;	Maximum resident set size 
+[2026-12-14T01:40:45+01:00] timing ak_fom_N192 rep 4:  stepping wall time 29.6 s (1235.26 ms/step), final KE=2.18373547e-02, dKE/KE over the last 1% of steps 6.59e-05, peak RSS 1957.1 MB;	Maximum resident set size 
+[2026-12-14T01:40:45+01:00] timing: waiting for an idle machine (load 1.01, 0 solver processes)
+[2026-12-14T01:46:22+01:00] timing ak_fom_N192 rep 5:  stepping wall time 29.5 s (1227.85 ms/step), final KE=2.18373547e-02, dKE/KE over the last 1% of steps 6.59e-05, peak RSS 1957.1 MB;	Maximum resident set size 
+[2026-12-14T01:46:30+01:00] timing ak_dlra_N192_r16 rep 1:  stepping wall time 0.9 s (38.10 ms/step), final KE=2.18356863e-02, dKE/KE over the last 1% of steps 6.32e-05, peak RSS 630.9 MB;	Maximum resident set size (kby
+[2026-12-14T01:46:38+01:00] timing ak_dlra_N192_r16 rep 2:  stepping wall time 0.9 s (38.40 ms/step), final KE=2.18356863e-02, dKE/KE over the last 1% of steps 6.32e-05, peak RSS 630.8 MB;	Maximum resident set size (kby
+[2026-12-14T01:46:47+01:00] timing ak_dlra_N192_r16 rep 3:  stepping wall time 0.9 s (38.18 ms/step), final KE=2.18356863e-02, dKE/KE over the last 1% of steps 6.32e-05, peak RSS 631.0 MB;	Maximum resident set size (kby
+[2026-12-14T01:46:55+01:00] timing ak_dlra_N192_r16 rep 4:  stepping wall time 0.9 s (38.43 ms/step), final KE=2.18356863e-02, dKE/KE over the last 1% of steps 6.32e-05, peak RSS 630.8 MB;	Maximum resident set size (kby
+[2026-12-14T01:47:04+01:00] timing ak_dlra_N192_r16 rep 5:  stepping wall time 0.9 s (37.97 ms/step), final KE=2.18356863e-02, dKE/KE over the last 1% of steps 6.32e-05, peak RSS 631.0 MB;	Maximum resident set size (kby
+[2026-12-14T01:47:14+01:00] timing ak_dlra_N192_r24 rep 1:  stepping wall time 2.4 s (101.13 ms/step), final KE=2.18373185e-02, dKE/KE over the last 1% of steps 6.60e-05, peak RSS 649.7 MB;	Maximum resident set size (kb
+[2026-12-14T01:47:14+01:00] timing: waiting for an idle machine (load 1.00, 0 solver processes)
+[2026-12-14T01:52:24+01:00] timing ak_dlra_N192_r24 rep 2:  stepping wall time 2.5 s (103.89 ms/step), final KE=2.18373185e-02, dKE/KE over the last 1% of steps 6.60e-05, peak RSS 649.7 MB;	Maximum resident set size (kb
+[2026-12-14T01:52:35+01:00] timing ak_dlra_N192_r24 rep 3:  stepping wall time 2.5 s (104.82 ms/step), final KE=2.18373185e-02, dKE/KE over the last 1% of steps 6.60e-05, peak RSS 649.6 MB;	Maximum resident set size (kb
+[2026-12-14T01:52:45+01:00] timing ak_dlra_N192_r24 rep 4:  stepping wall time 2.5 s (102.82 ms/step), final KE=2.18373185e-02, dKE/KE over the last 1% of steps 6.60e-05, peak RSS 649.5 MB;	Maximum resident set size (kb
+[2026-12-14T01:52:56+01:00] timing ak_dlra_N192_r24 rep 5:  stepping wall time 2.4 s (100.85 ms/step), final KE=2.18373185e-02, dKE/KE over the last 1% of steps 6.60e-05, peak RSS 649.5 MB;	Maximum resident set size (kb
+[2026-12-14T01:54:29+01:00] timing ak_fom_N256 rep 1:  stepping wall time 75.1 s (3128.65 ms/step), final KE=2.21518876e-02, dKE/KE over the last 1% of steps 4.58e-05, peak RSS 4622.4 MB;	Maximum resident set size 
+[2026-12-14T01:56:00+01:00] timing ak_fom_N256 rep 2:  stepping wall time 74.5 s (3104.44 ms/step), final KE=2.21518876e-02, dKE/KE over the last 1% of steps 4.58e-05, peak RSS 4622.3 MB;	Maximum resident set size 
+[2026-12-14T01:56:00+01:00] timing: waiting for an idle machine (load 1.15, 0 solver processes)
+[2026-12-14T02:02:30+01:00] timing ak_fom_N256 rep 3:  stepping wall time 72.9 s (3037.09 ms/step), final KE=2.21518876e-02, dKE/KE over the last 1% of steps 4.58e-05, peak RSS 4622.1 MB;	Maximum resident set size 
+[2026-12-14T02:03:57+01:00] timing ak_fom_N256 rep 4:  stepping wall time 71.9 s (2993.95 ms/step), final KE=2.21518876e-02, dKE/KE over the last 1% of steps 4.58e-05, peak RSS 4622.4 MB;	Maximum resident set size 
+[2026-12-14T02:03:57+01:00] timing: waiting for an idle machine (load 1.07, 0 solver processes)
+[2026-12-14T02:10:28+01:00] timing ak_fom_N256 rep 5:  stepping wall time 73.8 s (3076.56 ms/step), final KE=2.21518876e-02, dKE/KE over the last 1% of steps 4.58e-05, peak RSS 4622.2 MB;	Maximum resident set size 
+[2026-12-14T02:10:53+01:00] timing ak_dlra_N256_r16 rep 1:  stepping wall time 1.0 s (42.71 ms/step), final KE=2.21512239e-02, dKE/KE over the last 1% of steps 4.85e-05, peak RSS 1541.6 MB;	Maximum resident set size (kb
+[2026-12-14T02:10:53+01:00] timing: waiting for an idle machine (load 1.01, 0 solver processes)
+[2026-12-14T02:16:17+01:00] timing ak_dlra_N256_r16 rep 2:  stepping wall time 1.0 s (43.38 ms/step), final KE=2.21512239e-02, dKE/KE over the last 1% of steps 4.85e-05, peak RSS 1541.6 MB;	Maximum resident set size (kb
+[2026-12-14T02:16:43+01:00] timing ak_dlra_N256_r16 rep 3:  stepping wall time 1.0 s (43.18 ms/step), final KE=2.21512239e-02, dKE/KE over the last 1% of steps 4.85e-05, peak RSS 1541.7 MB;	Maximum resident set size (kb
+[2026-12-14T02:17:09+01:00] timing ak_dlra_N256_r16 rep 4:  stepping wall time 1.0 s (42.76 ms/step), final KE=2.21512239e-02, dKE/KE over the last 1% of steps 4.85e-05, peak RSS 1541.7 MB;	Maximum resident set size (kb
+[2026-12-14T02:17:36+01:00] timing ak_dlra_N256_r16 rep 5:  stepping wall time 1.1 s (44.21 ms/step), final KE=2.21512239e-02, dKE/KE over the last 1% of steps 4.85e-05, peak RSS 1541.4 MB;	Maximum resident set size (kb
+[2026-12-14T02:18:05+01:00] timing ak_dlra_N256_r24 rep 1:  stepping wall time 2.6 s (108.84 ms/step), final KE=2.21517358e-02, dKE/KE over the last 1% of steps 4.49e-05, peak RSS 1561.9 MB;	Maximum resident set size (k
+[2026-12-14T02:18:35+01:00] timing ak_dlra_N256_r24 rep 2:  stepping wall time 2.6 s (109.29 ms/step), final KE=2.21517358e-02, dKE/KE over the last 1% of steps 4.49e-05, peak RSS 1561.9 MB;	Maximum resident set size (k
+[2026-12-14T02:18:35+01:00] timing: waiting for an idle machine (load 1.24, 0 solver processes)
+[2026-12-14T02:24:02+01:00] timing ak_dlra_N256_r24 rep 3:  stepping wall time 2.7 s (111.01 ms/step), final KE=2.21517358e-02, dKE/KE over the last 1% of steps 4.49e-05, peak RSS 1562.1 MB;	Maximum resident set size (k
+[2026-12-14T02:24:30+01:00] timing ak_dlra_N256_r24 rep 4:  stepping wall time 2.6 s (110.21 ms/step), final KE=2.21517358e-02, dKE/KE over the last 1% of steps 4.49e-05, peak RSS 1562.0 MB;	Maximum resident set size (k
+[2026-12-14T02:24:58+01:00] timing ak_dlra_N256_r24 rep 5:  stepping wall time 2.6 s (108.54 ms/step), final KE=2.21517358e-02, dKE/KE over the last 1% of steps 4.49e-05, peak RSS 1562.0 MB;	Maximum resident set size (k
+[2026-12-14T02:25:02+01:00] timing mp_joint_N1024_r16 rep 1:  ms/step: median 115.26 min 111.45 max 200.68 (28 timed steps); stage profile: 25 steps after 5 warm-up, 118.57 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:25:06+01:00] timing mp_joint_N1024_r16 rep 2:  ms/step: median 114.74 min 111.15 max 124.22 (28 timed steps); stage profile: 25 steps after 5 warm-up, 114.99 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:25:10+01:00] timing mp_joint_N1024_r16 rep 3:  ms/step: median 117.78 min 114.34 max 125.01 (28 timed steps); stage profile: 25 steps after 5 warm-up, 118.48 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:25:10+01:00] timing: waiting for an idle machine (load 1.03, 0 solver processes)
+[2026-12-14T02:30:14+01:00] timing mp_of10_N1024_r16 rep 1:  ms/step: median 110.98 min 107.56 max 113.66 (28 timed steps); stage profile: 25 steps after 5 warm-up, 110.95 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:30:19+01:00] timing mp_of10_N1024_r16 rep 2:  ms/step: median 111.27 min 107.48 max 114.10 (28 timed steps); stage profile: 25 steps after 5 warm-up, 111.23 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:30:23+01:00] timing mp_of10_N1024_r16 rep 3:  ms/step: median 110.09 min 107.95 max 114.14 (28 timed steps); stage profile: 25 steps after 5 warm-up, 110.36 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:30:38+01:00] timing mp_joint_N4096_r16 rep 1:  ms/step: median 469.37 min 463.95 max 484.86 (28 timed steps); stage profile: 25 steps after 5 warm-up, 470.62 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:30:53+01:00] timing mp_joint_N4096_r16 rep 2:  ms/step: median 468.86 min 461.74 max 476.43 (28 timed steps); stage profile: 25 steps after 5 warm-up, 468.87 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:31:08+01:00] timing mp_joint_N4096_r16 rep 3:  ms/step: median 480.64 min 462.06 max 493.09 (28 timed steps); stage profile: 25 steps after 5 warm-up, 478.32 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:31:22+01:00] timing mp_of10_N4096_r16 rep 1:  ms/step: median 410.34 min 403.15 max 608.65 (28 timed steps); stage profile: 25 steps after 5 warm-up, 412.02 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:31:36+01:00] timing mp_of10_N4096_r16 rep 2:  ms/step: median 406.36 min 401.50 max 614.08 (28 timed steps); stage profile: 25 steps after 5 warm-up, 406.20 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:31:50+01:00] timing mp_of10_N4096_r16 rep 3:  ms/step: median 409.41 min 402.29 max 610.39 (28 timed steps); stage profile: 25 steps after 5 warm-up, 408.15 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:31:56+01:00] timing mp_sep_N1024_r16 rep 1:  ms/step: median 168.91 min 153.75 max 175.31 (28 timed steps); stage profile: 25 steps after 5 warm-up, 166.78 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:32:02+01:00] timing mp_sep_N1024_r16 rep 2:  ms/step: median 173.77 min 155.89 max 184.16 (28 timed steps); stage profile: 25 steps after 5 warm-up, 172.39 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:32:08+01:00] timing mp_sep_N1024_r16 rep 3:  ms/step: median 175.87 min 156.73 max 183.07 (28 timed steps); stage profile: 25 steps after 5 warm-up, 173.50 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:32:08+01:00] timing done
+[2026-12-14T02:32:08+01:00] steady: core 2, idle below load 1.0, 200-step memprobe, profiles over steps 100-199
+[2026-12-14T02:32:10+01:00] timing mp_dlra_N64_r8 rep 1:  ms/step: median 8.51 min 8.14 max 9.76 (198 timed steps); stage profile: 100 steps after 100 warm-up, 8.66 ms/step; stage ms/step % calls/st; rounding phases (
+[2026-12-14T02:32:12+01:00] timing mp_dlra_N64_r8 rep 2:  ms/step: median 8.81 min 8.14 max 10.14 (198 timed steps); stage profile: 100 steps after 100 warm-up, 8.83 ms/step; stage ms/step % calls/st; rounding phases 
+[2026-12-14T02:32:14+01:00] timing mp_dlra_N64_r8 rep 3:  ms/step: median 8.94 min 8.51 max 9.54 (198 timed steps); stage profile: 100 steps after 100 warm-up, 8.94 ms/step; stage ms/step % calls/st; rounding phases (
+[2026-12-14T02:32:20+01:00] timing mp_dlra_N64_r16 rep 1:  ms/step: median 29.59 min 28.40 max 34.87 (198 timed steps); stage profile: 100 steps after 100 warm-up, 29.05 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:32:20+01:00] timing: waiting for an idle machine (load 1.00, 0 solver processes)
+[2026-12-14T02:37:26+01:00] timing mp_dlra_N64_r16 rep 2:  ms/step: median 29.79 min 28.45 max 31.39 (198 timed steps); stage profile: 100 steps after 100 warm-up, 29.68 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:37:32+01:00] timing mp_dlra_N64_r16 rep 3:  ms/step: median 28.90 min 28.46 max 31.27 (198 timed steps); stage profile: 100 steps after 100 warm-up, 29.00 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:37:50+01:00] timing mp_dlra_N64_r24 rep 1:  ms/step: median 88.24 min 85.38 max 104.44 (198 timed steps); stage profile: 100 steps after 100 warm-up, 89.23 ms/step; stage ms/step % calls/st; rounding pha
+[2026-12-14T02:38:08+01:00] timing mp_dlra_N64_r24 rep 2:  ms/step: median 88.12 min 84.44 max 101.25 (198 timed steps); stage profile: 100 steps after 100 warm-up, 88.38 ms/step; stage ms/step % calls/st; rounding pha
+[2026-12-14T02:38:08+01:00] timing: waiting for an idle machine (load 1.06, 0 solver processes)
+[2026-12-14T02:43:26+01:00] timing mp_dlra_N64_r24 rep 3:  ms/step: median 87.86 min 84.22 max 103.18 (198 timed steps); stage profile: 100 steps after 100 warm-up, 87.65 ms/step; stage ms/step % calls/st; rounding pha
+[2026-12-14T02:43:29+01:00] timing mp_dlra_N128_r8 rep 1:  ms/step: median 10.98 min 10.70 max 15.45 (198 timed steps); stage profile: 100 steps after 100 warm-up, 11.13 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:43:31+01:00] timing mp_dlra_N128_r8 rep 2:  ms/step: median 11.41 min 10.81 max 12.98 (198 timed steps); stage profile: 100 steps after 100 warm-up, 11.53 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:43:34+01:00] timing mp_dlra_N128_r8 rep 3:  ms/step: median 11.04 min 10.84 max 15.84 (198 timed steps); stage profile: 100 steps after 100 warm-up, 11.07 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:43:42+01:00] timing mp_dlra_N128_r16 rep 1:  ms/step: median 34.06 min 33.66 max 37.28 (198 timed steps); stage profile: 100 steps after 100 warm-up, 34.36 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:43:49+01:00] timing mp_dlra_N128_r16 rep 2:  ms/step: median 35.22 min 33.72 max 38.04 (198 timed steps); stage profile: 100 steps after 100 warm-up, 35.58 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:43:56+01:00] timing mp_dlra_N128_r16 rep 3:  ms/step: median 33.92 min 33.61 max 36.90 (198 timed steps); stage profile: 100 steps after 100 warm-up, 33.98 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:43:56+01:00] timing: waiting for an idle machine (load 1.03, 0 solver processes)
+[2026-12-14T02:49:17+01:00] timing mp_dlra_N128_r24 rep 1:  ms/step: median 98.51 min 95.64 max 115.54 (198 timed steps); stage profile: 100 steps after 100 warm-up, 98.03 ms/step; stage ms/step % calls/st; rounding pha
+[2026-12-14T02:49:37+01:00] timing mp_dlra_N128_r24 rep 2:  ms/step: median 97.13 min 95.57 max 115.63 (198 timed steps); stage profile: 100 steps after 100 warm-up, 97.38 ms/step; stage ms/step % calls/st; rounding pha
+[2026-12-14T02:49:57+01:00] timing mp_dlra_N128_r24 rep 3:  ms/step: median 100.09 min 95.88 max 119.77 (198 timed steps); stage profile: 100 steps after 100 warm-up, 100.47 ms/step; stage ms/step % calls/st; rounding p
+[2026-12-14T02:49:57+01:00] timing: waiting for an idle machine (load 1.20, 0 solver processes)
+[2026-12-14T02:55:01+01:00] timing mp_dlra_N256_r8 rep 1:  ms/step: median 16.12 min 15.22 max 17.02 (198 timed steps); stage profile: 100 steps after 100 warm-up, 16.34 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:55:05+01:00] timing mp_dlra_N256_r8 rep 2:  ms/step: median 16.43 min 15.35 max 19.16 (198 timed steps); stage profile: 100 steps after 100 warm-up, 16.40 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:55:09+01:00] timing mp_dlra_N256_r8 rep 3:  ms/step: median 16.46 min 15.63 max 20.07 (198 timed steps); stage profile: 100 steps after 100 warm-up, 16.49 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:55:18+01:00] timing mp_dlra_N256_r16 rep 1:  ms/step: median 44.38 min 43.87 max 47.39 (198 timed steps); stage profile: 100 steps after 100 warm-up, 44.58 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:55:28+01:00] timing mp_dlra_N256_r16 rep 2:  ms/step: median 45.71 min 43.78 max 48.93 (198 timed steps); stage profile: 100 steps after 100 warm-up, 45.82 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:55:37+01:00] timing mp_dlra_N256_r16 rep 3:  ms/step: median 44.25 min 43.78 max 49.12 (198 timed steps); stage profile: 100 steps after 100 warm-up, 44.37 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T02:55:37+01:00] timing: waiting for an idle machine (load 1.18, 0 solver processes)
+[2026-12-14T03:01:02+01:00] timing mp_dlra_N256_r24 rep 1:  ms/step: median 121.29 min 116.69 max 185.64 (198 timed steps); stage profile: 100 steps after 100 warm-up, 120.79 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:01:27+01:00] timing mp_dlra_N256_r24 rep 2:  ms/step: median 120.12 min 116.66 max 186.35 (198 timed steps); stage profile: 100 steps after 100 warm-up, 120.32 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:01:51+01:00] timing mp_dlra_N256_r24 rep 3:  ms/step: median 117.79 min 116.35 max 180.20 (198 timed steps); stage profile: 100 steps after 100 warm-up, 117.94 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:01:51+01:00] timing: waiting for an idle machine (load 1.13, 0 solver processes)
+[2026-12-14T03:06:58+01:00] timing mp_dlra_N512_r8 rep 1:  ms/step: median 27.53 min 26.11 max 29.43 (198 timed steps); stage profile: 100 steps after 100 warm-up, 27.82 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T03:07:04+01:00] timing mp_dlra_N512_r8 rep 2:  ms/step: median 27.71 min 26.37 max 30.77 (198 timed steps); stage profile: 100 steps after 100 warm-up, 27.84 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T03:07:10+01:00] timing mp_dlra_N512_r8 rep 3:  ms/step: median 27.02 min 25.87 max 32.26 (198 timed steps); stage profile: 100 steps after 100 warm-up, 26.91 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T03:07:24+01:00] timing mp_dlra_N512_r16 rep 1:  ms/step: median 68.47 min 67.58 max 76.69 (198 timed steps); stage profile: 100 steps after 100 warm-up, 69.11 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T03:07:39+01:00] timing mp_dlra_N512_r16 rep 2:  ms/step: median 68.82 min 67.91 max 72.67 (198 timed steps); stage profile: 100 steps after 100 warm-up, 69.32 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T03:07:39+01:00] timing: waiting for an idle machine (load 1.21, 0 solver processes)
+[2026-12-14T03:12:53+01:00] timing mp_dlra_N512_r16 rep 3:  ms/step: median 70.65 min 67.84 max 75.72 (198 timed steps); stage profile: 100 steps after 100 warm-up, 70.41 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T03:13:29+01:00] timing mp_dlra_N512_r24 rep 1:  ms/step: median 171.14 min 164.63 max 228.33 (198 timed steps); stage profile: 100 steps after 100 warm-up, 170.11 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:13:29+01:00] timing: waiting for an idle machine (load 1.11, 0 solver processes)
+[2026-12-14T03:19:04+01:00] timing mp_dlra_N512_r24 rep 2:  ms/step: median 170.73 min 163.67 max 227.96 (198 timed steps); stage profile: 100 steps after 100 warm-up, 169.86 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:19:38+01:00] timing mp_dlra_N512_r24 rep 3:  ms/step: median 167.17 min 164.16 max 223.19 (198 timed steps); stage profile: 100 steps after 100 warm-up, 168.54 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:19:38+01:00] timing: waiting for an idle machine (load 1.22, 0 solver processes)
+[2026-12-14T03:24:50+01:00] timing mp_dlra_N1024_r8 rep 1:  ms/step: median 52.54 min 49.23 max 56.60 (198 timed steps); stage profile: 100 steps after 100 warm-up, 52.52 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T03:25:01+01:00] timing mp_dlra_N1024_r8 rep 2:  ms/step: median 52.62 min 49.74 max 57.74 (198 timed steps); stage profile: 100 steps after 100 warm-up, 52.73 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T03:25:12+01:00] timing mp_dlra_N1024_r8 rep 3:  ms/step: median 53.18 min 49.08 max 59.23 (198 timed steps); stage profile: 100 steps after 100 warm-up, 53.15 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T03:25:37+01:00] timing mp_dlra_N1024_r16 rep 1:  ms/step: median 122.61 min 117.13 max 129.98 (198 timed steps); stage profile: 100 steps after 100 warm-up, 123.32 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:25:37+01:00] timing: waiting for an idle machine (load 1.13, 0 solver processes)
+[2026-12-14T03:31:03+01:00] timing mp_dlra_N1024_r16 rep 2:  ms/step: median 125.11 min 118.03 max 133.29 (198 timed steps); stage profile: 100 steps after 100 warm-up, 124.28 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:31:28+01:00] timing mp_dlra_N1024_r16 rep 3:  ms/step: median 121.88 min 116.84 max 127.48 (198 timed steps); stage profile: 100 steps after 100 warm-up, 121.66 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:31:28+01:00] timing: waiting for an idle machine (load 1.03, 0 solver processes)
+[2026-12-14T03:37:20+01:00] timing mp_dlra_N1024_r24 rep 1:  ms/step: median 255.20 min 244.36 max 305.52 (198 timed steps); stage profile: 100 steps after 100 warm-up, 255.39 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:38:11+01:00] timing mp_dlra_N1024_r24 rep 2:  ms/step: median 249.51 min 245.81 max 297.30 (198 timed steps); stage profile: 100 steps after 100 warm-up, 251.98 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:38:11+01:00] timing: waiting for an idle machine (load 1.31, 0 solver processes)
+[2026-12-14T03:44:03+01:00] timing mp_dlra_N1024_r24 rep 3:  ms/step: median 255.23 min 245.18 max 296.16 (198 timed steps); stage profile: 100 steps after 100 warm-up, 255.60 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:44:03+01:00] timing: waiting for an idle machine (load 1.27, 0 solver processes)
+[2026-12-14T03:49:26+01:00] timing mp_dlra_N2048_r8 rep 1:  ms/step: median 108.29 min 103.18 max 118.24 (198 timed steps); stage profile: 100 steps after 100 warm-up, 109.13 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:50:14+01:00] timing mp_dlra_N2048_r16 rep 1:  ms/step: median 238.16 min 223.69 max 247.64 (198 timed steps); stage profile: 100 steps after 100 warm-up, 237.98 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:50:14+01:00] timing: waiting for an idle machine (load 1.65, 0 solver processes)
+[2026-12-14T03:56:44+01:00] timing mp_dlra_N2048_r24 rep 1:  ms/step: median 442.90 min 419.37 max 498.16 (198 timed steps); stage profile: 100 steps after 100 warm-up, 445.72 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T03:56:44+01:00] timing: waiting for an idle machine (load 1.54, 0 solver processes)
+[2026-12-14T04:02:29+01:00] timing mp_dlra_N4096_r8 rep 1:  ms/step: median 222.96 min 215.27 max 234.33 (198 timed steps); stage profile: 100 steps after 100 warm-up, 223.83 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T04:02:29+01:00] timing: waiting for an idle machine (load 1.07, 0 solver processes)
+[2026-12-14T04:09:08+01:00] timing mp_dlra_N4096_r16 rep 1:  ms/step: median 488.64 min 471.29 max 507.75 (198 timed steps); stage profile: 100 steps after 100 warm-up, 490.50 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T04:09:08+01:00] timing: waiting for an idle machine (load 1.45, 0 solver processes)
+[2026-12-14T04:17:08+01:00] timing mp_dlra_N4096_r24 rep 1:  ms/step: median 882.55 min 833.88 max 1115.09 (198 timed steps); stage profile: 100 steps after 100 warm-up, 883.82 ms/step; stage ms/step % calls/st; rounding
+[2026-12-14T04:17:08+01:00] timing: waiting for an idle machine (load 2.03, 0 solver processes)
+[2026-12-14T04:22:25+01:00] timing mp_dlra_N1024_r12 rep 1:  ms/step: median 82.59 min 78.54 max 86.84 (198 timed steps); stage profile: 100 steps after 100 warm-up, 83.60 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T04:22:42+01:00] timing mp_dlra_N1024_r12 rep 2:  ms/step: median 82.80 min 78.81 max 88.99 (198 timed steps); stage profile: 100 steps after 100 warm-up, 83.41 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T04:22:59+01:00] timing mp_dlra_N1024_r12 rep 3:  ms/step: median 82.53 min 78.65 max 92.05 (198 timed steps); stage profile: 100 steps after 100 warm-up, 83.54 ms/step; stage ms/step % calls/st; rounding phas
+[2026-12-14T04:22:59+01:00] timing: waiting for an idle machine (load 1.25, 0 solver processes)
+[2026-12-14T04:29:54+01:00] timing mp_dlra_N1024_r32 rep 1:  ms/step: median 564.19 min 504.91 max 850.88 (198 timed steps); stage profile: 100 steps after 100 warm-up, 561.57 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T04:29:54+01:00] timing: waiting for an idle machine (load 1.69, 0 solver processes)
+[2026-12-14T04:36:49+01:00] timing mp_dlra_N1024_r32 rep 2:  ms/step: median 563.25 min 493.63 max 821.91 (198 timed steps); stage profile: 100 steps after 100 warm-up, 559.63 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T04:36:49+01:00] timing: waiting for an idle machine (load 1.62, 0 solver processes)
+[2026-12-14T04:43:44+01:00] timing mp_dlra_N1024_r32 rep 3:  ms/step: median 564.20 min 503.71 max 837.20 (198 timed steps); stage profile: 100 steps after 100 warm-up, 560.84 ms/step; stage ms/step % calls/st; rounding 
+[2026-12-14T04:43:44+01:00] timing: waiting for an idle machine (load 1.63, 0 solver processes)
+[2026-12-14T04:56:43+01:00] timing mp_dlra_N1024_r48 rep 1:  ms/step: median 2367.57 min 1933.70 max 3067.66 (198 timed steps); stage profile: 100 steps after 100 warm-up, 2282.17 ms/step; stage ms/step % calls/st; round
+[2026-12-14T04:56:43+01:00] steady done
+[2026-12-14T04:56:43+01:00] steadymem: memory of the steady runs with freed blocks returned at once, up to 6 at a time
+[2026-12-14T04:57:19+01:00] steadymem N=2048 r=8: overall peak 82.2 MiB
+[2026-12-14T04:58:52+01:00] steadymem N=1024 r=24: overall peak 164.9 MiB
+[2026-12-14T04:59:02+01:00] steadymem N=4096 r=8: overall peak 135.1 MiB
+[2026-12-14T04:59:05+01:00] steadymem N=2048 r=16: overall peak 206.8 MiB
+[2026-12-14T04:59:21+01:00] steadymem N=1024 r=8: overall peak 47.0 MiB
+[2026-12-14T04:59:32+01:00] steadymem N=1024 r=16: overall peak 108.4 MiB
+[2026-12-14T04:59:43+01:00] steadymem N=512 r=8: overall peak 30.0 MiB
+[2026-12-14T04:59:47+01:00] steadymem N=512 r=16: overall peak 46.5 MiB
+[2026-12-14T04:59:50+01:00] steadymem N=2048 r=24: overall peak 301.4 MiB
+[2026-12-14T04:59:56+01:00] steadymem N=256 r=8: overall peak 21.3 MiB
+[2026-12-14T05:00:02+01:00] steadymem N=512 r=24: overall peak 95.2 MiB
+[2026-12-14T05:00:04+01:00] steadymem N=256 r=16: overall peak 32.2 MiB
+[2026-12-14T05:00:08+01:00] steadymem N=128 r=8: overall peak 17.4 MiB
+[2026-12-14T05:00:15+01:00] steadymem N=128 r=16: overall peak 25.8 MiB
+[2026-12-14T05:00:23+01:00] steadymem N=256 r=24: overall peak 56.5 MiB
+[2026-12-14T05:00:26+01:00] steadymem N=64 r=16: overall peak 22.5 MiB
+[2026-12-14T05:00:26+01:00] steadymem N=64 r=8: overall peak 15.4 MiB
+[2026-12-14T05:00:28+01:00] steadymem N=128 r=24: overall peak 44.3 MiB
+[2026-12-14T05:00:36+01:00] steadymem N=64 r=24: overall peak 38.9 MiB
+[2026-12-14T05:00:54+01:00] steadymem N=1024 r=12: overall peak 59.8 MiB
+[2026-12-14T05:01:12+01:00] steadymem N=4096 r=16: overall peak 226.9 MiB
+[2026-12-14T05:03:40+01:00] steadymem N=4096 r=24: overall peak 632.3 MiB
+[2026-12-14T05:04:42+01:00] steadymem N=1024 r=32: overall peak 225.7 MiB
+[2026-12-14T05:13:45+01:00] steadymem N=1024 r=48: overall peak 370.6 MiB
+[2026-12-14T05:15:09+01:00] steadymem done
+[2026-12-14T05:15:21+01:00] START refs/fomext256 (core 2)
+[2026-12-15T02:22:07+01:00] END   refs/fomext256 rc=0   stepping wall time 75982.3 s (5237.63 ms/step), final KE=2.22411450e-02, dKE/KE over the last 1% of steps 1.86e-06, peak RSS 4622.2 MB
+[2026-12-15T02:22:07+01:00] START refs/fomext192 (core 2)
+[2026-12-15T08:37:32+01:00] END   refs/fomext192 rc=0   stepping wall time 22508.4 s (1302.50 ms/step), final KE=2.20836201e-02, dKE/KE over the last 1% of steps 2.79e-07, peak RSS 1957.1 MB
+[2026-12-15T08:37:32+01:00] fomext done
+[2026-12-15T10:30:57+01:00] memory: peak RSS after the start-up, VmRSS sampled every 10 ms
+[2026-12-15T10:30:59+01:00] memory N=64 r=8: overall peak 15.5 MiB
+[2026-12-15T10:31:00+01:00] memory N=128 r=8: overall peak 17.4 MiB
+[2026-12-15T10:31:04+01:00] memory N=256 r=8: overall peak 21.4 MiB
+[2026-12-15T10:31:05+01:00] memory N=64 r=16: overall peak 22.4 MiB
+[2026-12-15T10:31:07+01:00] memory N=128 r=16: overall peak 26.8 MiB
+[2026-12-15T10:31:08+01:00] memory N=512 r=8: overall peak 29.2 MiB
+[2026-12-15T10:31:14+01:00] memory N=512 r=16: overall peak 44.5 MiB
+[2026-12-15T10:31:14+01:00] memory N=256 r=16: overall peak 31.9 MiB
+[2026-12-15T10:31:20+01:00] memory N=1024 r=8: overall peak 46.0 MiB
+[2026-12-15T10:31:23+01:00] memory N=64 r=24: overall peak 41.5 MiB
+[2026-12-15T10:31:27+01:00] memory N=512 r=24: overall peak 95.3 MiB
+[2026-12-15T10:31:27+01:00] memory N=1024 r=16: overall peak 107.6 MiB
+[2026-12-15T10:31:28+01:00] memory N=128 r=24: overall peak 44.3 MiB
+[2026-12-15T10:31:35+01:00] memory N=2048 r=8: overall peak 80.7 MiB
+[2026-12-15T10:31:45+01:00] memory N=256 r=24: overall peak 60.0 MiB
+[2026-12-15T10:31:48+01:00] memory N=1024 r=24: overall peak 165.1 MiB
+[2026-12-15T10:31:51+01:00] memory N=4096 r=8: overall peak 149.3 MiB
+[2026-12-15T10:31:52+01:00] memory N=2048 r=16: overall peak 205.5 MiB
+[2026-12-15T10:32:08+01:00] memory N=2048 r=24: overall peak 301.2 MiB
+[2026-12-15T10:32:16+01:00] memory N=4096 r=16: overall peak 254.5 MiB
+[2026-12-15T10:32:47+01:00] memory N=4096 r=24: overall peak 636.4 MiB
+[2026-12-15T10:32:47+01:00] memory done

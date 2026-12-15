@@ -1,0 +1,36 @@
+# 2026-12-15T10:10:54+01:00   10:10:54 up 3 days, 16:29,  1 user,  load average: 0.30, 0.74, 1.74
+scaling_probe N=524288 r=16 steps=2 Re=100 dt=7.276e-11 build c376698
+  Poisson exp-sum: L = 22 terms (relative error target delta)
+  start ranks u (16,16,16), setup 7.42 s, resident 2139.1 MiB
+  step 1: 215.568 s, resident 9018.9 MiB; roundings repeated at doubled width / calls: phi 0/6, fused 0/2, poisson 0/0
+  step 2: 207.698 s, resident 10046.9 MiB; roundings repeated at doubled width / calls: phi 0/6, fused 0/2, poisson 0/0
+  ranks u (16,16,16), rms velocity 1.0000e-01
+RESULT N=524288 r=16 setup_s=7.418 step_s=207.698 rss_mib=10046.9 peak_mib=31039.2
+
+  round_tucker_sum profile (ms, all calls)
+  site      calls  retry    sketch        qr     probe   project     guard     trunc     power     total
+  fused         4      0   66655.5   21312.9    1215.5   31255.7       3.1    2265.2       0.0  122707.9
+  phi          12      0   12223.2    9596.3    1375.0    4182.2       1.7    1064.7       0.0   28443.1
+	Command being timed: "<repo>/experiments/cavity3d/data/s5_fine_2026-12-13/bin/scaling_probe_c376698 524288 16 2 100"
+	User time (seconds): 219.87
+	System time (seconds): 203.95
+	Percent of CPU this job got: 98%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 7:11.38
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 31784184
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 100086025
+	Voluntary context switches: 4
+	Involuntary context switches: 3263
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

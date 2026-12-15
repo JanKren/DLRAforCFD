@@ -1,0 +1,12 @@
+# build products
+experiments/cavity3d/benchmark_dlra
+experiments/cavity3d/scaling_probe
+experiments/cavity3d/test_*
+!experiments/cavity3d/test_*.cpp
+*.o
+# binary fields of the data archive (OMITTED.tsv)
+*.bin
+*.tk
+# Python
+__pycache__/
+*.pyc

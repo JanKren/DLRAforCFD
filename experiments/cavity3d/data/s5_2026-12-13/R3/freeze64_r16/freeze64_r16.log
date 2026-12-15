@@ -1,0 +1,41 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:33:49+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 akwp dlra 64 16 1000
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_PROJ_DIAG=1
+  env         : DLRA_DIV_DIAG=1
+  env         : DLRA_DEIM_FREEZE=1
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_T_END=8
+  env         : DLRA_AKWP_START=<repo>/experiments/cavity3d/data/s5_2026-12-13/R2/hosvd64_r16/data/akwp_dlra_Re1000_N64_r16_snap59.bin
+  env         : DLRA_AKWP_SNAP=1
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Work-precision run: dlra N=64 r=16 Re=1000
+================================================================
+  dt=4.6875e-03, T=8.00, 1707 steps
+  continuation start from <repo>/experiments/cavity3d/data/s5_2026-12-13/R2/hosvd64_r16/data/akwp_dlra_Re1000_N64_r16_snap59.bin
+  Poisson exp-sum: L = 8 terms (relative error target delta)
+  start: comp 0 rank-16 HOSVD error 1.585e-15 (relative)
+  start: comp 1 rank-16 HOSVD error 1.863e-15 (relative)
+  start: comp 2 rank-16 HOSVD error 1.599e-15 (relative)
+  diagnostics -> data/akwp_diag_Re1000_N64_r16.csv (proj 1, div 1, normal 0, corr 0)
+  DIVERGED at step 62

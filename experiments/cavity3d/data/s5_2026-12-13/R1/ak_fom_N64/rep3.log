@@ -1,0 +1,73 @@
+# 2026-12-14T01:20:55+01:00   01:20:55 up 2 days,  7:39,  1 user,  load average: 0.18, 0.40, 0.60
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-14T01:20:55+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 akwp fomfft 64 1000
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_T_END=0.110156
+  env         : DLRA_AKWP_FOM=etd2:inc
+  env         : DLRA_AKWP_START=<repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq64_T15_ranks/src/data/velfield_Re1000_N64.bin
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Work-precision run: fomfft N=64 Re=1000
+================================================================
+  dt=4.6875e-03, T=0.11, 24 steps
+  continuation start from <repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq64_T15_ranks/src/data/velfield_Re1000_N64.bin
+  spectral FOM etd2, incremental pressure; FFTW planning 0.22 s
+  start: KE 1.98221171e-02, max|div| 7.11e-15
+    step 2/24  t=0.009  KE=1.98205462e-02
+    step 4/24  t=0.019  KE=1.98205648e-02
+    step 6/24  t=0.028  KE=1.98205878e-02
+    step 8/24  t=0.037  KE=1.98206132e-02
+    step 10/24  t=0.047  KE=1.98206406e-02
+    step 12/24  t=0.056  KE=1.98206698e-02
+    step 14/24  t=0.066  KE=1.98207003e-02
+    step 16/24  t=0.075  KE=1.98207317e-02
+    step 18/24  t=0.084  KE=1.98207637e-02
+    step 20/24  t=0.094  KE=1.98207959e-02
+    step 22/24  t=0.103  KE=1.98208278e-02
+    step 24/24  t=0.112  KE=1.98208592e-02
+  Wrote data/akwp_fomfft_Re1000_N64.csv
+  Wrote data/akwp_fom_Re1000_N64.bin
+  stepping wall time 0.8 s (31.99 ms/step), final KE=1.98208592e-02, dKE/KE over the last 1% of steps 7.87e-07, peak RSS 83.2 MB
+	Command being timed: "<repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 akwp fomfft 64 1000"
+	User time (seconds): 1.18
+	System time (seconds): 0.03
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:01.22
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 85224
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 19784
+	Voluntary context switches: 6
+	Involuntary context switches: 6
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 12112
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

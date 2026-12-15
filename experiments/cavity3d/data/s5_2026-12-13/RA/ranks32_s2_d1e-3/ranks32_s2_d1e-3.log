@@ -1,0 +1,48 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:50:18+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 ranks 32 100
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_RANKS=8,12,16,24
+  env         : DLRA_INIT_SEED=2
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_POISSON_DELTA=1e-3
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Rank Sweep Study: N=32, Re=100
+================================================================
+  Grid: 32^3, nu=1.0000e-02, dt=9.3750e-03, T=2.0, steps=214
+
+  Running reference (fft:etd2:inc)...
+  spectral FOM: scheme=etd2, incremental pressure
+  FOM done: 0.78 s, KE=2.248201e-02, max|div|=3.55e-15
+
+     r      err_u      err_v      err_w    KE_err%   max|div|    time(s)  |divu*|_F
+  ---- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+  Rank list from DLRA_RANKS: 8 12 16 24
+
+  Poisson exp-sum: L = 9 terms (relative error target delta)
+     8   4.65e-03   7.73e-02   1.08e-02      0.017   1.22e-02       1.88   0.00e+00
+    12   1.65e-04   2.00e-03   2.88e-04      0.003   6.51e-04       3.70   0.00e+00
+    16   8.70e-06   1.79e-04   1.63e-05      0.000   8.94e-05       5.95   0.00e+00
+    24   3.89e-08   2.24e-07   7.83e-08      0.000   2.42e-08      12.09   0.00e+00
+
+  FOM reference: KE=2.248201e-02, time=0.78 s
+

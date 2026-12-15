@@ -1,0 +1,30 @@
+scaling_probe N=131072 r=16 steps=2 Re=100 dt=1.164e-09 build c376698
+  Poisson exp-sum: L = 20 terms (relative error target delta)
+  start ranks u (16,16,16), setup 2.52 s, resident 535.5 MiB
+  step 1: 39.110 s, resident 2209.1 MiB
+  step 2: 40.737 s, resident 2479.7 MiB
+  ranks u (16,16,16), rms velocity 1.0000e-01
+RESULT N=131072 r=16 setup_s=2.518 step_s=40.737 rss_mib=2479.7 peak_mib=7443.7
+	Command being timed: "<repo>/experiments/cavity3d/data/s5_fine_2026-12-13/bin/scaling_probe_c376698 131072 16 2 100"
+	User time (seconds): 48.21
+	System time (seconds): 34.29
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:22.57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 7622384
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 26499752
+	Voluntary context switches: 1
+	Involuntary context switches: 461
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 24
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

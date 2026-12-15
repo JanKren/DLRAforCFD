@@ -1,0 +1,40 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:49:22+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 fomsens 32 1000 1e-10
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_REF=fft:etd2:inc
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  FOM perturbation sensitivity: N=32, Re=1000, eps=1.0e-10
+================================================================
+  Grid: 32^3, nu=1.0000e-03, dt=9.3750e-03, T=2.0, steps=214 (same as 'ranks')
+
+        t   step       KE_A |       AB_u       AB_v       AB_w |       AC_u       AC_v       AC_w
+    0.253     27 1.6949e-03 |   2.90e-16   6.45e-14   4.61e-16 |   2.51e-10   1.14e-07   8.60e-10
+    0.506     54 3.8360e-03 |   2.74e-16   1.46e-14   4.52e-16 |   8.64e-11   8.83e-09   2.55e-10
+    0.759     81 5.3965e-03 |   3.54e-16   1.03e-14   4.99e-16 |   5.04e-11   2.55e-09   1.25e-10
+    1.013    108 6.4700e-03 |   3.62e-16   7.59e-15   5.09e-16 |   3.62e-11   1.24e-09   7.76e-11
+    1.266    135 7.2307e-03 |   3.82e-16   5.94e-15   4.97e-16 |   2.87e-11   7.37e-10   5.45e-11
+    1.519    162 7.7979e-03 |   3.88e-16   5.20e-15   5.14e-16 |   2.40e-11   4.87e-10   4.12e-11
+    1.772    189 8.2447e-03 |   3.99e-16   4.61e-15   4.84e-16 |   2.08e-11   3.46e-10   3.27e-11
+    2.006    214 8.5891e-03 |   3.96e-16   3.79e-15   4.79e-16 |   1.85e-11   2.64e-10   2.73e-11
+
+  max|div| A=2.66e-14 C=2.31e-14

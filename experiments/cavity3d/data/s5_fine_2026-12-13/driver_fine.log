@@ -1,0 +1,186 @@
+[2026-12-14T05:15:09+01:00] build: c376698, make BLAS=openblas OPENBLAS_DIR=<home>/miniforge3/pkgs/libopenblas-0.3.30-pthreads_h94d23a6_4/lib FFT=fftw
+make: 'benchmark_dlra' is up to date.
+g++ -O3 -march=native -I../../PSI-BOIL/Src/DLRA -DDLRA_BUILD_COMMIT='"c376698"' -DDLRA_WITH_FFTW -o scaling_probe scaling_probe.cpp -L<home>/miniforge3/pkgs/libopenblas-0.3.30-pthreads_h94d23a6_4/lib -l:libopenblas.so.0 -Wl,-rpath,<home>/miniforge3/pkgs/libopenblas-0.3.30-pthreads_h94d23a6_4/lib -l:libfftw3.so.3
+make: 'test_fine_start' is up to date.
+test_fine_start: factor-wise prolongation, fibers, kinetic energy
+  full rank, comp 0, N 12 -> 20                                  2.07e-15  ok
+  rank 5, comp 0, N 12 -> 20                                     7.08e-16  ok
+  full rank, comp 1, N 12 -> 20                                  2.00e-15  ok
+  rank 5, comp 1, N 12 -> 20                                     5.91e-16  ok
+  full rank, comp 2, N 12 -> 20                                  1.95e-15  ok
+  rank 5, comp 2, N 12 -> 20                                     6.30e-16  ok
+  full rank, comp 0, N 16 -> 32                                  2.11e-15  ok
+  rank 5, comp 0, N 16 -> 32                                     5.68e-16  ok
+  full rank, comp 1, N 16 -> 32                                  2.01e-15  ok
+  rank 5, comp 1, N 16 -> 32                                     6.19e-16  ok
+  full rank, comp 2, N 16 -> 32                                  2.42e-15  ok
+  rank 5, comp 2, N 16 -> 32                                     6.33e-16  ok
+  full rank, comp 0, N 20 -> 12                                  2.65e-15  ok
+  rank 5, comp 0, N 20 -> 12                                     5.38e-16  ok
+  full rank, comp 1, N 20 -> 12                                  2.92e-15  ok
+  rank 5, comp 1, N 20 -> 12                                     7.13e-16  ok
+  full rank, comp 2, N 20 -> 12                                  2.64e-15  ok
+  rank 5, comp 2, N 20 -> 12                                     6.21e-16  ok
+  full rank, comp 0, N 14 -> 14                                  2.13e-15  ok
+  rank 5, comp 0, N 14 -> 14                                     5.84e-16  ok
+  full rank, comp 1, N 14 -> 14                                  1.93e-15  ok
+  rank 5, comp 1, N 14 -> 14                                     6.65e-16  ok
+  full rank, comp 2, N 14 -> 14                                  2.08e-15  ok
+  rank 5, comp 2, N 14 -> 14                                     6.14e-16  ok
+  tucker_fiber against the dense reconstruction (max abs)        1.11e-16  ok
+  mac_kinetic_energy against the dense formula (relative)        2.19e-15  ok
+test_fine_start: PASS
+[2026-12-14T05:15:21+01:00] build: frozen <repo>/experiments/cavity3d/data/s5_fine_2026-12-13/bin/benchmark_dlra_c376698 and scaling_probe_c376698; test_fine_start passed
+[2026-12-14T05:15:21+01:00] run: N=1024 r=24 PAR=0.0768 on core 4
+[2026-12-14T05:15:23+01:00] run: N=512 r=48 PAR=0 on core 6
+[2026-12-14T05:15:25+01:00] run: N=1024 r=32 PAR=0 on core 8
+[2026-12-14T05:15:27+01:00] run: N=1024 r=24 PAR=0.1536 on core 10
+[2026-12-14T05:15:29+01:00] run: N=512 r=32 PAR=0.0768 on core 12
+[2026-12-14T05:15:31+01:00] run: N=1024 r=24 PAR=0 on core 14
+[2026-12-14T13:04:40+01:00] run: N=1024 r=24 PAR=0 finished (exit 0)
+[2026-12-14T13:05:05+01:00] run: N=512 r=32 PAR=0 on core 14
+[2026-12-14T16:34:07+01:00] run: N=512 r=32 PAR=0.0768 finished (exit 0)
+[2026-12-14T16:34:08+01:00] run: N=512 r=24 PAR=0.0768 on core 12
+[2026-12-14T19:34:06+01:00] run: N=512 r=32 PAR=0 finished (exit 0)
+[2026-12-14T19:34:11+01:00] run: N=512 r=24 PAR=0 on core 14
+[2026-12-14T19:34:13+01:00] run: launched; wait for DONE files in <repo>/experiments/cavity3d/data/s5_fine_2026-12-13/R8/n*
+[2026-12-14T20:50:21+01:00] run: N=1024 r=24 PAR=0.1536 finished (exit 0)
+[2026-12-14T21:47:56+01:00] run: N=512 r=24 PAR=0.0768 finished (exit 0)
+[2026-12-14T21:56:42+01:00] run: N=512 r=24 PAR=0 finished (exit 0)
+[2026-12-14T22:13:06+01:00] run: N=1024 r=32 PAR=0 finished (exit 0)
+[2026-12-15T02:39:31+01:00] run: N=512 r=48 PAR=0 finished (exit 0)
+[2026-12-15T06:30:00+01:00] run: N=1024 r=24 PAR=0.0768 finished (exit 0)
+[2026-12-15T06:30:00+01:00] run: all finished
+[2026-12-15T08:37:32+01:00] waiting for an idle machine (load 1.09, 0 solver processes)
+[2026-12-15T08:39:32+01:00] time: N=1024 r=24 PAR=0.0768 rep 1
+  stepping wall time 6.0 s (239.48 ms/step over 25 steps), resident 193.2 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T08:40:07+01:00] time: N=1024 r=24 PAR=0.0768 rep 2
+  stepping wall time 6.1 s (243.29 ms/step over 25 steps), resident 193.2 MiB, peak RSS 865.2 MiB (includes the coarse start)
+[2026-12-15T08:40:40+01:00] time: N=1024 r=24 PAR=0.0768 rep 3
+  stepping wall time 6.0 s (241.39 ms/step over 25 steps), resident 193.2 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T08:41:14+01:00] time: N=512 r=48 PAR=0 rep 1
+  stepping wall time 40.5 s (1619.03 ms/step over 25 steps), resident 326.6 MiB, peak RSS 867.3 MiB (includes the coarse start)
+[2026-12-15T08:42:30+01:00] waiting for an idle machine (load 1.34, 0 solver processes)
+[2026-12-15T08:44:30+01:00] time: N=512 r=48 PAR=0 rep 2
+  stepping wall time 39.3 s (1572.50 ms/step over 25 steps), resident 326.5 MiB, peak RSS 867.3 MiB (includes the coarse start)
+[2026-12-15T08:45:46+01:00] time: N=512 r=48 PAR=0 rep 3
+  stepping wall time 39.2 s (1567.99 ms/step over 25 steps), resident 326.4 MiB, peak RSS 867.1 MiB (includes the coarse start)
+[2026-12-15T08:47:01+01:00] waiting for an idle machine (load 1.12, 0 solver processes)
+[2026-12-15T08:49:01+01:00] time: N=1024 r=32 PAR=0 rep 1
+  stepping wall time 13.5 s (538.51 ms/step over 25 steps), resident 248.8 MiB, peak RSS 866.4 MiB (includes the coarse start)
+[2026-12-15T08:49:44+01:00] time: N=1024 r=32 PAR=0 rep 2
+  stepping wall time 13.3 s (530.19 ms/step over 25 steps), resident 248.7 MiB, peak RSS 866.4 MiB (includes the coarse start)
+[2026-12-15T08:50:27+01:00] time: N=1024 r=32 PAR=0 rep 3
+  stepping wall time 13.4 s (537.60 ms/step over 25 steps), resident 248.8 MiB, peak RSS 866.4 MiB (includes the coarse start)
+[2026-12-15T08:51:10+01:00] waiting for an idle machine (load 1.12, 0 solver processes)
+[2026-12-15T08:53:10+01:00] time: N=1024 r=24 PAR=0.1536 rep 1
+  stepping wall time 6.2 s (247.93 ms/step over 25 steps), resident 195.8 MiB, peak RSS 865.2 MiB (includes the coarse start)
+[2026-12-15T08:53:44+01:00] time: N=1024 r=24 PAR=0.1536 rep 2
+  stepping wall time 6.3 s (251.33 ms/step over 25 steps), resident 196.0 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T08:54:17+01:00] time: N=1024 r=24 PAR=0.1536 rep 3
+  stepping wall time 6.8 s (271.37 ms/step over 25 steps), resident 195.9 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T08:54:51+01:00] waiting for an idle machine (load 2.28, 0 solver processes)
+[2026-12-15T08:56:51+01:00] waiting for an idle machine (load 4.71, 0 solver processes)
+[2026-12-15T08:58:51+01:00] waiting for an idle machine (load 4.55, 0 solver processes)
+[2026-12-15T09:00:51+01:00] waiting for an idle machine (load 13.39, 0 solver processes)
+[2026-12-15T09:02:51+01:00] waiting for an idle machine (load 7.63, 0 solver processes)
+[2026-12-15T09:04:51+01:00] waiting for an idle machine (load 14.74, 0 solver processes)
+[2026-12-15T09:06:51+01:00] waiting for an idle machine (load 10.17, 0 solver processes)
+[2026-12-15T09:08:51+01:00] waiting for an idle machine (load 10.78, 0 solver processes)
+[2026-12-15T09:10:51+01:00] waiting for an idle machine (load 11.87, 0 solver processes)
+[2026-12-15T09:12:51+01:00] waiting for an idle machine (load 11.11, 0 solver processes)
+[2026-12-15T09:14:51+01:00] waiting for an idle machine (load 8.75, 0 solver processes)
+[2026-12-15T09:16:51+01:00] waiting for an idle machine (load 13.33, 0 solver processes)
+[2026-12-15T09:18:51+01:00] waiting for an idle machine (load 9.52, 0 solver processes)
+[2026-12-15T09:20:51+01:00] waiting for an idle machine (load 6.90, 0 solver processes)
+[2026-12-15T09:22:51+01:00] waiting for an idle machine (load 10.86, 0 solver processes)
+[2026-12-15T09:24:51+01:00] waiting for an idle machine (load 14.78, 0 solver processes)
+[2026-12-15T09:26:51+01:00] waiting for an idle machine (load 7.50, 0 solver processes)
+[2026-12-15T09:28:51+01:00] waiting for an idle machine (load 14.25, 0 solver processes)
+[2026-12-15T09:30:51+01:00] waiting for an idle machine (load 11.42, 0 solver processes)
+[2026-12-15T09:32:51+01:00] waiting for an idle machine (load 8.39, 0 solver processes)
+[2026-12-15T09:34:51+01:00] waiting for an idle machine (load 5.90, 0 solver processes)
+[2026-12-15T09:36:51+01:00] waiting for an idle machine (load 2.22, 0 solver processes)
+[2026-12-15T09:38:52+01:00] waiting for an idle machine (load 1.32, 0 solver processes)
+[2026-12-15T09:40:52+01:00] waiting for an idle machine (load 3.96, 0 solver processes)
+[2026-12-15T09:42:52+01:00] waiting for an idle machine (load 3.31, 0 solver processes)
+[2026-12-15T09:44:52+01:00] waiting for an idle machine (load 1.64, 0 solver processes)
+[2026-12-15T09:46:52+01:00] time: N=512 r=32 PAR=0.0768 rep 1
+  stepping wall time 9.1 s (363.39 ms/step over 25 steps), resident 196.6 MiB, peak RSS 864.2 MiB (includes the coarse start)
+[2026-12-15T09:47:30+01:00] time: N=512 r=32 PAR=0.0768 rep 2
+  stepping wall time 9.1 s (363.81 ms/step over 25 steps), resident 196.6 MiB, peak RSS 864.2 MiB (includes the coarse start)
+[2026-12-15T09:48:07+01:00] time: N=512 r=32 PAR=0.0768 rep 3
+  stepping wall time 9.0 s (360.38 ms/step over 25 steps), resident 196.7 MiB, peak RSS 864.2 MiB (includes the coarse start)
+[2026-12-15T09:48:44+01:00] time: N=1024 r=24 PAR=0 rep 1
+  stepping wall time 6.5 s (258.48 ms/step over 25 steps), resident 196.5 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T09:49:17+01:00] waiting for an idle machine (load 1.11, 0 solver processes)
+[2026-12-15T09:51:17+01:00] time: N=1024 r=24 PAR=0 rep 2
+  stepping wall time 6.5 s (259.79 ms/step over 25 steps), resident 196.4 MiB, peak RSS 865.2 MiB (includes the coarse start)
+[2026-12-15T09:51:51+01:00] time: N=1024 r=24 PAR=0 rep 3
+  stepping wall time 6.4 s (256.34 ms/step over 25 steps), resident 196.6 MiB, peak RSS 865.3 MiB (includes the coarse start)
+[2026-12-15T09:52:24+01:00] time: N=512 r=32 PAR=0 rep 1
+  stepping wall time 9.5 s (380.92 ms/step over 25 steps), resident 199.2 MiB, peak RSS 864.2 MiB (includes the coarse start)
+[2026-12-15T09:53:01+01:00] time: N=512 r=32 PAR=0 rep 2
+  stepping wall time 9.6 s (384.40 ms/step over 25 steps), resident 199.2 MiB, peak RSS 864.1 MiB (includes the coarse start)
+[2026-12-15T09:53:39+01:00] waiting for an idle machine (load 1.01, 0 solver processes)
+[2026-12-15T09:55:39+01:00] time: N=512 r=32 PAR=0 rep 3
+  stepping wall time 9.8 s (393.69 ms/step over 25 steps), resident 199.2 MiB, peak RSS 864.2 MiB (includes the coarse start)
+[2026-12-15T09:56:18+01:00] time: N=512 r=24 PAR=0.0768 rep 1
+  stepping wall time 4.2 s (168.33 ms/step over 25 steps), resident 155.5 MiB, peak RSS 863.4 MiB (includes the coarse start)
+[2026-12-15T09:56:49+01:00] time: N=512 r=24 PAR=0.0768 rep 2
+  stepping wall time 4.2 s (168.13 ms/step over 25 steps), resident 155.5 MiB, peak RSS 863.2 MiB (includes the coarse start)
+[2026-12-15T09:57:21+01:00] waiting for an idle machine (load 1.03, 0 solver processes)
+[2026-12-15T09:59:21+01:00] time: N=512 r=24 PAR=0.0768 rep 3
+  stepping wall time 3.9 s (155.29 ms/step over 25 steps), resident 155.4 MiB, peak RSS 863.3 MiB (includes the coarse start)
+[2026-12-15T09:59:50+01:00] time: N=512 r=24 PAR=0 rep 1
+  stepping wall time 4.1 s (163.55 ms/step over 25 steps), resident 157.2 MiB, peak RSS 863.2 MiB (includes the coarse start)
+[2026-12-15T10:00:20+01:00] time: N=512 r=24 PAR=0 rep 2
+  stepping wall time 4.2 s (167.78 ms/step over 25 steps), resident 157.3 MiB, peak RSS 863.3 MiB (includes the coarse start)
+[2026-12-15T10:00:50+01:00] time: N=512 r=24 PAR=0 rep 3
+  stepping wall time 4.3 s (172.16 ms/step over 25 steps), resident 157.2 MiB, peak RSS 863.3 MiB (includes the coarse start)
+[2026-12-15T10:01:22+01:00] waiting for an idle machine (load 1.20, 0 solver processes)
+[2026-12-15T10:03:22+01:00] probe: N=512
+RESULT N=512 r=16 setup_s=0.519 step_s=0.071 rss_mib=43.8 peak_mib=43.6
+[2026-12-15T10:03:23+01:00] probe: N=1024
+RESULT N=1024 r=16 setup_s=0.578 step_s=0.123 rss_mib=61.5 peak_mib=69.0
+[2026-12-15T10:03:24+01:00] probe: N=2048
+RESULT N=2048 r=16 setup_s=0.644 step_s=0.240 rss_mib=110.2 peak_mib=127.6
+[2026-12-15T10:03:25+01:00] probe: N=4096
+RESULT N=4096 r=16 setup_s=0.729 step_s=0.522 rss_mib=193.6 peak_mib=245.9
+[2026-12-15T10:03:27+01:00] probe: N=8192
+RESULT N=8192 r=16 setup_s=0.866 step_s=1.064 rss_mib=389.0 peak_mib=500.9
+[2026-12-15T10:03:30+01:00] probe: N=16384
+RESULT N=16384 r=16 setup_s=1.018 step_s=2.223 rss_mib=793.7 peak_mib=997.7
+[2026-12-15T10:03:36+01:00] probe: N=32768
+RESULT N=32768 r=16 setup_s=1.294 step_s=5.231 rss_mib=1326.5 peak_mib=1974.5
+[2026-12-15T10:03:48+01:00] probe: N=65536
+RESULT N=65536 r=16 setup_s=1.651 step_s=12.477 rss_mib=2563.9 peak_mib=3845.7
+[2026-12-15T10:04:17+01:00] probe: N=131072
+RESULT N=131072 r=16 setup_s=2.282 step_s=30.522 rss_mib=4680.1 peak_mib=7636.1
+[2026-12-15T10:05:23+01:00] probe: N=262144
+RESULT N=262144 r=16 setup_s=3.956 step_s=102.075 rss_mib=5128.4 peak_mib=15256.6
+[2026-12-15T10:08:54+01:00] waiting for an idle machine (load 1.18, 0 solver processes)
+[2026-12-15T10:10:54+01:00] probe: N=524288
+RESULT N=524288 r=16 setup_s=7.418 step_s=207.698 rss_mib=10046.9 peak_mib=31039.2
+[2026-12-15T10:18:06+01:00] probemem: N=512
+RESULT N=512 r=16 setup_s=0.744 step_s=0.122 rss_mib=34.6 peak_mib=43.9
+[2026-12-15T10:18:07+01:00] probemem: N=1024
+RESULT N=1024 r=16 setup_s=0.611 step_s=0.215 rss_mib=46.3 peak_mib=69.3
+[2026-12-15T10:18:08+01:00] probemem: N=2048
+RESULT N=2048 r=16 setup_s=0.832 step_s=0.493 rss_mib=55.3 peak_mib=121.4
+[2026-12-15T10:18:10+01:00] probemem: N=4096
+RESULT N=4096 r=16 setup_s=0.950 step_s=0.955 rss_mib=92.1 peak_mib=228.4
+[2026-12-15T10:18:13+01:00] probemem: N=8192
+RESULT N=8192 r=16 setup_s=1.073 step_s=2.150 rss_mib=169.9 peak_mib=446.2
+[2026-12-15T10:18:18+01:00] probemem: N=16384
+RESULT N=16384 r=16 setup_s=1.064 step_s=4.709 rss_mib=321.7 peak_mib=890.7
+[2026-12-15T10:18:29+01:00] probemem: N=32768
+RESULT N=32768 r=16 setup_s=1.321 step_s=9.237 rss_mib=628.8 peak_mib=1799.4
+[2026-12-15T10:18:48+01:00] probemem: N=65536
+RESULT N=65536 r=16 setup_s=1.771 step_s=19.487 rss_mib=1245.4 peak_mib=3656.0
+[2026-12-15T10:19:28+01:00] probemem: N=131072
+RESULT N=131072 r=16 setup_s=2.518 step_s=40.737 rss_mib=2479.7 peak_mib=7443.7
+[2026-12-15T10:20:51+01:00] probemem: N=262144
+RESULT N=262144 r=16 setup_s=3.897 step_s=88.831 rss_mib=4948.0 peak_mib=15162.0
+[2026-12-15T10:23:48+01:00] probemem: N=524288
+RESULT N=524288 r=16 setup_s=7.272 step_s=199.594 rss_mib=9890.0 peak_mib=30892.1

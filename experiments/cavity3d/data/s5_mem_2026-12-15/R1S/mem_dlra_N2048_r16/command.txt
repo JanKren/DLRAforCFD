@@ -1,0 +1,1 @@
+env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 DLRA_MEMPROBE_PROFILE=1 DLRA_PROFILE_SKIP=100 DLRA_ROUND_PROFILE=1 MALLOC_MMAP_THRESHOLD_=131072 MALLOC_TRIM_THRESHOLD_=131072 taskset -c 12 /usr/bin/time -v <repo>/experiments/cavity3d/data/s5_mem_2026-12-15/bin/benchmark_dlra_c376698-memfix memprobe dlra 2048 16 200  (VmRSS sampled every 10 ms into rss.tsv)

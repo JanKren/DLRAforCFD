@@ -1,0 +1,37 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:28:59+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 oscillating 64 100 1 5
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_RANKS=8,12,16,24
+  env         : DLRA_REF=fft:etd2:inc
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Oscillating lid: N=64, Re=100, Tp=1.000, 5 periods
+================================================================
+  dt=4.6875e-03, 1067 steps, sample every 5 steps; Stokes layer sqrt(2 nu/omega)=0.0564 = 3.6 cells
+  Poisson exp-sum: L = 8 terms (relative error target delta)
+  Wrote data/osc_Re100_N64_Tp1.000.tsv
+  per-period error of the whole velocity against the FOM (max / mean):
+  r=8    P1 2.12e-02/7.32e-03  P2 3.02e-02/1.58e-02  P3 1.68e-02/1.11e-02  P4 1.94e-02/1.27e-02  P5 5.93e-02/2.93e-02   10.3 ms/step
+  r=12   P1 1.13e-03/7.51e-04  P2 3.53e-03/1.42e-03  P3 2.30e-03/1.31e-03  P4 2.68e-03/1.43e-03  P5 2.29e-03/1.18e-03   21.0 ms/step
+  r=16   P1 1.43e-04/7.27e-05  P2 2.01e-04/1.17e-04  P3 2.26e-04/1.36e-04  P4 1.93e-04/1.16e-04  P5 1.72e-04/1.13e-04   37.6 ms/step
+  r=24   P1 1.04e-06/3.63e-07  P2 9.95e-07/6.28e-07  P3 1.21e-06/6.37e-07  P4 1.03e-06/5.18e-07  P5 1.35e-06/6.66e-07   116.5 ms/step
+  FOM 47.3 ms/step

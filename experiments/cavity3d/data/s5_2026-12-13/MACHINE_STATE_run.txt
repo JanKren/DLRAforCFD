@@ -1,0 +1,17 @@
+2026-12-13T19:28:53+01:00
+ 19:28:53 up 2 days,  1:47,  1 user,  load average: 1.23, 1.40, 1.00
+               total        used        free      shared  buff/cache   available
+Mem:             110           7          98           0           5         102
+binary: <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698
+    PID %CPU     ELAPSED COMMAND
+   1784  5.1  2-01:47:05 MainThread
+1483904  2.2    06:21:35 claude
+1673525  0.9    05:29:17 dotnet
+ 744802  0.3  1-22:14:18 claude
+1673377  0.3    05:29:21 dotnet
+1673512  0.2    05:29:17 dotnet
+   3978  0.2  2-01:46:43 claude
+   1876  0.1  2-01:47:03 MainThread
+   1329  0.1  2-01:47:07 MainThread
+   2716  0.0  2-01:47:01 pet
+      7  0.0  2-01:47:31 init

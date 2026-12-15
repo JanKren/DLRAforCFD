@@ -1,0 +1,168 @@
+{
+  "version": 3,
+  "date": "2026-12-15",
+  "scope": "Section 5 and Appendix A of paper/dlr_cfd.tex: every figure and table is regenerated from the stored output of the re-run of 13-15 December 2026 (run_s5_rerun.sh: run_s5_campaign.sh and run_s5_fine.sh, group R8, beyond the FOM) and the FOM archive of track N, without new simulations.  Protocol: every accuracy run at Re=1000 is sampled every 0.25 time unit over seven units (29 Tucker snapshots) and reported by the error of its time mean and the rms fluctuation about it (s5_states.py); the FOM is run through the same window from the same prepared state (refs/fomext<N>).",
+  "input_checksums": "publication_inputs.json",
+  "entry_point": "reproduce_paper.py --data experiments/cavity3d/data --out <dir>",
+  "campaigns": {
+    "s5": {
+      "directory": "s5_2026-12-13",
+      "driver": "experiments/run_s5_rerun.sh -> run_s5_campaign.sh (phases preflight, refs, fomext, run, timing, steady, steadymem, memory; groups R1-R7, R1S, R1M, RA)",
+      "commit": "c376698",
+      "binary": "s5_2026-12-13/bin/benchmark_dlra_c376698 (clean build, make check passed, frozen before the runs)",
+      "defaults": "PERK2 with synchronous stages; convection at points and fibers; exact boundary datum and pressure forcing; fast sine/cosine transforms; quadrature tolerance 1e-5; exponential sum with delta target; joint corrector rounding",
+      "reference": "FOM with the same grid, stencils, stages and incremental splitting (DLRA_REF=fft:etd2:inc)",
+      "provenance": "one folder per run with command.txt (environment and command), the log and data/; driver.log records the build, the tests, the reference checksums and every start and end"
+    },
+    "trackN": {
+      "directory": "ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24",
+      "role": "steady Re=1000 FOM fields at N=64-256 and the prepared starts of the N>=128 runs (SHA256SUMS and MANIFEST.md in the archive); write-protected during the campaign",
+      "commit": "bc9248d (FOM unchanged since; the a2d9baf FOM reproduces it to 4e-7)"
+    },
+    "fine": {
+      "directory": "s5_fine_2026-12-13",
+      "driver": "experiments/run_s5_fine.sh (group R8, log driver_fine.log), called by run_s5_rerun.sh",
+      "binary": "s5_fine_2026-12-13/bin (c376698, clean)",
+      "role": "complexity check beyond N=4096 (scaling_probe, fig:cavity-scaling); Re=1000 DLRA beyond the FOM at N=512 and 1024 (tab:beyond, panels (c, d) of fig:centerline-ak): ranks 24, 32 (and 48 at N=512) at the convective step, ranks 24 (N=512, 1024) and 32 (N=512) at |h nu lambda| = 0.92 (*_par0.0768), rank 24 at N=1024 with |h nu lambda| = 1.84 (*_par0.1536)"
+    },
+    "fine_time": {
+      "directory": "s5_fine_time_2026-12-15",
+      "role": "the time phase of R8 repeated on an idle machine (the first, in s5_fine_2026-12-13, overlapped other use of the computer); same frozen binaries; loadavg.tsv records the load every 10 s"
+    },
+    "mem": {
+      "directory": "s5_mem_2026-12-15",
+      "role": "memory runs of fig:cavity-scaling(b) (R1S/mem_dlra_*), re-measured after the fix of the corrector's retry (no copies of the term factors)",
+      "binary": "s5_mem_2026-12-15/bin/benchmark_dlra_c376698-memfix (c376698 + bin/solver.diff; fields agree with c376698 to 1e-14)"
+    }
+  },
+  "results": [
+    {
+      "labels": [
+        "fig:fibers"
+      ],
+      "analysis": "plot_points_fibers.py",
+      "notes": "schematic of the points and fibers of the two projections (Introduction), illustrative indices, no data (added 2026-12-11)"
+    },
+    {
+      "labels": [
+        "fig:problems"
+      ],
+      "analysis": "plot_problem_schematics.py",
+      "inputs": "track N steady_p20 N=128 FOM field (streamlines of panel a); panels b, c analytic"
+    },
+    {
+      "labels": [
+        "fig:verification"
+      ],
+      "groups": [
+        "R5",
+        "R4",
+        "R2"
+      ],
+      "analysis": "plot_s5_verification.py",
+      "notes": "(a) R5/mms_space_N*, mms_fom_N*; (b) R5/perk_N32_r16 (momentum only) and R5/order_* (pressure-coupled); (c) R4/stokes_N*_n{4,32}; (d) R2/hosvd64_r24 corrector diagnostics (DLRA_CORR_DIAG)"
+    },
+    {
+      "labels": [
+        "tab:price"
+      ],
+      "groups": [
+        "R2"
+      ],
+      "analysis": "plot_s5_price.py",
+      "notes": "Re=1000: R2/hosvd{64,96}_r*, df{64,96}_r*, refs/fomsync{64,96} (tab:price and panel (a) of fig:price). The Re=100 rank sweeps (R2/ranks_N32_Re100, df_ranks_N32_Re100, profiles_N32_Re100_r8, fom100_N32_T2) are still read for s5_numbers/price.md but no longer shown: fig:cavity-rank and rank_convergence.pdf were cut on 2026-12-11."
+    },
+    {
+      "labels": [
+        "fig:price"
+      ],
+      "groups": [
+        "R2",
+        "R3"
+      ],
+      "analysis": "plot_s5_price.py",
+      "notes": "(a) the Re=1000 rank convergence, merged into this figure on 2026-12-11 (see the entry of tab:price); (b) change per unit time from the snapshots of R2/hosvd64_r*, df64_r*; (c) kappa_Y and the normal components from the diagnostics of R2/hosvd64_r{16,24} (DLRA_PROJ_DIAG, DLRA_NORMAL_DIAG=10); Filippov checks R3/exact64_r16, freeze64_r16 (diverges, as reported), hyst64_r16"
+    },
+    {
+      "labels": [
+        "fig:cavity-scaling"
+      ],
+      "groups": [
+        "R1S",
+        "R1",
+        "R1M",
+        "R8"
+      ],
+      "analysis": "plot_s5_scaling.py",
+      "timing": "one core pinned, started only on an idle machine. DLRA (R1S): memprobe (Re=100 from rest), 200 steps, time per step, stage profile and width-check retries over steps 100-199 (DLRA_PROFILE_SKIP=100), memory the largest VmRSS sample (every 10 ms) over those steps; 3 repetitions (1 at N>=2048 and for r=48). Orthogonal DLRA: R1 memprobe, 10 steps, 3 repetitions. FOM: 24 akwp steps at Re=1000, 5 repetitions; N=512 FOM point: 3 memprobe steps of the Lawson stepper (estimate). The 30-step memprobe runs of R1 and the memory runs of R1M are superseded for the DLRA: steps 2-29 of the start from rest repeat 7-35% of the rank-24 phi-sum roundings at doubled width, unevenly in N; width-check retries of the developed flow from R1S/ak_round_* (24 akwp steps, untimed) and over whole runs from rest from the R1M logs; open diamonds (R8/probe, R8/probemem): scaling_probe, one rank-16 step from a smooth field after an untimed first step, idle machine, memory with the 128 KiB malloc thresholds"
+    },
+    {
+      "labels": [
+        "fig:centerline-ak"
+      ],
+      "groups": [
+        "R6",
+        "R2",
+        "R8"
+      ],
+      "analysis": "plot_s5_re1000.py",
+      "notes": "runs and windows listed in RUNS and TABLE of the script (time mean and rms over 29 states); panels (e)-(g) of fig:centerline-ak, drawn as cavity_spatial_row_re1000_N192_r16.pdf by fig_spatial: R6/seq192_r16 at t=20 against refs/fomext192 at t=20; panels (c, d) at N=512 and 1024: R8/n<N>_r<r>_par0.0768 Tucker snapshots at t=10-17 (S5_FINE), centrelines evaluated from the factors"
+    },
+    {
+      "labels": [
+        "tab:re1000",
+        "fig:work-precision-field"
+      ],
+      "groups": [
+        "R6",
+        "R2",
+        "R1",
+        "R8"
+      ],
+      "analysis": "plot_s5_workprecision.py (after plot_s5_re1000.py)",
+      "timing": "cost per unit simulated time = median ms/step of five 24-step akwp repetitions x N/0.3; panel (a) of fig:work-precision-field at N=512 and 1024: rank 24 of R8 (time_n<N>_r24 and time_n<N>_r24_par0.0768, median ms/step divided by the step dt of each timing log, as analyze_s5_fine.py), the FOM there an estimate N^4 log N from its measured N=256 cost",
+      "notes": "panel (a) of fig:work-precision-field (added 2026-12-07): cost per unit time against N; every plotted cost is also written to s5_numbers/workprecision_costs.json, from which the script redraws the figure without the run data"
+    },
+    {
+      "labels": [
+        "sec:beyond",
+        "tab:beyond"
+      ],
+      "groups": [
+        "R8"
+      ],
+      "analysis": "analyze_s5_fine.py (s5_numbers/fine.md)",
+      "notes": "Section 5.5 'Beyond the FOM' (sec:beyond, a subsection since 2026-12-07): centreline errors against A&K, change per unit time, run-against-run differences, kinetic energy against the FOM sequence N=128-256 and its extrapolation, divergence (L2 from the run logs, maximum by streaming slices of the last snapshot), the step test, where ranks 24 and 32 differ at N=512 (rank 32 truncated to rank 24, trailing singular values of the runs and of the steady FOM at N=128-256), cost and memory; FOM costs at N=512 and 1024 are estimates (N^4 log N from the measured N=256 cost) Table tab:beyond (added 2026-12-07) is typeset by hand from s5_numbers/fine.md: its summary table (centreline errors, change per unit time, rounded to two decimals) and its cost section; the N=256 rows repeat Table tab:re1000 and re1000_accuracy.md. analyze_s5_fine.py does not print it yet.",
+      "timing": "R8/time_n<N>_r<r>[_par0.0768]: akfine from the steady N=256 FOM, 30 steps of which the last 25 are timed (DLRA_AKFINE_WARMUP=5), 3 repetitions, one core pinned, idle machine; cost per unit simulated time = median ms/step divided by the step dt printed in each timing log (not x N/0.3: at |h nu lambda| = 0.92 the step is 0.15 h at N=512 and 0.075 h at N=1024, so these runs take 2 and 4 times the steps per unit time of dt = 0.3 h); the long runs at nice 10, four in parallel, are not timed"
+    },
+    {
+      "labels": [
+        "fig:adaptive-re"
+      ],
+      "groups": [
+        "R7"
+      ],
+      "analysis": "plot_s5_adaptive.py",
+      "notes": "also the rank-adaptivity numbers of Section 5.7 (R7/adapt_*); the oscillating-lid ranks (R7/osc_N64_Re100_Tp1) were cut from the paper on 2026-12-11"
+    },
+    {
+      "labels": [
+        "app:checks",
+        "tab:checks"
+      ],
+      "groups": [
+        "RA"
+      ],
+      "analysis": "plot_s5_appendix.py",
+      "notes": "Appendix A is a table since 2026-12-12; plot_s5_appendix.py still writes the numbers (s5_numbers/appendix_numbers.txt) and diagnostics.pdf, which the paper no longer shows (fig:diagnostics cut)"
+    }
+  ],
+  "limitations": [
+    "Archive assembled locally; public deposit and persistent identifier pending.",
+    "The N=256, r=24 run was made without the divergence diagnostic; its divergence is computed from the stored states, which are the fields after the last correction.",
+    "The FOM memory comes from the akwp runs and includes the start field read at the beginning (about 9% at N=256).",
+    "Timings were measured on one core of an AMD Ryzen 9 9950X under WSL2; they are read from the logs and not re-measured by the reproduction command.",
+    "The FOM was not run at N=512 and 1024; its cost and memory there are extrapolated from N=256 (Section 5.5, 'Beyond the FOM')."
+  ],
+  "superseded": "Version 1 (2026-12-02) described the campaigns of tracks ZJ, ZK, ZL, ZM and S behind the previous Section 5; it remains in the git history."
+}

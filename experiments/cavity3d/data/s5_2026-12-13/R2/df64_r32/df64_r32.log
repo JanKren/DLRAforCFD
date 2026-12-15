@@ -1,0 +1,99 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T21:18:41+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 akwp dlra 64 32 1000
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_PROJ_DIAG=1
+  env         : DLRA_DENSE_ORTHO=3
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_T_END=15
+  env         : DLRA_AKWP_START=<repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq64_T15_ranks/src/data/velfield_Re1000_N64.bin
+  env         : DLRA_AKWP_SNAP=1
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Work-precision run: dlra N=64 r=32 Re=1000
+================================================================
+  dt=4.6875e-03, T=15.00, 3201 steps
+  continuation start from <repo>/experiments/cavity3d/data/ref_re1000_2026-12-02/dlra_re1000_fields_2026-12-02/track_n_continuation_2026-09-24/seq64_T15_ranks/src/data/velfield_Re1000_N64.bin
+  Poisson exp-sum: L = 8 terms (relative error target delta)
+  start: comp 0 rank-32 HOSVD error 1.732e-07 (relative)
+  start: comp 1 rank-32 HOSVD error 1.582e-06 (relative)
+  start: comp 2 rank-32 HOSVD error 4.709e-07 (relative)
+  diagnostics -> data/akwp_diag_Re1000_N64_r32.csv (proj 1, div 0, normal 0, corr 0)
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap0.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap0.csv
+    snapshot 0 at t=0.998
+    step 320/3201  t=1.500  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap1.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap1.csv
+    snapshot 1 at t=2.002
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap2.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap2.csv
+    snapshot 2 at t=3.000
+    step 640/3201  t=3.000  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap3.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap3.csv
+    snapshot 3 at t=3.998
+    step 960/3201  t=4.500  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap4.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap4.csv
+    snapshot 4 at t=5.002
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap5.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap5.csv
+    snapshot 5 at t=6.000
+    step 1280/3201  t=6.000  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap6.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap6.csv
+    snapshot 6 at t=6.998
+    step 1600/3201  t=7.500  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap7.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap7.csv
+    snapshot 7 at t=8.002
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap8.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap8.csv
+    snapshot 8 at t=9.000
+    step 1920/3201  t=9.000  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap9.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap9.csv
+    snapshot 9 at t=9.998
+    step 2240/3201  t=10.500  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap10.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap10.csv
+    snapshot 10 at t=11.002
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap11.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap11.csv
+    snapshot 11 at t=12.000
+    step 2560/3201  t=12.000  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap12.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap12.csv
+    snapshot 12 at t=12.998
+    step 2880/3201  t=13.500  div=0.00e+00
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap13.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap13.csv
+    snapshot 13 at t=14.002
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap14.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32_snap14.csv
+    snapshot 14 at t=15.000
+    step 3200/3201  t=15.000  div=0.00e+00
+  vs same-grid FOM (data/akwp_fom_Re1000_N64.bin): field u 3.130e-07 v 2.466e-06 w 6.085e-07
+  centreline vs same-grid FOM: u 8.958e-08  w 1.272e-07
+  Wrote data/akwp_dlra_Re1000_N64_r32.bin
+  Wrote data/akwp_dlra_Re1000_N64_r32.csv
+  stepping wall time 1578.1 s (492.99 ms/step), final KE=1.98184293e-02, dKE/KE over the last 1% of steps 6.83e-07, peak RSS 97.4 MB

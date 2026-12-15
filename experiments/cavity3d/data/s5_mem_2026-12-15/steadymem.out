@@ -1,0 +1,26 @@
+[2026-12-15T11:23:35+01:00] steadymem: memory of the steady runs with freed blocks returned at once, up to 6 at a time
+[2026-12-15T11:24:11+01:00] steadymem N=2048 r=8: overall peak 82.1 MiB
+[2026-12-15T11:25:43+01:00] steadymem N=1024 r=24: overall peak 106.9 MiB
+[2026-12-15T11:25:56+01:00] steadymem N=4096 r=8: overall peak 135.3 MiB
+[2026-12-15T11:25:56+01:00] steadymem N=2048 r=16: overall peak 121.3 MiB
+[2026-12-15T11:26:15+01:00] steadymem N=1024 r=8: overall peak 47.0 MiB
+[2026-12-15T11:26:25+01:00] steadymem N=1024 r=16: overall peak 75.2 MiB
+[2026-12-15T11:26:36+01:00] steadymem N=512 r=8: overall peak 30.1 MiB
+[2026-12-15T11:26:42+01:00] steadymem N=512 r=16: overall peak 46.4 MiB
+[2026-12-15T11:26:44+01:00] steadymem N=2048 r=24: overall peak 175.4 MiB
+[2026-12-15T11:26:49+01:00] steadymem N=256 r=8: overall peak 21.4 MiB
+[2026-12-15T11:26:53+01:00] steadymem N=512 r=24: overall peak 72.3 MiB
+[2026-12-15T11:26:58+01:00] steadymem N=256 r=16: overall peak 32.1 MiB
+[2026-12-15T11:27:02+01:00] steadymem N=128 r=8: overall peak 17.6 MiB
+[2026-12-15T11:27:06+01:00] steadymem N=128 r=16: overall peak 25.9 MiB
+[2026-12-15T11:27:16+01:00] steadymem N=256 r=24: overall peak 53.6 MiB
+[2026-12-15T11:27:18+01:00] steadymem N=64 r=16: overall peak 22.4 MiB
+[2026-12-15T11:27:19+01:00] steadymem N=64 r=8: overall peak 15.8 MiB
+[2026-12-15T11:27:22+01:00] steadymem N=128 r=24: overall peak 44.3 MiB
+[2026-12-15T11:27:31+01:00] steadymem N=64 r=24: overall peak 38.9 MiB
+[2026-12-15T11:27:48+01:00] steadymem N=1024 r=12: overall peak 59.9 MiB
+[2026-12-15T11:28:08+01:00] steadymem N=4096 r=16: overall peak 227.1 MiB
+[2026-12-15T11:30:41+01:00] steadymem N=4096 r=24: overall peak 324.6 MiB
+[2026-12-15T11:31:44+01:00] steadymem N=1024 r=32: overall peak 146.1 MiB
+[2026-12-15T11:39:55+01:00] steadymem N=1024 r=48: overall peak 290.9 MiB
+[2026-12-15T11:41:18+01:00] steadymem done

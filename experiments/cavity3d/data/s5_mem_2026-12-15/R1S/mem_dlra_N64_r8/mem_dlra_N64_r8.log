@@ -1,0 +1,80 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698-dirty
+  built       : Dec 15 2026 11:19:53
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-15T11:27:16+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_mem_2026-12-15/bin/benchmark_dlra_c376698-memfix memprobe dlra 64 8 200
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_REF=fft:etd2:inc
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+  memprobe: dlra  N=64 r=8 steps=200 dt=3.125e-03
+  Poisson exp-sum: L = 8 terms (relative error target delta)
+  ms/step: median 14.09  min 12.93  max 24.38  (198 timed steps)
+
+  stage profile: 100 steps after 100 warm-up, 14.52 ms/step
+  stage                                                         ms/step       %  calls/st
+  pred  pressure-gradient forcing                                 0.006    0.0%       1.0
+  pred  exact sources (datum + forcing)                           0.048    0.3%       6.0
+  pred  QDEIM selection (pivoted QR of U_k^T)                     0.198    1.4%       6.0
+  pred  convection at points (r^3)                                0.173    1.2%       6.0
+  pred  V-DEIM selection (Alg. 2)                                 0.291    2.0%       6.0
+  pred  convection on fibres (r per mode)                         0.392    2.7%      18.0
+  pred  V-DEIM assembly (SVD, QR, rank 2r)                        0.426    2.9%       6.0
+  pred  phi-sum: sine/cosine transforms                           0.191    1.3%      27.0
+  pred  phi-sum: term assembly (node scalings)                    0.121    0.8%       6.0
+  pred  phi-sum: rounding to rank r                               2.683   18.5%       6.0
+  corr  divergence terms                                          0.012    0.1%       2.0
+  corr  sine/cosine transforms                                    0.147    1.0%       6.0
+  corr  term assembly (exp-sum scalings)                          0.059    0.4%       4.0
+  corr  joint rounding: sketch (shared by p', u, v, w)            2.059   14.2%       2.0
+  corr  joint rounding: QR, projection, check, truncation         7.042   48.5%       2.0
+  corr  pressure update (add + HOSVD to rank r)                   0.228    1.6%       2.0
+  (unattributed: copies, glue)                                    0.440    3.0%
+
+  rounding phases (ms/step)             calls   sketch       qr    probe  project    guard    trunc   (null)  retries
+  fused                                   2.0     2.06     0.32     0.02     3.11     0.58     2.98     0.00  0
+  phi                                     6.0     0.86     0.14     0.02     0.54     0.27     0.54     0.00  0
+  done (dlra): ||u||=8.691661e+01
+
+  round_tucker_sum profile (ms, all calls)
+  site      calls  retry    sketch        qr     probe   project     guard     trunc     power     total
+  fused       200      0     205.6      32.4       2.4     311.1      58.0     298.3       0.0     907.8
+  phi         600      0      85.7      14.4       2.0      53.6      27.5      54.2       0.0     237.5
+	Command being timed: "<repo>/experiments/cavity3d/data/s5_mem_2026-12-15/bin/benchmark_dlra_c376698-memfix memprobe dlra 64 8 200"
+	User time (seconds): 2.39
+	System time (seconds): 0.85
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:03.25
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16128
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 556273
+	Voluntary context switches: 1
+	Involuntary context switches: 12
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

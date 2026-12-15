@@ -1,0 +1,54 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:15:23+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 mms 32 100 8 0.5
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_RANKS=8,16
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_MMS_STEPS=32
+  env         : DLRA_MMS_TIME=1
+  env         : DLRA_MMS_REF=64
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Manufactured solution: N=32, Re=100, T=0.5, 32 steps (dt=1.5625e-02), temporal study
+================================================================
+  psi amplitudes (0.10, -0.07, 0.06), P0=0.25, max|u(0)|=1.084, cell Re=3.39
+  initial field (discrete curl): max|div| L/U 5.33e-15, relative distance from the sampled u(0) 3.958e-03
+  Tucker ranks of the exact sources: u (9,8,7)  v (8,9,7)  w (8,8,5) of 21 terms
+  Tucker source vs dense forcing at t=0.3: relative difference 1.11e-15
+  FOM, reference 2048 steps; errors against it and against the exact solution:
+    reference vs exact: all 9.732e-03  p 4.945e-03  p(T-dt/2) 4.939e-03
+    n=32    dt=1.5625e-02  vs ref: u 1.482e-04 v 1.220e-04 w 5.633e-05 all 7.920e-05 p 4.294e-03 p(-dt/2) 1.485e-04   | vs exact: all 9.699e-03 p 6.882e-03 p(T-dt/2) 4.989e-03 div 3.7e-15
+    n=64    dt=7.8125e-03  vs ref: u 3.640e-05 v 2.998e-05 w 1.388e-05 all 1.948e-05 p 2.090e-03 p(-dt/2) 5.440e-05  order all 2.02 p 1.04 p(-dt/2) 1.45   | vs exact: all 9.723e-03 p 5.575e-03 p(T-dt/2) 4.969e-03 div 3.6e-15
+    n=128   dt=3.9062e-03  vs ref: u 8.996e-06 v 7.407e-06 w 3.436e-06 all 4.818e-06 p 1.006e-03 p(-dt/2) 2.431e-05  order all 2.02 p 1.06 p(-dt/2) 1.16   | vs exact: all 9.730e-03 p 5.155e-03 p(T-dt/2) 4.955e-03 div 3.7e-15
+    n=256   dt=1.9531e-03  vs ref: u 2.213e-06 v 1.822e-06 w 8.459e-07 all 1.185e-06 p 4.683e-04 p(-dt/2) 1.128e-05  order all 2.02 p 1.10 p(-dt/2) 1.11   | vs exact: all 9.731e-03 p 5.019e-03 p(T-dt/2) 4.947e-03 div 4.0e-15
+  Poisson exp-sum: L = 7 terms (relative error target delta)
+  DLRA r=8, reference 2048 steps; errors against it and against the exact solution:
+    reference vs exact: all 9.647e-03  p 7.376e-03  p(T-dt/2) 7.371e-03
+    n=32    dt=1.5625e-02  vs ref: u 7.615e-03 v 7.871e-03 w 2.241e-03 all 4.095e-03 p 9.499e-03 p(-dt/2) 8.576e-03   | vs exact: all 1.037e-02 p 9.413e-03 p(T-dt/2) 8.161e-03 div 2.9e-03
+    n=64    dt=7.8125e-03  vs ref: u 5.664e-03 v 5.974e-03 w 1.809e-03 all 3.138e-03 p 1.905e-02 p(-dt/2) 1.889e-02  order all 0.38 p -1.00 p(-dt/2) -1.14   | vs exact: all 1.010e-02 p 1.963e-02 p(T-dt/2) 1.937e-02 div 1.8e-03
+    n=128   dt=3.9062e-03  vs ref: u 3.069e-03 v 3.137e-03 w 1.281e-03 all 1.829e-03 p 7.091e-03 p(-dt/2) 6.958e-03  order all 0.78 p 1.43 p(-dt/2) 1.44   | vs exact: all 9.791e-03 p 6.825e-03 p(T-dt/2) 6.584e-03 div 4.2e-04
+    n=256   dt=1.9531e-03  vs ref: u 2.326e-03 v 2.059e-03 w 1.031e-03 all 1.356e-03 p 7.439e-03 p(-dt/2) 7.415e-03  order all 0.43 p -0.07 p(-dt/2) -0.09   | vs exact: all 9.657e-03 p 7.235e-03 p(T-dt/2) 7.164e-03 div 3.2e-04
+  DLRA r=16, reference 2048 steps; errors against it and against the exact solution:
+    reference vs exact: all 9.733e-03  p 4.944e-03  p(T-dt/2) 4.938e-03
+    n=32    dt=1.5625e-02  vs ref: u 1.196e-03 v 1.263e-03 w 6.447e-04 all 8.075e-04 p 4.306e-03 p(-dt/2) 3.580e-04   | vs exact: all 9.676e-03 p 6.876e-03 p(T-dt/2) 4.979e-03 div 1.3e-04
+    n=64    dt=7.8125e-03  vs ref: u 7.204e-04 v 7.649e-04 w 3.428e-04 all 4.595e-04 p 2.102e-03 p(-dt/2) 1.800e-04  order all 0.81 p 1.03 p(-dt/2) 0.99   | vs exact: all 9.731e-03 p 5.577e-03 p(T-dt/2) 4.968e-03 div 2.1e-05
+    n=128   dt=3.9062e-03  vs ref: u 5.295e-04 v 3.768e-04 w 2.484e-04 all 3.012e-04 p 9.974e-04 p(-dt/2) 8.920e-05  order all 0.61 p 1.08 p(-dt/2) 1.01   | vs exact: all 9.682e-03 p 5.148e-03 p(T-dt/2) 4.950e-03 div 6.2e-06
+    n=256   dt=1.9531e-03  vs ref: u 1.755e-04 v 2.102e-04 w 1.006e-04 all 1.272e-04 p 4.660e-04 p(-dt/2) 4.782e-05  order all 1.24 p 1.10 p(-dt/2) 0.90   | vs exact: all 9.693e-03 p 4.998e-03 p(T-dt/2) 4.926e-03 div 4.7e-06

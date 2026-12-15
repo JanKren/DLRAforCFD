@@ -1,0 +1,81 @@
+# 2026-12-14T03:18:29+01:00   03:18:29 up 2 days,  9:37,  1 user,  load average: 0.12, 0.23, 0.29
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-14T03:18:29+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 memprobe dlra 512 24 200
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_REF=fft:etd2:inc
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+  memprobe: dlra  N=512 r=24 steps=200 dt=5.722e-05
+  Poisson exp-sum: L = 12 terms (relative error target delta)
+  ms/step: median 170.73  min 163.67  max 227.96  (198 timed steps)
+
+  stage profile: 100 steps after 100 warm-up, 169.86 ms/step
+  stage                                                         ms/step       %  calls/st
+  pred  pressure-gradient forcing                                 0.056    0.0%       1.0
+  pred  exact sources (datum + forcing)                           0.582    0.3%       6.0
+  pred  QDEIM selection (pivoted QR of U_k^T)                     2.494    1.5%       6.0
+  pred  convection at points (r^3)                                5.757    3.4%       6.0
+  pred  V-DEIM selection (Alg. 2)                                 7.340    4.3%       6.0
+  pred  convection on fibres (r per mode)                        11.285    6.6%      18.0
+  pred  V-DEIM assembly (SVD, QR, rank 2r)                        9.421    5.5%       6.0
+  pred  phi-sum: sine/cosine transforms                           3.524    2.1%      27.0
+  pred  phi-sum: term assembly (node scalings)                    3.075    1.8%       6.0
+  pred  phi-sum: rounding to rank r                              38.406   22.6%       6.0
+  corr  divergence terms                                          0.147    0.1%       2.0
+  corr  sine/cosine transforms                                    2.220    1.3%       6.0
+  corr  term assembly (exp-sum scalings)                          1.206    0.7%       4.0
+  corr  joint rounding: sketch (shared by p', u, v, w)           30.537   18.0%       2.0
+  corr  joint rounding: QR, projection, check, truncation        46.914   27.6%       2.0
+  corr  pressure update (add + HOSVD to rank r)                   5.174    3.0%       2.0
+  (unattributed: copies, glue)                                    1.723    1.0%
+
+  rounding phases (ms/step)             calls   sketch       qr    probe  project    guard    trunc   (null)  retries
+  fused                                   2.0    30.53     3.42     0.23    31.95     2.44     8.72     0.00  0
+  phi                                     6.0    17.93     1.72     0.16     9.88     1.56     3.39     0.64  17
+  done (dlra): ||u||=9.256655e+02
+
+  round_tucker_sum profile (ms, all calls)
+  site      calls  retry    sketch        qr     probe   project     guard     trunc     power     total
+  fused       200      0    3053.1     342.0      23.3    3194.8     243.9     872.1       0.0    7729.3
+  phi         600     17    1792.5     172.0      16.1     988.0     155.9     338.7      64.2    3527.4
+	Command being timed: "<repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 memprobe dlra 512 24 200"
+	User time (seconds): 34.99
+	System time (seconds): 0.06
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 97304
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 27038
+	Voluntary context switches: 1
+	Involuntary context switches: 65
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

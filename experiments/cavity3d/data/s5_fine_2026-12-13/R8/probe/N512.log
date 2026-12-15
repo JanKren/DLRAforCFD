@@ -1,0 +1,36 @@
+# 2026-12-15T10:03:22+01:00   10:03:22 up 3 days, 16:22,  1 user,  load average: 0.31, 0.65, 2.32
+scaling_probe N=512 r=16 steps=2 Re=100 dt=7.629e-05 build c376698
+  Poisson exp-sum: L = 12 terms (relative error target delta)
+  start ranks u (16,16,16), setup 0.52 s, resident 11.8 MiB
+  step 1: 0.084 s, resident 35.5 MiB; roundings repeated at doubled width / calls: phi 0/6, fused 0/2, poisson 0/0
+  step 2: 0.071 s, resident 43.8 MiB; roundings repeated at doubled width / calls: phi 0/6, fused 0/2, poisson 0/0
+  ranks u (16,16,16), rms velocity 1.0027e-01
+RESULT N=512 r=16 setup_s=0.519 step_s=0.071 rss_mib=43.8 peak_mib=43.6
+
+  round_tucker_sum profile (ms, all calls)
+  site      calls  retry    sketch        qr     probe   project     guard     trunc     power     total
+  fused         4      0      30.1       4.6       0.4      24.0       2.5       8.1       0.0      69.6
+  phi          12      0      15.8       2.1       0.2       7.9       1.2       2.7       0.0      29.9
+	Command being timed: "<repo>/experiments/cavity3d/data/s5_fine_2026-12-13/bin/scaling_probe_c376698 512 16 2 100"
+	User time (seconds): 0.64
+	System time (seconds): 0.03
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.68
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 44656
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 17601
+	Voluntary context switches: 3
+	Involuntary context switches: 4
+	Swaps: 0
+	File system inputs: 1832
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,3 @@
+# 2026-12-13T23:51:10+01:00   23:51:10 up 2 days,  6:09,  1 user,  load average: 6.27, 6.30, 6.28
+cd <repo>/experiments/cavity3d/data/s5_2026-12-13/RA/ranks32_s3_L20
+env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 DLRA_REF=fft:etd2:inc DLRA_INIT_SEED=3 DLRA_RANKS=8,12,16,24 DLRA_POISSON_SKETCH_L=20 taskset -c 12 <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 ranks 32 100

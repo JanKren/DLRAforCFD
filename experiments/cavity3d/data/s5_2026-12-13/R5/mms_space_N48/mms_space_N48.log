@@ -1,0 +1,38 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:11:50+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 mms 48 100 8 0.5
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_RANKS=4,8,16
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_MMS_STEPS=1024
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  Manufactured solution: N=48, Re=100, T=0.5, 1024 steps (dt=4.8828e-04)
+================================================================
+  psi amplitudes (0.10, -0.07, 0.06), P0=0.25, max|u(0)|=1.093, cell Re=2.28
+  initial field (discrete curl): max|div| L/U 9.45e-15, relative distance from the sampled u(0) 1.761e-03
+  Tucker ranks of the exact sources: u (9,8,7)  v (8,9,7)  w (8,8,5) of 21 terms
+  Tucker source vs dense forcing at t=0.3: relative difference 1.63e-15
+  FOM          u 6.651e-03  v 5.333e-03  w 3.807e-03  all 4.338e-03  max 2.108e-03  p 2.202e-03  p(T-dt/2) 2.188e-03  div max 5.56e-15 L2 5.19e-16  wall/int max 1.31e-03/2.11e-03  21.5 ms/step
+  Poisson exp-sum: L = 8 terms (relative error target delta)
+  DLRA r=4     u 2.201e-02  v 2.283e-02  w 7.038e-03  all 1.210e-02  max 7.295e-03  p 9.410e-02  p(T-dt/2) 9.407e-02  div max 7.13e-04 L2 1.48e-04  wall/int max 1.46e-03/7.30e-03  4.5 ms/step
+  DLRA r=8     u 6.356e-03  v 5.442e-03  w 3.792e-03  all 4.306e-03  max 2.185e-03  p 4.139e-03  p(T-dt/2) 4.140e-03  div max 1.06e-04 L2 1.83e-05  wall/int max 1.35e-03/2.19e-03  9.4 ms/step
+  DLRA r=16    u 6.664e-03  v 5.318e-03  w 3.809e-03  all 4.339e-03  max 2.115e-03  p 2.201e-03  p(T-dt/2) 2.187e-03  div max 8.69e-07 L2 1.06e-07  wall/int max 1.31e-03/2.11e-03  36.2 ms/step

@@ -1,0 +1,75 @@
+============================================================
+  DLRA-DEIM Navier-Stokes Benchmark Suite
+============================================================
+
+--- run provenance ---------------------------------------
+  commit      : c376698
+  built       : Dec 13 2026 19:16:30
+  compiler    : gcc 13.3.0
+  host        : <workstation>
+  started     : 2026-12-13T23:17:22+0100
+  argv        : <repo>/experiments/cavity3d/data/s5_2026-12-13/bin/benchmark_dlra_c376698 perk_perf 32 100 8
+  OMP_NUM_THREADS=1  OPENBLAS_NUM_THREADS=1
+  OpenMP      : disabled (serial build)
+  OpenBLAS    : measured 1 thread(s)
+  FFT         : FFTW r2r (spectral FOM available: DLRA_REF=fft:..., fomfft_*)
+  env         : DLRA_REF=fft:etd2:inc
+  env         : DLRA_PERK_LEGACY_DIV=256
+  lid datum   : exact source (default; DLRA_LID_EXACT=0 projects it)
+  source      : exact, unprojected (default; DLRA_SOURCE_PROJ=orthogonal projects it)
+  stages      : synchronous (default; DLRA_SYNC_STAGES=0 sweeps the components)
+  convection  : points and fibres (default; DLRA_CONV_SAMPLING=slices samples slices)
+  p forcing   : exact unprojected source (default)
+  1D bases    : fast sine/cosine transforms (default with FFTW)
+----------------------------------------------------------
+
+================================================================
+  PERK Performance Benchmark: N=32, Re=100, r=8
+================================================================
+
+  Part 1: Timing (10 steps, N=32, r=8)
+
+  Method                    ms/step   init(ms)
+  ---------------------- ---------- ----------
+  PERK1 (exp)                 16.32        0.2
+  PERK2 (exp midpt)           32.33        0.1
+  PERK1 (phi1)                22.75        0.1
+  PERK2 non-strict            42.00        0.1
+  PERK2 strict                35.41        0.1
+  PERK2 VDEIM strict           2.56        0.1
+  PERK2 VDEIM midpt           16.42        0.1
+  PERK2 VDEIM str-fz           2.67        0.1
+  PERK2 VDEIM mid-fz          27.63        0.1
+  PERK2 ORTHO strict          12.98        0.1
+  PERK2 ORTHO midpt           18.70        0.1
+  PERK1 ORTHO (phi1)           3.85        0.1
+  PERK2 strict c2=1/2         42.83        0.1
+  FOM (PERK1, r=n)            15.92        1.2
+
+  Part 2: Convergence & work-precision (N=32, r=8, T=0.050)
+
+  Computing reference (PERK2-ortho, r=16, dt=2.441e-05, 2048 steps)...
+  Done. ||ref||=1.6973e+01
+
+            dt |    PERK1(exp)    |    PERK2(exp)    |    PERK1(phi)    |     PERK2(ns)    | PERK2(strict)    | VDEIM(strict)    |  VDEIM(midpt)    | VDEIM(str-fz)    | VDEIM(mid-fz)    | ORTHO(strict)    |  ORTHO(midpt)    |  ORTHO(perk1)    | PERK2(str-half)    |
+               |    error  ord   |    error  ord   |    error  ord   |    error  ord   |    error  ord   |    error  ord   |    error  ord   |    error  ord   |    error  ord   |    error  ord   |    error  ord   |    error  ord   |    error  ord   |
+  -------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+-----------------+
+    6.2500e-03 | 8.99e-02  ---   | 1.94e-03  ---   | 2.64e-03  ---   | 1.29e-04  ---   | 5.46e-05  ---   | 4.28e-05  ---   | 1.29e-04  ---   | 5.74e-05  ---   | 1.50e-04  ---   | 4.28e-05  ---   | 1.29e-04  ---   | 2.64e-03  ---   | 4.35e-05  ---   |
+    3.1250e-03 | 4.59e-02  1.0   | 4.90e-04  2.0   | 1.30e-03  1.0   | 3.24e-05  2.0   | 1.35e-05  2.0   | 1.04e-05  2.0   | 3.24e-05  2.0   | 1.22e-05  2.2   | 3.52e-05  2.1   | 1.04e-05  2.0   | 3.24e-05  2.0   | 1.30e-03  1.0   | 1.04e-05  2.1   |
+    1.5625e-03 | 2.32e-02  1.0   | 1.23e-04  2.0   | 6.43e-04  1.0   | 8.13e-06  2.0   | 3.35e-06  2.0   | 2.55e-06  2.0   | 8.14e-06  2.0   | 2.71e-06  2.2   | 8.46e-06  2.1   | 2.55e-06  2.0   | 8.14e-06  2.0   | 6.43e-04  1.0   | 2.55e-06  2.0   |
+    7.8125e-04 | 1.16e-02  1.0   | 3.07e-05  2.0   | 3.20e-04  1.0   | 2.03e-06  2.0   | 8.31e-07  2.0   | 6.29e-07  2.0   | 2.03e-06  2.0   | 6.47e-07  2.1   | 2.08e-06  2.0   | 6.29e-07  2.0   | 2.06e-06  2.0   | 3.20e-04  1.0   | 6.29e-07  2.0   |
+    3.9063e-04 | 5.84e-03  1.0   | 7.67e-06  2.0   | 1.60e-04  1.0   | 5.00e-07  2.0   | 2.05e-07  2.0   | 1.59e-07  2.0   | 5.02e-07  2.0   | 1.58e-07  2.0   | 5.14e-07  2.0   | 1.56e-07  2.0   | 5.65e-07  1.9   | 1.60e-04  1.0   | 1.56e-07  2.0   |
+    1.9531e-04 | 2.92e-03  1.0   | 1.89e-06  2.0   | 7.98e-05  1.0   | 1.20e-07  2.1   | 5.49e-08  1.9   | 4.59e-08  1.8   | 2.44e-07  1.0   | 5.20e-08  1.6   | 2.87e-07  0.8   | 4.61e-08  1.8   | 4.69e-07  0.3   | 7.98e-05  1.0   | 4.60e-08  1.8   |
+
+  Data written to perk_convergence.tsv
+
+  Work-precision (error vs wall time):
+
+      wall(ms) |    PERK1(exp) |    PERK2(exp) |    PERK1(phi) |     PERK2(ns) | PERK2(strict) | VDEIM(strict) |  VDEIM(midpt) | VDEIM(str-fz) | VDEIM(mid-fz) | ORTHO(strict) |  ORTHO(midpt) |  ORTHO(perk1) | PERK2(str-half) |
+  -------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+---------------+
+     8 steps   |   60.7 / 9.0e-02 |  121.7 / 1.9e-03 |  122.3 / 2.6e-03 |  233.8 / 1.3e-04 |  300.2 / 5.5e-05 |   20.8 / 4.3e-05 |  128.2 / 1.3e-04 |   20.3 / 5.7e-05 |  127.0 / 1.5e-04 |   60.6 / 4.3e-05 |  151.6 / 1.3e-04 |   29.9 / 2.6e-03 |  352.4 / 4.4e-05 |
+    16 steps   |  119.9 / 4.6e-02 |  240.4 / 4.9e-04 |  242.6 / 1.3e-03 |  468.8 / 3.2e-05 |  595.4 / 1.3e-05 |   41.9 / 1.0e-05 |  255.4 / 3.2e-05 |   41.2 / 1.2e-05 |  251.9 / 3.5e-05 |  120.7 / 1.0e-05 |  301.8 / 3.2e-05 |   59.0 / 1.3e-03 |  785.5 / 1.0e-05 |
+    32 steps   |  275.2 / 2.3e-02 |  479.7 / 1.2e-04 |  499.7 / 6.4e-04 |  969.3 / 8.1e-06 | 1155.1 / 3.3e-06 |   83.4 / 2.5e-06 |  475.7 / 8.1e-06 |   80.9 / 2.7e-06 |  470.7 / 8.5e-06 |  243.8 / 2.5e-06 |  595.9 / 8.1e-06 |  118.4 / 6.4e-04 | 1356.4 / 2.5e-06 |
+    64 steps   |  484.8 / 1.2e-02 |  960.4 / 3.1e-05 |  957.6 / 3.2e-04 | 1850.6 / 2.0e-06 | 2400.2 / 8.3e-07 |  165.4 / 6.3e-07 |  930.1 / 2.0e-06 |  163.1 / 6.5e-07 | 1046.4 / 2.1e-06 |  756.1 / 6.3e-07 | 1405.2 / 2.1e-06 |  235.6 / 3.2e-04 | 2642.6 / 6.3e-07 |
+   128 steps   |  946.8 / 5.8e-03 | 1912.6 / 7.7e-06 | 1899.7 / 1.6e-04 | 3738.4 / 5.0e-07 | 4511.7 / 2.1e-07 |  333.7 / 1.6e-07 | 1955.9 / 5.0e-07 |  435.9 / 1.6e-07 | 1885.4 / 5.1e-07 |  963.5 / 1.6e-07 | 2418.6 / 5.7e-07 |  475.4 / 1.6e-04 | 5189.7 / 1.6e-07 |
+   256 steps   | 1943.7 / 2.9e-03 | 3869.9 / 1.9e-06 | 3686.8 / 8.0e-05 | 7566.7 / 1.2e-07 | 8754.6 / 5.5e-08 |  657.4 / 4.6e-08 | 3820.5 / 2.4e-07 |  642.3 / 5.2e-08 | 3950.6 / 2.9e-07 | 2039.9 / 4.6e-08 | 5195.9 / 4.7e-07 |  942.4 / 8.0e-05 | 10135.4 / 4.6e-08 |
